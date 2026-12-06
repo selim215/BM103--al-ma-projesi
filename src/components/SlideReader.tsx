@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { ChevronLeft, ChevronRight, Search } from 'lucide-react';
+import { ChevronLeft, ChevronRight, ExternalLink, Search } from 'lucide-react';
 import { WeekModule } from '../types/course';
 import { WEEKS } from '../data/bm103Data';
 
@@ -26,9 +26,9 @@ export const WeekSlideReader: React.FC<WeekSlideReaderProps> = ({
   }
 
   return (
-    <section className="rounded-xl border border-slate-200 bg-white p-6">
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
-        <div>
+    <section className="rounded-xl border border-slate-200 bg-white p-4 sm:p-6">
+      <div className="mb-4 flex flex-col items-center justify-between gap-3 border-b border-slate-200 pb-4 sm:flex-row sm:flex-wrap">
+        <div className="text-center sm:text-left">
           <h2 className="text-lg font-bold text-[#09251C]">
             {week.tag} — PDF Sayfa Okuyucu
           </h2>
@@ -36,12 +36,23 @@ export const WeekSlideReader: React.FC<WeekSlideReaderProps> = ({
             {week.pdfName} · Gösterilen bölüm: {safeIdx + 1} / {week.slides.length}
           </p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center justify-center gap-2">
+          {week.pdfUrl && (
+            <a
+              href={`${week.pdfUrl}#page=${slide.n}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-lg border border-[#A55704]/35 bg-[#FAF6F0] px-3 py-1.5 text-xs font-semibold text-[#A55704] transition-colors hover:bg-[#A55704] hover:text-[#F8EADC] whitespace-nowrap"
+            >
+              <ExternalLink className="h-3.5 w-3.5" />
+              Orijinal PDF
+            </a>
+          )}
           <button
             type="button"
             disabled={safeIdx === 0}
             onClick={() => onChangeSlideIdx(safeIdx - 1)}
-            className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-800 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40 whitespace-nowrap"
+            className="inline-flex min-h-[38px] items-center justify-center gap-1 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-800 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40 whitespace-nowrap"
           >
             <ChevronLeft className="h-3.5 w-3.5" />
             Önceki
@@ -50,7 +61,7 @@ export const WeekSlideReader: React.FC<WeekSlideReaderProps> = ({
             type="button"
             disabled={safeIdx >= week.slides.length - 1}
             onClick={() => onChangeSlideIdx(safeIdx + 1)}
-            className="inline-flex items-center gap-1 rounded-lg bg-[#09251C] px-3 py-1.5 text-xs font-semibold text-[#F8EADC] transition-colors hover:bg-[#0f3a2c] disabled:cursor-not-allowed disabled:opacity-40 whitespace-nowrap"
+            className="inline-flex min-h-[38px] items-center justify-center gap-1 rounded-lg bg-[#09251C] px-3 py-1.5 text-xs font-semibold text-[#F8EADC] transition-colors hover:bg-[#0f3a2c] disabled:cursor-not-allowed disabled:opacity-40 whitespace-nowrap"
           >
             Sonraki
             <ChevronRight className="h-3.5 w-3.5" />
@@ -59,7 +70,7 @@ export const WeekSlideReader: React.FC<WeekSlideReaderProps> = ({
       </div>
 
       {/* PDF page quick index strip */}
-      <div className="mb-5 flex flex-wrap gap-1.5">
+      <div className="mb-5 flex flex-wrap justify-center sm:justify-start gap-1.5">
         {week.slides.map((s, idx) => (
           <button
             key={`${week.id}-s-${s.n}`}
@@ -129,14 +140,14 @@ export const AllSlidesView: React.FC<AllSlidesViewProps> = ({
 
   return (
     <div className="space-y-5">
-      <div className="rounded-xl border border-slate-200 bg-white p-6">
+      <div className="rounded-xl border border-slate-200 bg-white p-4 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <div>
+          <div className="text-center sm:text-left w-full sm:w-auto">
             <h1 className="text-xl font-extrabold text-[#09251C]">
               Tüm PDF Sayfaları Arşivi
             </h1>
             <p className="text-sm text-slate-600">
-              Yüklenen 7 ders PDF&apos;i içindeki tüm konu sayfaları arasında haftaya göre gezinin veya anahtar kelime arayın.
+              Yüklenen {WEEKS.length} ders PDF&apos;i içindeki tüm konu sayfaları arasında haftaya göre gezinin veya anahtar kelime arayın.
             </p>
           </div>
           <div className="relative w-full sm:w-72">
@@ -152,7 +163,7 @@ export const AllSlidesView: React.FC<AllSlidesViewProps> = ({
         </div>
 
         {/* Week Selector Tabs */}
-        <div className="mt-4 flex flex-wrap gap-1.5 border-t border-slate-100 pt-4">
+        <div className="mt-4 flex flex-wrap justify-center sm:justify-start gap-1.5 border-t border-slate-100 pt-4">
           {WEEKS.map((w) => (
             <button
               key={w.id}

@@ -202,12 +202,12 @@ export const MAT101VideoPlaylistView: React.FC<MAT101VideoPlaylistViewProps> = (
               { id: 'all', label: `Tüm Liste (${CALCULUS1_ORDERED_PLAYLIST.length})` },
               {
                 id: 'midterm',
-                label: `Vize Dahil (${midtermCutoffIndex + 1} Video · s. 1–118)`,
+                label: `Vize (${midtermCutoffIndex + 1} Video · s. 1–118)`,
               },
               { id: 'higher-order', label: 'Yüksek Mertebe Türevler (Vize Son Yer)' },
               {
                 id: 'after-midterm',
-                label: `Vize Sonrası (${CALCULUS1_ORDERED_PLAYLIST.length - (midtermCutoffIndex + 1)} Video · s. 119+)`,
+                label: `Final (${CALCULUS1_ORDERED_PLAYLIST.length - (midtermCutoffIndex + 1)} Video · s. 119+)`,
               },
             ].map((tab) => {
               const active = filter === tab.id;
@@ -308,7 +308,7 @@ const PlaylistRow: React.FC<PlaylistRowProps> = ({
             )}
             {dimmed && (
               <span className="rounded bg-slate-200 px-1.5 py-0.5 text-[10px] font-bold text-slate-600">
-                Vize Sonrası
+                Final
               </span>
             )}
           </div>

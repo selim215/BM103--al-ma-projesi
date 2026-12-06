@@ -1,4 +1,10 @@
-export type MAT101TopMode = 'learn' | 'midterms' | 'slides' | 'a4' | 'videos';
+export type MAT101TopMode =
+  | 'learn'
+  | 'midterms'
+  | 'study-questions'
+  | 'slides'
+  | 'a4'
+  | 'videos';
 export type MAT101SubTab = 'interactive' | 'hap' | 'quiz' | 'a4' | 'slides';
 
 export type MAT101MidtermScope = 'full' | 'partial' | 'after-midterm';
@@ -48,6 +54,8 @@ export interface MAT101Module {
   title: string;
   chapterLabel: string;
   pageRange: string;
+  pdfFile: string;
+  pdfUrl: string;
   desc: string;
   midtermScope: MAT101MidtermScope;
   midtermCutoffNote?: string;
@@ -81,8 +89,44 @@ export interface MAT101PastMidtermPaper {
   examDate: string;
   durationMin: number;
   pdfFile: string;
+  pdfUrl: string;
   pdfLabel: string;
   hasHandwrittenKey: boolean;
   summaryNote: string;
   questions: MAT101PastQuestion[];
+}
+
+export interface MAT101StudySubPart {
+  label: string;
+  promptLatex: string;
+  finalAnswerLatex: string;
+  steps: string[];
+  note?: string;
+}
+
+export interface MAT101StudyQuestion {
+  id: string;
+  num: number;
+  topicTag: string;
+  title: string;
+  questionPage: number;
+  solutionPage?: number;
+  overviewLatex?: string;
+  parts: MAT101StudySubPart[];
+  keyTakeaway: string;
+}
+
+export interface MAT101StudySet {
+  id: 'exercise-1' | 'problem-set-1' | 'problem-set-2';
+  title: string;
+  badge: string;
+  subtitle: string;
+  moduleRange: string;
+  pdfFile: string;
+  pdfUrl: string;
+  pdfLabel: string;
+  solutionPdfFile?: string;
+  solutionPdfUrl?: string;
+  solutionPdfLabel?: string;
+  questions: MAT101StudyQuestion[];
 }

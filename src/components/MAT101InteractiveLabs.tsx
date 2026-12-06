@@ -1,13 +1,13 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { BookOpen, Calculator, CheckCircle2, Compass, Sigma, Sparkles, TrendingUp } from 'lucide-react';
 import { MAT101Module } from '../types/mat101';
 import { LECTURE_NOTES_LABEL, LECTURE_NOTES_PDF } from '../data/mat101Modules';
-import { MathText } from './MathText';
+import { MathText, WrappingFormulaList } from './MathText';
+import { InteractiveCardStack, InteractiveStackCard } from './SwipeDeckPrimitives';
 
 interface MAT101InteractiveLabsProps {
   module: MAT101Module;
   onPeekSlide: (pdfFile: string, pdfLabel: string, slideNum: number, moduleId?: string) => void;
-  onJumpToMidterms: () => void;
 }
 
 /* ---------- Module 1 Lab: Quadratic & Sign Table ---------- */
@@ -346,7 +346,7 @@ const LabM5TangentNormal: React.FC = () => {
         </div>
       </div>
 
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap justify-center gap-2">
         {[
           { id: 'exam', name: 'Sınav Eğrisi: (3x²-2)cos(x)' },
           { id: 'poly', name: 'Parabol: x² - 2x + 3' },
@@ -436,7 +436,7 @@ const LabM6LHospital: React.FC = () => {
         <Sparkles className="h-4 w-4 text-[#A55704]" />
         İnteraktif Laboratuvar · 7 Belirsizlik Türü &amp; L&apos;Hospital Dönüşüm Rehberi
       </div>
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap justify-center gap-2">
         {forms.map((f, idx) => (
           <button
             key={f.name}
@@ -498,7 +498,7 @@ const LabM7IntegrationStrategy: React.FC = () => {
         <Sigma className="h-4 w-4 text-[#A55704]" />
         İnteraktif Laboratuvar · İntegral Teknik Seçim Rehberi
       </div>
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap justify-center gap-2">
         {techniques.map((item, idx) => (
           <button
             key={item.title}
@@ -530,111 +530,106 @@ const LabM7IntegrationStrategy: React.FC = () => {
 export const MAT101InteractiveLabs: React.FC<MAT101InteractiveLabsProps> = ({
   module,
   onPeekSlide,
-  onJumpToMidterms,
 }) => {
-  return (
-    <div className="space-y-5">
-      {/* Structured Lecture Notes Concept Cards */}
-      <section className="rounded-xl border border-slate-200 bg-white p-5 sm:p-6">
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
-          <div>
-            <h2 className="text-lg font-extrabold text-[#09251C]">
-              {module.tag} · Kritik Lecture Notes Başlıkları ({module.pageRange})
-            </h2>
-            <p className="text-sm text-slate-600">
-              Her başlığın Lecture Notes üzerindeki orijinal sayfasını tek tıkla açabilir veya alt kısımdaki interaktif laboratuvarla deneyebilirsiniz.
-            </p>
-          </div>
+  const stackCards: InteractiveStackCard[] = useMemo(() => {
+    const labComponent =
+      module.id === 'm1' ? (
+        <LabM1QuadraticSign />
+      ) : module.id === 'm2' ? (
+        <LabM2SpecialFunctions />
+      ) : module.id === 'm3' ? (
+        <LabM3TrigHyperbolic />
+      ) : module.id === 'm4' ? (
+        <LabM4Limits />
+      ) : module.id === 'm5' ? (
+        <LabM5TangentNormal />
+      ) : module.id === 'm6' ? (
+        <LabM6LHospital />
+      ) : module.id === 'm7' ? (
+        <LabM7IntegrationStrategy />
+      ) : null;
+
+    const slideCards: InteractiveStackCard[] = module.slides.map((s) => {
+      const isAfterMidterm =
+        Boolean(s.afterMidterm) || module.midtermScope === 'after-midterm';
+
+      return {
+        id: `${module.id}-concept-${s.n}`,
+        badge: `s.${s.n}`,
+        title: s.t.replace(/\$+/g, ''),
+        subtitle: s.isMidtermCutoff
+          ? 'VİZE SON KONUSU · s.117–118'
+          : isAfterMidterm
+            ? 'Final'
+            : `${module.chapterLabel} · ${LECTURE_NOTES_LABEL} · Vize`,
+        headerRight: (
           <button
             type="button"
-            onClick={onJumpToMidterms}
-            className="rounded-lg bg-[#A55704] px-3.5 py-2 text-xs font-bold text-[#F8EADC] hover:bg-[#894603]"
+            onClick={() => onPeekSlide(LECTURE_NOTES_PDF, LECTURE_NOTES_LABEL, s.n, module.id)}
+            className="inline-flex min-h-[36px] items-center gap-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs font-bold text-[#09251C] hover:bg-[#FAF6F0]"
           >
-            Çıkmış Vize Sorularını Çöz →
+            <BookOpen className="h-3.5 w-3.5 text-[#A55704]" />
+            PDF Sayfasını Gör
           </button>
-        </div>
+        ),
+        content: (
+          <div className="space-y-3">
+            <div className="text-xs leading-relaxed text-slate-700 sm:text-sm">
+              <MathText text={s.explanation} />
+            </div>
 
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-          {module.slides.map((s) => {
-            const isAfterMidterm =
-              Boolean(s.afterMidterm) || module.midtermScope === 'after-midterm';
-            return (
-              <article
-                key={`${module.id}-card-${s.n}`}
-                className={`flex flex-col justify-between rounded-xl border p-4 transition-colors ${
-                  s.isMidtermCutoff
-                    ? 'border-amber-400 bg-amber-50/60 hover:border-amber-500'
-                    : isAfterMidterm
-                    ? 'border-dashed border-slate-300 bg-slate-100/60 opacity-90 hover:border-slate-400 hover:bg-white'
-                    : 'border-slate-200 bg-[#FAF6F0]/80 hover:border-[#09251C]/40 hover:bg-white'
-                }`}
-              >
-                <div>
-                  <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      <span className="rounded bg-[#09251C] px-2 py-0.5 font-mono text-[11px] font-bold text-[#F8EADC]">
-                        s.{s.n}
-                      </span>
-                      {s.isMidtermCutoff && (
-                        <span className="rounded bg-amber-200 px-2 py-0.5 text-[10px] font-extrabold text-amber-950">
-                          VİZE SON KONUSU · s.117–118
-                        </span>
-                      )}
-                      {isAfterMidterm && (
-                        <span className="rounded bg-slate-200 px-2 py-0.5 text-[10px] font-bold text-slate-700">
-                          Vize Dışı / Final
-                        </span>
-                      )}
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => onPeekSlide(LECTURE_NOTES_PDF, LECTURE_NOTES_LABEL, s.n, module.id)}
-                      className="inline-flex items-center gap-1 rounded border border-slate-300 bg-white px-2.5 py-1 text-[11px] font-bold text-[#09251C] hover:bg-[#FAF6F0]"
-                    >
-                      <BookOpen className="h-3 w-3 text-[#A55704]" />
-                      PDF Sayfasını Gör
-                    </button>
-                  </div>
+            <ul className="space-y-1.5 text-xs text-slate-700">
+              {s.summaryPoints.map((pt, i) => (
+                <li key={i} className="flex items-start gap-2">
+                  <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-600" />
+                  <span>
+                    <MathText text={pt} />
+                  </span>
+                </li>
+              ))}
+            </ul>
 
-                  <h3 className="text-sm font-extrabold text-[#09251C] sm:text-base">
-                    <MathText text={s.t} />
-                  </h3>
-
-                  <div className="mt-2 text-xs leading-relaxed text-slate-700 sm:text-sm">
-                    <MathText text={s.explanation} />
-                  </div>
-
-                  <ul className="mt-3 space-y-1 text-xs text-slate-700">
-                    {s.summaryPoints.map((pt, i) => (
-                      <li key={i} className="flex items-start gap-1.5">
-                        <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-600" />
-                        <span>
-                          <MathText text={pt} />
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
+            {s.keyFormula && (
+              <div className="rounded-xl border border-[#09251C] bg-[#09251C] p-3.5 text-[#F8EADC]">
+                <div className="mb-2 flex items-center gap-1.5 text-[11px] font-bold text-[#F3D2AF]">
+                  <Sigma className="h-3.5 w-3.5" />
+                  Kritik Formül / Özdeşlik
                 </div>
+                <WrappingFormulaList formula={s.keyFormula} className="text-[#F8EADC]" />
+              </div>
+            )}
+          </div>
+        ),
+      };
+    });
 
-                {s.keyFormula && (
-                  <div className="mt-3 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs text-[#09251C]">
-                    <MathText text={`$$${s.keyFormula}$$`} />
-                  </div>
-                )}
-              </article>
-            );
-          })}
-        </div>
-      </section>
+    const labCardList: InteractiveStackCard[] = labComponent
+      ? [
+          {
+            id: `${module.id}-lab`,
+            badge: 'İnteraktif Lab',
+            title: `${module.tag} · Etkileşimli Laboratuvar`,
+            subtitle: 'Parametreleri kaydırarak kavramı canlı gözlemleyin.',
+            content: labComponent,
+          },
+        ]
+      : [];
 
-      {/* Module-specific Interactive Lab */}
-      {module.id === 'm1' && <LabM1QuadraticSign />}
-      {module.id === 'm2' && <LabM2SpecialFunctions />}
-      {module.id === 'm3' && <LabM3TrigHyperbolic />}
-      {module.id === 'm4' && <LabM4Limits />}
-      {module.id === 'm5' && <LabM5TangentNormal />}
-      {module.id === 'm6' && <LabM6LHospital />}
-      {module.id === 'm7' && <LabM7IntegrationStrategy />}
+    return [...labCardList, ...slideCards];
+  }, [module, onPeekSlide]);
+
+  return (
+    <div className="space-y-4">
+      <div className="rounded-xl border border-slate-200 bg-white p-4 text-center sm:p-5">
+        <h2 className="text-base sm:text-lg font-extrabold text-[#09251C]">
+          {module.tag} · İnteraktif Konu Anlatımı ({module.pageRange})
+        </h2>
+        <p className="mt-1 text-xs sm:text-sm text-slate-600">
+          Kart yığınını sağa/sola kaydırarak veya kart numaralarına dokunarak laboratuvar ve konu özetleri arasında geçiş yapın.
+        </p>
+      </div>
+
+      <InteractiveCardStack cards={stackCards} resetKey={module.id} />
     </div>
   );
 };

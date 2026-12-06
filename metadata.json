@@ -1,6 +1,8 @@
 {
-  "name": "BM103 Bilgisayar Mühendisliğinin Temelleri",
-  "description": "BM103 Bilgisayar Mühendisliğinin Temelleri dersi için PDF sayfalarına dayalı interaktif konu anlatımı, hap bilgiler, A4 özet çıktıları ve 3 senaryolu karma vize sınav platformu.",
+  "name": "Sınav Yoldaşım",
+  "description": "Sınav Yoldaşım: dersler için PDF sayfalarına dayalı interaktif konu anlatımı, hap bilgiler, A4 özet çıktıları ve senaryolu karma sınav platformu.",
   "requestFramePermissions": [],
-  "majorCapabilities": []
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
 }

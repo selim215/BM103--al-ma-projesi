@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { BookOpen, ChevronLeft, ChevronRight, Play, RotateCcw } from 'lucide-react';
 import { WeekModule } from '../types/course';
+import { InteractiveCardStack } from './SwipeDeckPrimitives';
 
 interface InteractiveLabsProps {
   week: WeekModule;
@@ -35,6 +36,8 @@ export const InteractiveLabs: React.FC<InteractiveLabsProps> = ({
   if (week.id === 'w5') return <LabW5 onPeekSlide={onPeekSlide} />;
   if (week.id === 'w6') return <LabW4 onPeekSlide={onPeekSlide} />;
   if (week.id === 'w7') return <LabW6 onPeekSlide={onPeekSlide} />;
+  if (week.id === 'w8') return <LabW8 onPeekSlide={onPeekSlide} />;
+  if (week.id === 'w9') return <LabW9 onPeekSlide={onPeekSlide} />;
   return null;
 };
 
@@ -52,8 +55,8 @@ const LabW0: React.FC<{
     { title: 'İşletim Sistemleri', targetWeek: 'w5', tag: 'Hafta 5' },
     { title: 'Programlama Dilleri ve OOP', targetWeek: 'w6', tag: 'Hafta 6' },
     { title: 'Mikroişlemciler, Mimari ve Makine Dili', targetWeek: 'w7', tag: 'Hafta 7' },
-    { title: 'Bilgisayar Ağları', targetWeek: null, tag: null },
-    { title: 'Sayı Sistemleri', targetWeek: null, tag: null },
+    { title: 'Bilgisayar Ağları', targetWeek: 'w8', tag: 'Hafta 8' },
+    { title: 'Sayı Sistemleri', targetWeek: 'w9', tag: 'Hafta 9' },
     { title: 'Yazılım Mühendisliği', targetWeek: null, tag: null },
     { title: 'Veri Yapıları', targetWeek: null, tag: null },
     { title: 'Veritabanı Sistemleri', targetWeek: null, tag: null },
@@ -63,14 +66,16 @@ const LabW0: React.FC<{
   ];
 
   return (
-    <div className="space-y-5">
-      <section className="rounded-xl border border-slate-200 bg-white p-6">
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
-          <h2 className="text-lg font-bold text-[#09251C]">
-            BM103 Ders Bilgileri ve Değerlendirme Ölçütleri
-          </h2>
-          <SlideRefButton weekId="w1" slideNum={2} onPeekSlide={onPeekSlide} />
-        </div>
+    <InteractiveCardStack
+      resetKey="bm103-w1"
+      cards={[
+        {
+          id: 'w0-info',
+          badge: '1. Kart · Değerlendirme',
+          title: 'BM103 Ders Bilgileri ve Değerlendirme Ölçütleri',
+          headerRight: <SlideRefButton weekId="w1" slideNum={2} onPeekSlide={onPeekSlide} />,
+          content: (
+            <div>
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           <div className="space-y-3 text-sm text-slate-700">
@@ -119,15 +124,16 @@ const LabW0: React.FC<{
             </table>
           </div>
         </div>
-      </section>
-
-      <section className="rounded-xl border border-slate-200 bg-white p-6">
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
-          <h2 className="text-lg font-bold text-[#09251C]">
-            Ders Kitabı, Yardımcı Kaynaklar ve İzlence Başlıkları
-          </h2>
-          <SlideRefButton weekId="w1" slideNum={3} onPeekSlide={onPeekSlide} />
-        </div>
+            </div>
+          ),
+        },
+        {
+          id: 'w0-syllabus',
+          badge: '2. Kart · İzlence',
+          title: 'Ders Kitabı, Yardımcı Kaynaklar ve İzlence Başlıkları',
+          headerRight: <SlideRefButton weekId="w1" slideNum={3} onPeekSlide={onPeekSlide} />,
+          content: (
+            <div>
 
         <ul className="mb-5 list-disc space-y-1.5 pl-5 text-sm text-slate-700">
           <li>
@@ -161,8 +167,11 @@ const LabW0: React.FC<{
             )
           )}
         </div>
-      </section>
-    </div>
+            </div>
+          ),
+        },
+      ]}
+    />
   );
 };
 
@@ -240,19 +249,18 @@ const LabW1: React.FC<{ onPeekSlide: (w: string, s: number) => void }> = ({ onPe
   const g = gens[genFilter];
 
   return (
-    <div className="space-y-5">
-      <section className="rounded-xl border border-slate-200 bg-white p-6">
-        <div className="mb-3 flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
-          <h2 className="text-lg font-bold text-[#09251C]">
-            1. İnteraktif Kuşaklar Zaman Tüneli
-          </h2>
-          <SlideRefButton weekId="w2" slideNum={g.slide} onPeekSlide={onPeekSlide} />
-        </div>
-        <p className="mb-3 text-sm text-slate-600">
-          Bir dönem seçerek o kuşağın teknolojisini, ilk modellerini ve ayırt edici özelliklerini inceleyin:
-        </p>
-
-        <div className="mb-4 flex flex-wrap gap-1.5 rounded-lg bg-[#F5ECE0] p-1.5">
+    <InteractiveCardStack
+      resetKey="bm103-w2"
+      cards={[
+        {
+          id: 'w1-timeline',
+          badge: '1. Kart · Zaman Tüneli',
+          title: 'İnteraktif Kuşaklar Zaman Tüneli',
+          subtitle: 'Bir dönem seçerek o kuşağın teknolojisini, ilk modellerini ve özelliklerini inceleyin.',
+          headerRight: <SlideRefButton weekId="w2" slideNum={g.slide} onPeekSlide={onPeekSlide} />,
+          content: (
+            <div>
+        <div className="mb-4 flex flex-wrap justify-center gap-1.5 rounded-lg bg-[#F5ECE0] p-1.5">
           {[
             { id: '0', label: 'Bilgisayar Öncesi' },
             { id: '1', label: '1. Kuşak (Vakum Tüp)' },
@@ -284,15 +292,15 @@ const LabW1: React.FC<{ onPeekSlide: (w: string, s: number) => void }> = ({ onPe
             ))}
           </ul>
         </div>
-      </section>
-
-      <section className="rounded-xl border border-slate-200 bg-white p-6">
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
-          <h2 className="text-lg font-bold text-[#09251C]">
-            2. Bilgisayar Sisteminin 5 İşlevi ve Giriş–İşleme–Çıktı Akışı
-          </h2>
-          <SlideRefButton weekId="w2" slideNum={26} onPeekSlide={onPeekSlide} />
-        </div>
+            </div>
+          ),
+        },
+        {
+          id: 'w1-ipo',
+          badge: '2. Kart · 5 İşlev',
+          title: 'Bilgisayar Sisteminin 5 İşlevi ve Giriş–İşleme–Çıktı Akışı',
+          headerRight: <SlideRefButton weekId="w2" slideNum={26} onPeekSlide={onPeekSlide} />,
+          content: (
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
           <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
             <div className="text-sm font-bold text-[#09251C]">1. Girdi İşlemleri</div>
@@ -314,15 +322,14 @@ const LabW1: React.FC<{ onPeekSlide: (w: string, s: number) => void }> = ({ onPe
             </p>
           </div>
         </div>
-      </section>
-
-      <section className="rounded-xl border border-slate-200 bg-white p-6">
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
-          <h2 className="text-lg font-bold text-[#09251C]">
-            3. Donanım ve Yazılım Bileşenleri Haritası
-          </h2>
-          <SlideRefButton weekId="w2" slideNum={29} onPeekSlide={onPeekSlide} />
-        </div>
+          ),
+        },
+        {
+          id: 'w1-hwsw',
+          badge: '3. Kart · Donanım & Yazılım',
+          title: 'Donanım ve Yazılım Bileşenleri Haritası',
+          headerRight: <SlideRefButton weekId="w2" slideNum={29} onPeekSlide={onPeekSlide} />,
+          content: (
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
           <div className="min-w-0 overflow-x-auto">
             <h3 className="mb-2 text-sm font-bold text-[#A55704]">Donanım (Hardware)</h3>
@@ -386,8 +393,10 @@ const LabW1: React.FC<{ onPeekSlide: (w: string, s: number) => void }> = ({ onPe
             </table>
           </div>
         </div>
-      </section>
-    </div>
+          ),
+        },
+      ]}
+    />
   );
 };
 
@@ -450,16 +459,17 @@ const LabW2: React.FC<{ onPeekSlide: (w: string, s: number) => void }> = ({ onPe
   const hex = decVal.toString(16).toUpperCase();
 
   return (
-    <div className="space-y-5">
-      <section className="rounded-xl border border-slate-200 bg-white p-6">
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
-          <h2 className="text-lg font-bold text-[#09251C]">
-            1. İnteraktif Lojik Kapı ve Doğruluk Tablosu Simülatörü
-          </h2>
-          <SlideRefButton weekId="w3" slideNum={7} onPeekSlide={onPeekSlide} />
-        </div>
-
-        <div className="mb-4 flex flex-wrap gap-1.5 rounded-lg bg-[#F5ECE0] p-1.5">
+    <InteractiveCardStack
+      resetKey="bm103-w3"
+      cards={[
+        {
+          id: 'w2-gates',
+          badge: '1. Kart · Lojik Kapılar',
+          title: 'İnteraktif Lojik Kapı ve Doğruluk Tablosu Simülatörü',
+          headerRight: <SlideRefButton weekId="w3" slideNum={7} onPeekSlide={onPeekSlide} />,
+          content: (
+            <div>
+        <div className="mb-4 flex flex-wrap justify-center gap-1.5 rounded-lg bg-[#F5ECE0] p-1.5">
           {(['AND', 'OR', 'NOT', 'NAND', 'NOR', 'XOR', 'XNOR'] as GateType[]).map((g) => (
             <button
               key={g}
@@ -485,7 +495,7 @@ const LabW2: React.FC<{ onPeekSlide: (w: string, s: number) => void }> = ({ onPe
               </code>
             </div>
 
-            <div className="mb-4 flex flex-wrap items-center gap-4">
+            <div className="mb-4 flex flex-wrap items-center justify-center sm:justify-start gap-4">
               <div>
                 <div className="mb-1 text-xs font-bold text-slate-600">Giriş A</div>
                 <button
@@ -537,10 +547,11 @@ const LabW2: React.FC<{ onPeekSlide: (w: string, s: number) => void }> = ({ onPe
             </div>
 
             <svg
+              data-no-card-swipe="true"
               width="250"
               height="96"
               viewBox="0 0 250 96"
-              className="h-auto max-w-full rounded-lg border border-slate-200 bg-white"
+              className="mx-auto sm:mx-0 h-auto max-w-full rounded-lg border border-slate-200 bg-white"
               aria-label={`${gateType} lojik kapı diyagramı`}
             >
               <line
@@ -638,15 +649,15 @@ const LabW2: React.FC<{ onPeekSlide: (w: string, s: number) => void }> = ({ onPe
             </table>
           </div>
         </div>
-      </section>
-
-      <section className="rounded-xl border border-slate-200 bg-white p-6">
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
-          <h2 className="text-lg font-bold text-[#09251C]">
-            2. İnteraktif Tabanlar Dönüştürücü (0–15)
-          </h2>
-          <SlideRefButton weekId="w3" slideNum={5} onPeekSlide={onPeekSlide} />
-        </div>
+            </div>
+          ),
+        },
+        {
+          id: 'w2-bases',
+          badge: '2. Kart · Sayı Tabanları',
+          title: 'İnteraktif Tabanlar Dönüştürücü (0–15)',
+          headerRight: <SlideRefButton weekId="w3" slideNum={5} onPeekSlide={onPeekSlide} />,
+          content: (
 
         <div className="rounded-xl border border-slate-200 bg-slate-50 p-5">
           <label className="block text-sm font-bold text-[#09251C]" htmlFor="dec-slider">
@@ -678,15 +689,14 @@ const LabW2: React.FC<{ onPeekSlide: (w: string, s: number) => void }> = ({ onPe
             </div>
           </div>
         </div>
-      </section>
-
-      <section className="rounded-xl border border-slate-200 bg-white p-6">
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
-          <h2 className="text-lg font-bold text-[#09251C]">
-            3. Boole İndirgeme Çözüm Adımları ve Karnaugh Diyagramı
-          </h2>
-          <SlideRefButton weekId="w3" slideNum={20} onPeekSlide={onPeekSlide} />
-        </div>
+          ),
+        },
+        {
+          id: 'w2-karnaugh',
+          badge: '3. Kart · Boole & Karnaugh',
+          title: 'Boole İndirgeme Çözüm Adımları ve Karnaugh Diyagramı',
+          headerRight: <SlideRefButton weekId="w3" slideNum={20} onPeekSlide={onPeekSlide} />,
+          content: (
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
           <pre className="min-w-0 overflow-x-auto rounded-lg bg-slate-900 p-4 font-mono text-xs leading-relaxed text-slate-100">
 {`Soru 1: ABC + ABC' + AB' + BC'
@@ -714,8 +724,10 @@ F(x,y,z) = x'yz' + x'yz + xy'z' + xy'z
 Sonuç: F(x,y,z) = x'y + xy'`}
           </pre>
         </div>
-      </section>
-    </div>
+          ),
+        },
+      ]}
+    />
   );
 };
 
@@ -772,14 +784,15 @@ const LabW3: React.FC<{ onPeekSlide: (w: string, s: number) => void }> = ({ onPe
   const safeStep = Math.min(algoStep, tr.steps.length - 1);
 
   return (
-    <div className="space-y-5">
-      <section className="rounded-xl border border-slate-200 bg-white p-6">
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
-          <h2 className="text-lg font-bold text-[#09251C]">
-            1. Akış Şeması 8 Standart Sembolü
-          </h2>
-          <SlideRefButton weekId="w4" slideNum={9} onPeekSlide={onPeekSlide} />
-        </div>
+    <InteractiveCardStack
+      resetKey="bm103-w4"
+      cards={[
+        {
+          id: 'w3-symbols',
+          badge: '1. Kart · Akış Sembolleri',
+          title: 'Akış Şeması 8 Standart Sembolü',
+          headerRight: <SlideRefButton weekId="w4" slideNum={9} onPeekSlide={onPeekSlide} />,
+          content: (
 
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
           <div className="min-w-0 overflow-x-auto">
@@ -840,17 +853,16 @@ const LabW3: React.FC<{ onPeekSlide: (w: string, s: number) => void }> = ({ onPe
             </table>
           </div>
         </div>
-      </section>
-
-      <section className="rounded-xl border border-slate-200 bg-white p-6">
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
-          <h2 className="text-lg font-bold text-[#09251C]">
-            2. İnteraktif Algoritma Adım İzleyici
-          </h2>
-          <SlideRefButton weekId="w4" slideNum={tr.slide} onPeekSlide={onPeekSlide} />
-        </div>
-
-        <div className="mb-4 flex flex-wrap gap-1.5 rounded-lg bg-[#F5ECE0] p-1.5">
+          ),
+        },
+        {
+          id: 'w3-algo-tracer',
+          badge: '2. Kart · Algoritma İzleyici',
+          title: 'İnteraktif Algoritma Adım İzleyici',
+          headerRight: <SlideRefButton weekId="w4" slideNum={tr.slide} onPeekSlide={onPeekSlide} />,
+          content: (
+            <div>
+        <div className="mb-4 flex flex-wrap justify-center gap-1.5 rounded-lg bg-[#F5ECE0] p-1.5">
           {[
             { id: 'sum20', label: '1–20 Toplamı' },
             { id: 'fact', label: 'N! Faktöriyel' },
@@ -874,10 +886,10 @@ const LabW3: React.FC<{ onPeekSlide: (w: string, s: number) => void }> = ({ onPe
           ))}
         </div>
 
-        <div className="rounded-xl border border-slate-200 bg-slate-50 p-5">
-          <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
-            <strong className="text-sm text-[#09251C]">{tr.title}</strong>
-            <div className="flex items-center gap-2">
+        <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 sm:p-5">
+          <div className="mb-3 flex flex-col sm:flex-row flex-wrap items-center justify-between gap-3">
+            <strong className="text-center sm:text-left text-sm text-[#09251C]">{tr.title}</strong>
+            <div className="flex flex-wrap items-center justify-center gap-2">
               <button
                 type="button"
                 onClick={() => setAlgoStep((s) => Math.max(0, s - 1))}
@@ -924,8 +936,11 @@ const LabW3: React.FC<{ onPeekSlide: (w: string, s: number) => void }> = ({ onPe
             ))}
           </div>
         </div>
-      </section>
-    </div>
+            </div>
+          ),
+        },
+      ]}
+    />
   );
 };
 
@@ -958,16 +973,17 @@ const LabW4: React.FC<{ onPeekSlide: (w: string, s: number) => void }> = ({ onPe
   const pc = pCodes[paradigm];
 
   return (
-    <div className="space-y-5">
-      <section className="rounded-xl border border-slate-200 bg-white p-6">
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
-          <h2 className="text-lg font-bold text-[#09251C]">
-            1. Aynı Problem (1&apos;den 5&apos;e Toplam), 4 Farklı Paradigma
-          </h2>
-          <SlideRefButton weekId="w6" slideNum={17} onPeekSlide={onPeekSlide} />
-        </div>
-
-        <div className="mb-4 flex flex-wrap gap-1.5 rounded-lg bg-[#F5ECE0] p-1.5">
+    <InteractiveCardStack
+      resetKey="bm103-w6"
+      cards={[
+        {
+          id: 'w4-paradigms',
+          badge: '1. Kart · Paradigmalar',
+          title: "Aynı Problem (1'den 5'e Toplam), 4 Farklı Paradigma",
+          headerRight: <SlideRefButton weekId="w6" slideNum={17} onPeekSlide={onPeekSlide} />,
+          content: (
+            <div>
+        <div className="mb-4 flex flex-wrap justify-center gap-1.5 rounded-lg bg-[#F5ECE0] p-1.5">
           {[
             { id: 'emirsel', label: 'Emirsel' },
             { id: 'bildirimsel', label: 'Bildirimsel (SQL)' },
@@ -995,15 +1011,15 @@ const LabW4: React.FC<{ onPeekSlide: (w: string, s: number) => void }> = ({ onPe
             {pc.code}
           </pre>
         </div>
-      </section>
-
-      <section className="rounded-xl border border-slate-200 bg-white p-6">
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
-          <h2 className="text-lg font-bold text-[#09251C]">
-            2. Bir Programın Yolculuğu ve Hibrit Java Akışı
-          </h2>
-          <SlideRefButton weekId="w6" slideNum={35} onPeekSlide={onPeekSlide} />
-        </div>
+            </div>
+          ),
+        },
+        {
+          id: 'w4-journey',
+          badge: '2. Kart · Derleme & Java',
+          title: 'Bir Programın Yolculuğu ve Hibrit Java Akışı',
+          headerRight: <SlideRefButton weekId="w6" slideNum={35} onPeekSlide={onPeekSlide} />,
+          content: (
 
         <div className="space-y-4 rounded-xl border border-slate-200 bg-slate-50 p-5">
           <div>
@@ -1038,18 +1054,16 @@ const LabW4: React.FC<{ onPeekSlide: (w: string, s: number) => void }> = ({ onPe
             </div>
           </div>
         </div>
-      </section>
-
-      <section className="rounded-xl border border-slate-200 bg-white p-6">
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
-          <h2 className="text-lg font-bold text-[#09251C]">
-            3. İnteraktif OOP Laboratuvarı: Kapsülleme ve Çok Biçimlilik
-          </h2>
-          <SlideRefButton weekId="w6" slideNum={45} onPeekSlide={onPeekSlide} />
-        </div>
-
-        <div className="rounded-xl border border-slate-200 bg-slate-50 p-5">
-          <div className="mb-4 flex flex-wrap gap-2">
+          ),
+        },
+        {
+          id: 'w4-oop',
+          badge: '3. Kart · OOP Lab',
+          title: 'İnteraktif OOP Laboratuvarı: Kapsülleme ve Çok Biçimlilik',
+          headerRight: <SlideRefButton weekId="w6" slideNum={45} onPeekSlide={onPeekSlide} />,
+          content: (
+        <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 sm:p-5">
+          <div className="mb-4 flex flex-wrap justify-center gap-2">
             <button
               type="button"
               onClick={() =>
@@ -1088,8 +1102,10 @@ const LabW4: React.FC<{ onPeekSlide: (w: string, s: number) => void }> = ({ onPe
             {oopLog}
           </div>
         </div>
-      </section>
-    </div>
+          ),
+        },
+      ]}
+    />
   );
 };
 
@@ -1110,14 +1126,15 @@ const LabW5: React.FC<{ onPeekSlide: (w: string, s: number) => void }> = ({ onPe
   ];
 
   return (
-    <div className="space-y-5">
-      <section className="rounded-xl border border-slate-200 bg-white p-6">
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
-          <h2 className="text-lg font-bold text-[#09251C]">
-            1. İnteraktif Proses Durum Modeli Simülatörü
-          </h2>
-          <SlideRefButton weekId="w5" slideNum={35} onPeekSlide={onPeekSlide} />
-        </div>
+    <InteractiveCardStack
+      resetKey="bm103-w5"
+      cards={[
+        {
+          id: 'w5-process',
+          badge: '1. Kart · Proses Modeli',
+          title: 'İnteraktif Proses Durum Modeli Simülatörü',
+          headerRight: <SlideRefButton weekId="w5" slideNum={35} onPeekSlide={onPeekSlide} />,
+          content: (
 
         <div className="rounded-xl border border-slate-200 bg-slate-50 p-5">
           <div className="mb-5 flex flex-wrap justify-center gap-3">
@@ -1214,15 +1231,14 @@ const LabW5: React.FC<{ onPeekSlide: (w: string, s: number) => void }> = ({ onPe
             {procLog}
           </div>
         </div>
-      </section>
-
-      <section className="rounded-xl border border-slate-200 bg-white p-6">
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
-          <h2 className="text-lg font-bold text-[#09251C]">
-            2. Yarış Yönetimi ve Kilitlenme (Deadlock — Coffman Koşulları)
-          </h2>
-          <SlideRefButton weekId="w5" slideNum={42} onPeekSlide={onPeekSlide} />
-        </div>
+          ),
+        },
+        {
+          id: 'w5-deadlock',
+          badge: '2. Kart · Deadlock',
+          title: 'Yarış Yönetimi ve Kilitlenme (Deadlock — Coffman Koşulları)',
+          headerRight: <SlideRefButton weekId="w5" slideNum={42} onPeekSlide={onPeekSlide} />,
+          content: (
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           <div>
@@ -1266,8 +1282,10 @@ const LabW5: React.FC<{ onPeekSlide: (w: string, s: number) => void }> = ({ onPe
             </p>
           </div>
         </div>
-      </section>
-    </div>
+          ),
+        },
+      ]}
+    />
   );
 };
 
@@ -1351,20 +1369,18 @@ const LabW6: React.FC<{ onPeekSlide: (w: string, s: number) => void }> = ({ onPe
   };
 
   return (
-    <div className="space-y-5">
-      <section className="rounded-xl border border-slate-200 bg-white p-6">
-        <div className="mb-3 flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
-          <h2 className="text-lg font-bold text-[#09251C]">
-            1. İnteraktif Sanal Makine (Ek-C) Çalıştırıcısı
-          </h2>
-          <SlideRefButton weekId="w7" slideNum={40} onPeekSlide={onPeekSlide} />
-        </div>
-        <p className="mb-3 text-sm text-slate-600">
-          Sayfa 40–42&apos;deki toplama programını (<code>156C, 166D, 5056, 306E, C000</code>) adım adım çalıştırın:
-        </p>
-
-        <div className="rounded-xl border border-slate-200 bg-slate-50 p-5">
-          <div className="mb-4 flex flex-wrap items-center gap-4">
+    <InteractiveCardStack
+      resetKey="bm103-w7"
+      cards={[
+        {
+          id: 'w6-vm',
+          badge: '1. Kart · Sanal Makine',
+          title: 'İnteraktif Sanal Makine (Ek-C) Çalıştırıcısı',
+          subtitle: "Sayfa 40–42'deki toplama programını (156C, 166D, 5056, 306E, C000) adım adım çalıştırın.",
+          headerRight: <SlideRefButton weekId="w7" slideNum={40} onPeekSlide={onPeekSlide} />,
+          content: (
+        <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 sm:p-5">
+          <div className="mb-4 flex flex-wrap items-center justify-center gap-4">
             <label className="text-xs font-bold text-slate-700">
               Hücre [6C]:
               <input
@@ -1387,7 +1403,7 @@ const LabW6: React.FC<{ onPeekSlide: (w: string, s: number) => void }> = ({ onPe
                 className="ml-2 w-20 rounded border border-slate-300 bg-white px-2 py-1 font-mono text-sm"
               />
             </label>
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap justify-center gap-2">
               <button
                 type="button"
                 onClick={() => setVmStep(0)}
@@ -1485,17 +1501,16 @@ const LabW6: React.FC<{ onPeekSlide: (w: string, s: number) => void }> = ({ onPe
             {cur.desc}
           </div>
         </div>
-      </section>
-
-      <section className="rounded-xl border border-slate-200 bg-white p-6">
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
-          <h2 className="text-lg font-bold text-[#09251C]">
-            2. Adresleme Modları Gezgini
-          </h2>
-          <SlideRefButton weekId="w7" slideNum={20} onPeekSlide={onPeekSlide} />
-        </div>
-
-        <div className="mb-4 flex flex-wrap gap-1.5 rounded-lg bg-[#F5ECE0] p-1.5">
+          ),
+        },
+        {
+          id: 'w6-addr',
+          badge: '2. Kart · Adresleme',
+          title: 'Adresleme Modları Gezgini',
+          headerRight: <SlideRefButton weekId="w7" slideNum={20} onPeekSlide={onPeekSlide} />,
+          content: (
+            <div>
+        <div className="mb-4 flex flex-wrap justify-center gap-1.5 rounded-lg bg-[#F5ECE0] p-1.5">
           {Object.keys(addrModes).map((m) => (
             <button
               key={m}
@@ -1519,7 +1534,700 @@ const LabW6: React.FC<{ onPeekSlide: (w: string, s: number) => void }> = ({ onPe
           </code>{' '}
           — {addrModes[busMode].desc}
         </div>
-      </section>
-    </div>
+            </div>
+          ),
+        },
+      ]}
+    />
+  );
+};
+
+// ============================================================================
+// HAFTA 8: BİLGİSAYAR AĞLARI
+// ============================================================================
+const LabW8: React.FC<{ onPeekSlide: (w: string, s: number) => void }> = ({ onPeekSlide }) => {
+  const [selectedTopo, setSelectedTopo] = useState<'Bus' | 'Ring' | 'Star' | 'Tree' | 'Mesh'>('Star');
+  const [meshNodes, setMeshNodes] = useState<number>(6);
+  const [selectedDevice, setSelectedDevice] = useState<
+    'NIC' | 'Repeater' | 'Hub' | 'Bridge' | 'Switch' | 'Router' | 'Modem'
+  >('Switch');
+  const [dnsStep, setDnsStep] = useState<number>(0);
+
+  const topologies: Record<
+    'Bus' | 'Ring' | 'Star' | 'Tree' | 'Mesh',
+    {
+      trName: string;
+      cableCost: string;
+      singleFault: string;
+      pros: string;
+      cons: string;
+      usage: string;
+    }
+  > = {
+    Bus: {
+      trName: 'Doğrusal (Bus)',
+      cableCost: 'Çok az kablo · Düşük maliyet',
+      singleFault: 'Tek cihaz arızası etkilemez; ANA KABLO koparsa tüm ağ çöker',
+      pros: 'Kurulumu basit ve ekonomik, cihaz ekle/çıkar kolay',
+      cons: 'Aynı anda 1 gönderim, düşük performans, zayıf güvenlik',
+      usage: 'Eski Ethernet ağları, basit hat yapıları',
+    },
+    Ring: {
+      trName: 'Halka (Ring / Token Ring)',
+      cableCost: 'Orta/yüksek kablo',
+      singleFault: 'Tekli halkada 1 cihaz arızası ağı bozabilir (çift yönlüde aşılır)',
+      pros: 'Tüm düğümler eşit yetkili, sunucusuz, yeni cihaz performansı az etkiler',
+      cons: 'Veri diğer cihazlardan geçer, jeton (token) bekleme gecikmesi',
+      usage: 'Token Ring, FDDI fiber halkalar',
+    },
+    Star: {
+      trName: 'Yıldız (Star)',
+      cableCost: 'Fazla kablo · Orta maliyet',
+      singleFault: 'Tek uç arızası ağı etkilemez; MERKEZ (Switch/Hub) çökerse ağ çöker',
+      pros: 'Switch ile hızlı/güvenli, eşzamanlı çok iletişim, arıza tespiti kolay',
+      cons: 'Merkezi cihaza bağımlılık, merkez-uç kablo uzunluğu fazla',
+      usage: 'Günümüz ev, okul ve ofis LAN ağları (en yaygın)',
+    },
+    Tree: {
+      trName: 'Ağaç (Tree / Hiyerarşik)',
+      cableCost: 'Karmaşık ve fazla kablolama',
+      singleFault: 'Kök (root) arızası tüm alt dalları etkiler',
+      pros: 'Kolay genişler, bölümler/departmanlar mantıksal ayrılır',
+      cons: 'Üst katmanlarda trafik yoğunlaşır, büyük ağlarda yönetimi zorlaşır',
+      usage: 'Büyük kampüsler ve kurumsal omurga ağları',
+    },
+    Mesh: {
+      trName: 'Örgü (Full / Hibrit Mesh)',
+      cableCost: 'Çok yüksek kablo · n(n−1)/2 tam bağlantı',
+      singleFault: 'En dayanıklı yapı; bir bağlantı kopsa alternatif yoldan devam eder',
+      pros: 'Yüksek yedeklilik, darboğaz yok, gizlilik/güvenlik yüksek',
+      cons: 'Tam örgüde kablolama ve port maliyeti aşırı büyür (10 düğüm → 45 kablo)',
+      usage: 'WAN omurgaları, banka merkezleri (kısmi/hibrit örgü)',
+    },
+  };
+
+  const devices: Record<
+    'NIC' | 'Repeater' | 'Hub' | 'Bridge' | 'Switch' | 'Router' | 'Modem',
+    { layerScope: string; looksAt: string; action: string; note: string }
+  > = {
+    NIC: {
+      layerScope: 'Ağ Kartı (RJ-45 / Wi-Fi)',
+      looksAt: 'Kendi 48-bit MAC adresi',
+      action: 'Bilgisayarı fiziksel ağ ortamına bağlar.',
+      note: 'İlk 24 bit üretici (OUI), son 24 bit cihaza özgüdür.',
+    },
+    Repeater: {
+      layerScope: 'Tekrarlayıcı (Fiziksel)',
+      looksAt: 'Hiçbir adrese bakmaz',
+      action: 'Zayıflayan sinyali alıp güçlendirerek yeniden iletir.',
+      note: 'Paket filtrelemesi veya yönlendirme yapmaz.',
+    },
+    Hub: {
+      layerScope: 'Dağıtıcı (Çoklu Repeater)',
+      looksAt: 'Hiçbir adrese bakmaz',
+      action: 'Bir porttan gelen veriyi diğer TÜM portlara kopyalar.',
+      note: 'Aynı anda tek iletim olur; çarpışma (CSMA/CD) olasılığı yüksektir.',
+    },
+    Bridge: {
+      layerScope: 'Köprü',
+      looksAt: 'MAC adresi',
+      action: 'İki benzer LAN’ı bağlar; yalnızca karşı tarafa geçmesi gereken trafiği filtreler.',
+      note: 'Switch’in temel çalışma mantığının öncüsüdür.',
+    },
+    Switch: {
+      layerScope: 'Anahtar (Yerel Ağ Merkezi)',
+      looksAt: 'MAC adres tablosu',
+      action: 'Gelen çerçeveyi tüm portlara değil yalnızca hedef MAC portuna iletir.',
+      note: 'Eşzamanlı çok iletişime izin verir; full-duplex ağda çarpışma olmaz.',
+    },
+    Router: {
+      layerScope: 'Yönlendirici (Ağlar Arası)',
+      looksAt: 'IP adresi (İletim Tablosu)',
+      action: 'Farklı ağları (LAN–WAN) bağlar; LAN kurar, DHCP dağıtır, NAT ve yönlendirme yapar.',
+      note: 'Evdeki 192.168.1.x cihazlarını tek public IP ile İnternet’e çıkarır.',
+    },
+    Modem: {
+      layerScope: 'MOdulator / DEModulator',
+      looksAt: 'Sinyal ↔ Dijital veri',
+      action: 'Dijital veriyi telefon (ADSL), fiber (ONT), kablo, uydu veya 4G/5G sinyaline çevirir.',
+      note: 'Modülasyon (veri→sinyal) ve Demodülasyon (sinyal→veri) yapar.',
+    },
+  };
+
+  const dnsSteps = [
+    {
+      title: '1. Kullanıcı İsteği',
+      detail: 'Tarayıcıya "www.hosting.com.tr" yazılır; yerel önbellekte IP yoksa DNS çözümleyicisine (Resolver) başvurulur.',
+    },
+    {
+      title: '2. Resolver → Kök (Root) Sunucu',
+      detail: 'İSS veya ağın DNS Çözümleyicisi, dünyanın temel kök (Root) sunucusuna ".tr" alanının nerede olduğunu sorar.',
+    },
+    {
+      title: '3. Root → TLD Yönlendirmesi',
+      detail: 'Kök sunucu IP’yi bilmez; ".tr" / ".com.tr" uzantısından sorumlu Üst Düzey Alan Adı (TLD) sunucusunun adresini verir.',
+    },
+    {
+      title: '4. Resolver → TLD Sunucusu',
+      detail: 'Çözümleyici bu kez TLD sunucusuna "hosting.com.tr" yetkili sunucusunu sorar.',
+    },
+    {
+      title: '5. TLD → Yetkili (Authoritative) Sunucu',
+      detail: 'TLD sunucusu, "hosting.com.tr" alan adının gerçek kayıtlarını tutan Yetkili Ad Sunucusu adresini bildirir.',
+    },
+    {
+      title: '6. Yetkili Sunucu → Kesin IP Cevabı',
+      detail: 'Çözümleyici Yetkili Sunucu’ya sorar ve kesin IP adresi (ör. 185.87.252.100) geri döner.',
+    },
+    {
+      title: '7. Tarayıcıya Dönüş & Bağlantı',
+      detail: 'Resolver IP’yi tarayıcıya iletir ve önbelleğe alır; tarayıcı 185.87.252.100 üzerinden web sayfasını ister.',
+    },
+  ];
+
+  const meshLinks = (meshNodes * (meshNodes - 1)) / 2;
+  const activeTopo = topologies[selectedTopo];
+  const activeDev = devices[selectedDevice];
+
+  return (
+    <InteractiveCardStack
+      resetKey="bm103-w8"
+      cards={[
+        {
+          id: 'w8-topo',
+          badge: '1. Kart · Topoloji & Mesh Hesabı',
+          title: 'Ağ Topolojileri ve Tam Örgü (Mesh) Bağlantı Hesaplayıcı',
+          headerRight: <SlideRefButton weekId="w8" slideNum={19} onPeekSlide={onPeekSlide} />,
+          content: (
+            <div className="space-y-5">
+              <div className="flex flex-wrap justify-center gap-1.5 rounded-lg bg-[#F5ECE0] p-1.5">
+                {(['Bus', 'Ring', 'Star', 'Tree', 'Mesh'] as const).map((t) => (
+                  <button
+                    key={t}
+                    type="button"
+                    onClick={() => setSelectedTopo(t)}
+                    className={`rounded-md px-3.5 py-1.5 text-xs font-bold transition-colors whitespace-nowrap ${
+                      selectedTopo === t
+                        ? 'bg-[#09251C] text-[#F8EADC] shadow-sm'
+                        : 'text-slate-700 hover:bg-white'
+                    }`}
+                  >
+                    {t}
+                  </button>
+                ))}
+              </div>
+
+              <div className="rounded-xl border border-slate-200 bg-[#FAF6F0] p-4 space-y-2.5 text-sm">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2">
+                  <strong className="text-base text-[#09251C]">{activeTopo.trName} Topolojisi</strong>
+                  <span className="rounded bg-[#F8EADC] px-2.5 py-0.5 text-xs font-bold text-[#A55704]">
+                    {activeTopo.cableCost}
+                  </span>
+                </div>
+                <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 text-xs leading-relaxed">
+                  <div className="rounded-lg border border-emerald-200 bg-emerald-50/70 p-2.5 text-emerald-950">
+                    <span className="font-bold">Avantaj:</span> {activeTopo.pros}
+                  </div>
+                  <div className="rounded-lg border border-rose-200 bg-rose-50/70 p-2.5 text-rose-950">
+                    <span className="font-bold">Dezavantaj:</span> {activeTopo.cons}
+                  </div>
+                  <div className="rounded-lg border border-slate-200 bg-white p-2.5 text-slate-800">
+                    <span className="font-bold text-[#09251C]">Arıza Etkisi:</span> {activeTopo.singleFault}
+                  </div>
+                  <div className="rounded-lg border border-slate-200 bg-white p-2.5 text-slate-800">
+                    <span className="font-bold text-[#A55704]">Tipik Kullanım:</span> {activeTopo.usage}
+                  </div>
+                </div>
+              </div>
+
+              <div className="rounded-xl border border-[#09251C]/15 bg-white p-4">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <div className="text-xs font-bold uppercase tracking-wide text-[#A55704]">
+                      Tam Örgü (Full Mesh) Formülü: n(n−1) / 2
+                    </div>
+                    <div className="text-sm font-bold text-[#09251C]">
+                      Düğüm Sayısı (n): <span className="font-mono text-[#A55704]">{meshNodes}</span>
+                    </div>
+                  </div>
+                  <div className="rounded-lg bg-[#09251C] px-4 py-2 text-center text-[#F8EADC]">
+                    <div className="text-[10px] uppercase tracking-wide text-[#F3D2AF]">Gerekli Kablo / Hat</div>
+                    <div className="font-mono text-xl font-extrabold tabular-nums">
+                      {meshNodes}×{meshNodes - 1}/2 = {meshLinks}
+                    </div>
+                  </div>
+                </div>
+                <input
+                  type="range"
+                  min={3}
+                  max={20}
+                  value={meshNodes}
+                  onChange={(e) => setMeshNodes(Number(e.target.value))}
+                  aria-label="Tam örgü düğüm sayısı"
+                  className="mt-3 w-full accent-[#A55704]"
+                />
+                <div className="mt-1 flex justify-between font-mono text-[11px] text-slate-500">
+                  <span>n=3 (3 hat)</span>
+                  <span>n=5 (10 hat)</span>
+                  <span>n=10 (45 hat)</span>
+                  <span>n=20 (190 hat)</span>
+                </div>
+              </div>
+            </div>
+          ),
+        },
+        {
+          id: 'w8-devices-dns',
+          badge: '2. Kart · Cihazlar & DNS Akışı',
+          title: 'Ağ Cihazları Karşılaştırıcı & 7 Adımlı DNS İzleyici',
+          headerRight: <SlideRefButton weekId="w8" slideNum={33} onPeekSlide={onPeekSlide} />,
+          content: (
+            <div className="space-y-5">
+              <div>
+                <div className="mb-2 text-xs font-bold text-[#09251C]">
+                  Ağ Cihazı Seçin (Neye Bakar? Ne Yapar?)
+                </div>
+                <div className="flex flex-wrap gap-1.5 rounded-lg bg-[#F5ECE0] p-1.5">
+                  {(['NIC', 'Repeater', 'Hub', 'Bridge', 'Switch', 'Router', 'Modem'] as const).map((d) => (
+                    <button
+                      key={d}
+                      type="button"
+                      onClick={() => setSelectedDevice(d)}
+                      className={`rounded-md px-3 py-1.5 text-xs font-bold transition-colors whitespace-nowrap ${
+                        selectedDevice === d
+                          ? 'bg-[#09251C] text-[#F8EADC] shadow-sm'
+                          : 'text-slate-700 hover:bg-white'
+                      }`}
+                    >
+                      {d}
+                    </button>
+                  ))}
+                </div>
+                <div className="mt-3 rounded-xl border border-slate-200 bg-[#FAF6F0] p-4 text-xs sm:text-sm space-y-1.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="font-extrabold text-[#09251C]">{selectedDevice} — {activeDev.layerScope}</span>
+                    <span className="rounded bg-[#09251C] px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#F8EADC]">
+                      Baktığı Bilgi: {activeDev.looksAt}
+                    </span>
+                  </div>
+                  <p className="text-slate-800">{activeDev.action}</p>
+                  <p className="text-xs font-medium text-[#A55704]">Not: {activeDev.note}</p>
+                </div>
+              </div>
+
+              <div className="rounded-xl border border-slate-200 bg-white p-4">
+                <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <div className="text-xs font-bold uppercase tracking-wide text-[#A55704]">
+                      DNS Çözümleme Simülatörü (Sayfa 42)
+                    </div>
+                    <div className="text-sm font-bold text-[#09251C]">
+                      www.hosting.com.tr → 185.87.252.100
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      disabled={dnsStep === 0}
+                      onClick={() => setDnsStep((s) => Math.max(0, s - 1))}
+                      className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-40"
+                    >
+                      <ChevronLeft className="h-3.5 w-3.5" />
+                      Geri
+                    </button>
+                    <button
+                      type="button"
+                      disabled={dnsStep >= dnsSteps.length - 1}
+                      onClick={() => setDnsStep((s) => Math.min(dnsSteps.length - 1, s + 1))}
+                      className="inline-flex items-center gap-1 rounded-lg bg-[#09251C] px-2.5 py-1.5 text-xs font-semibold text-[#F8EADC] hover:bg-[#0f3a2c] disabled:opacity-40"
+                    >
+                      İleri
+                      <ChevronRight className="h-3.5 w-3.5" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setDnsStep(0)}
+                      aria-label="DNS adımını sıfırla"
+                      className="inline-flex items-center rounded-lg border border-slate-300 bg-white p-1.5 text-slate-600 hover:bg-slate-50"
+                    >
+                      <RotateCcw className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                </div>
+
+                <div className="mb-3 flex flex-wrap gap-1">
+                  {dnsSteps.map((_, idx) => (
+                    <button
+                      key={idx}
+                      type="button"
+                      onClick={() => setDnsStep(idx)}
+                      className={`rounded px-2.5 py-1 font-mono text-xs font-bold ${
+                        idx === dnsStep
+                          ? 'bg-[#A55704] text-[#F8EADC]'
+                          : idx < dnsStep
+                          ? 'bg-emerald-100 text-emerald-900'
+                          : 'bg-slate-100 text-slate-600'
+                      }`}
+                    >
+                      {idx + 1}
+                    </button>
+                  ))}
+                </div>
+
+                <div className="rounded-lg border border-[#09251C]/15 bg-[#FAF6F0] p-3 text-sm">
+                  <div className="font-bold text-[#09251C]">{dnsSteps[dnsStep].title}</div>
+                  <p className="mt-1 text-xs leading-relaxed text-slate-700">{dnsSteps[dnsStep].detail}</p>
+                </div>
+              </div>
+            </div>
+          ),
+        },
+      ]}
+    />
+  );
+};
+
+// ============================================================================
+// HAFTA 9: SAYI SİSTEMLERİ
+// ============================================================================
+const LabW9: React.FC<{ onPeekSlide: (w: string, s: number) => void }> = ({ onPeekSlide }) => {
+  const [decValue, setDecValue] = useState<number>(41);
+  const [signedVal, setSignedVal] = useState<number>(-35);
+  const [addA, setAddA] = useState<number>(5);
+  const [addB, setAddB] = useState<number>(4);
+  const [rleInput, setRleInput] = useState<string>('AAAAAABBBCCCCD');
+
+  const safeDec = Math.max(0, Math.min(4095, Math.floor(Number.isFinite(decValue) ? decValue : 0)));
+  const binStr = safeDec.toString(2);
+  const octStr = safeDec.toString(8);
+  const hexStr = safeDec.toString(16).toUpperCase();
+
+  // Compute division by 2 steps
+  const divSteps: Array<{ n: number; q: number; r: number }> = [];
+  if (safeDec === 0) {
+    divSteps.push({ n: 0, q: 0, r: 0 });
+  } else {
+    let cur = safeDec;
+    while (cur > 0) {
+      divSteps.push({ n: cur, q: Math.floor(cur / 2), r: cur % 2 });
+      cur = Math.floor(cur / 2);
+    }
+  }
+
+  // Group binary for Octal (3-bit) & Hex (4-bit)
+  const padTo = (s: string, group: number) => {
+    const rem = s.length % group;
+    const padded = rem === 0 ? s : '0'.repeat(group - rem) + s;
+    const parts: string[] = [];
+    for (let i = 0; i < padded.length; i += group) {
+      parts.push(padded.slice(i, i + group));
+    }
+    return parts;
+  };
+  const octGroups = padTo(binStr, 3);
+  const hexGroups = padTo(binStr, 4);
+
+  // 8-bit Signed representations (-128..127)
+  const clampedSigned = Math.max(-128, Math.min(127, Math.round(signedVal)));
+  const to8Bit = (n: number) => ((n & 0xff) >>> 0).toString(2).padStart(8, '0');
+  const signMag8 =
+    clampedSigned === -128
+      ? 'Gösterilemez (−127..+127)'
+      : (clampedSigned < 0 ? '1' : '0') + Math.abs(clampedSigned).toString(2).padStart(7, '0');
+  const twosComp8 = to8Bit(clampedSigned);
+  const excess128 = to8Bit(clampedSigned + 128);
+
+  // 4-bit Two's complement addition & overflow
+  const to4Bit = (n: number) => ((n & 0xf) >>> 0).toString(2).padStart(4, '0');
+  const raw4Sum = addA + addB;
+  const wrapped4 = ((raw4Sum + 8) % 16 + 16) % 16 - 8;
+  const isOverflow4 = raw4Sum > 7 || raw4Sum < -8;
+
+  // RLE live encoder
+  const cleanRleInput = rleInput.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 32) || 'A';
+  let rleEncoded = '';
+  let runChar = cleanRleInput[0];
+  let runCount = 1;
+  for (let i = 1; i < cleanRleInput.length; i++) {
+    if (cleanRleInput[i] === runChar) {
+      runCount++;
+    } else {
+      rleEncoded += `${runCount}${runChar}`;
+      runChar = cleanRleInput[i];
+      runCount = 1;
+    }
+  }
+  rleEncoded += `${runCount}${runChar}`;
+  const rleGainPct = Math.round((1 - rleEncoded.length / cleanRleInput.length) * 100);
+
+  return (
+    <InteractiveCardStack
+      resetKey="bm103-w9"
+      cards={[
+        {
+          id: 'w9-base',
+          badge: '1. Kart · Taban Dönüşümü',
+          title: 'Onlu → İkili (÷2 Adımları), 3’lü Sekizli ve 4’lü Onaltılı Gruplama',
+          headerRight: <SlideRefButton weekId="w9" slideNum={17} onPeekSlide={onPeekSlide} />,
+          content: (
+            <div className="space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-[#FAF6F0] p-3.5">
+                <div className="flex flex-wrap items-center gap-2">
+                  <label className="text-xs font-bold text-[#09251C]" htmlFor="w9-dec-input">
+                    Onlu Sayı (0–4095):
+                  </label>
+                  <input
+                    id="w9-dec-input"
+                    type="number"
+                    min={0}
+                    max={4095}
+                    value={safeDec}
+                    onChange={(e) => setDecValue(Number(e.target.value))}
+                    className="w-24 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 font-mono text-sm font-bold text-[#09251C]"
+                  />
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {[41, 141, 255, 334, 427].map((preset) => (
+                    <button
+                      key={preset}
+                      type="button"
+                      onClick={() => setDecValue(preset)}
+                      className={`rounded-md border px-2.5 py-1 font-mono text-xs font-bold transition-colors ${
+                        safeDec === preset
+                          ? 'border-[#09251C] bg-[#09251C] text-[#F8EADC]'
+                          : 'border-slate-200 bg-white text-slate-700 hover:bg-[#F8EADC]'
+                      }`}
+                    >
+                      {preset}₁₀
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                <div className="rounded-xl border border-[#09251C]/20 bg-white p-3.5">
+                  <div className="text-[11px] font-bold uppercase text-slate-500">İkili (Taban 2)</div>
+                  <div className="mt-1 break-all font-mono text-lg font-extrabold text-[#09251C]">{binStr}₂</div>
+                </div>
+                <div className="rounded-xl border border-[#09251C]/20 bg-white p-3.5">
+                  <div className="text-[11px] font-bold uppercase text-slate-500">Sekizli (3’lü Grup)</div>
+                  <div className="mt-1 font-mono text-lg font-extrabold text-[#A55704]">{octStr}₈</div>
+                  <div className="mt-1 font-mono text-[11px] text-slate-500">{octGroups.join(' · ')}</div>
+                </div>
+                <div className="rounded-xl border border-[#09251C]/20 bg-white p-3.5">
+                  <div className="text-[11px] font-bold uppercase text-slate-500">Onaltılı (4’lü Grup)</div>
+                  <div className="mt-1 font-mono text-lg font-extrabold text-[#09251C]">0x{hexStr}</div>
+                  <div className="mt-1 font-mono text-[11px] text-slate-500">{hexGroups.join(' · ')}</div>
+                </div>
+              </div>
+
+              <div className="rounded-xl border border-slate-200 bg-white p-4">
+                <div className="mb-2 text-xs font-bold text-[#09251C]">
+                  Adım Adım 2’ye Bölme (Kalanlar aşağıdan yukarı: ilk kalan LSB, son kalan MSB)
+                </div>
+                <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3 md:grid-cols-4 font-mono text-xs">
+                  {divSteps.map((st, idx) => (
+                    <div
+                      key={idx}
+                      className="flex items-center justify-between rounded-md border border-slate-200 bg-[#FAF6F0] px-2.5 py-1.5"
+                    >
+                      <span>{st.n} ÷ 2 = {st.q}</span>
+                      <span className="rounded bg-[#09251C] px-1.5 py-0.5 font-bold text-[#F8EADC]">
+                        {st.r} {idx === 0 ? '(LSB)' : idx === divSteps.length - 1 ? '(MSB)' : ''}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          ),
+        },
+        {
+          id: 'w9-signed',
+          badge: '2. Kart · İşaretli Sayılar & Taşma',
+          title: '8-Bit İşaretli Temsiller & 4-Bit İkinin Tümleyeni Taşma (Overflow)',
+          headerRight: <SlideRefButton weekId="w9" slideNum={31} onPeekSlide={onPeekSlide} />,
+          content: (
+            <div className="space-y-5">
+              <div className="rounded-xl border border-slate-200 bg-[#FAF6F0] p-4 space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="text-sm font-bold text-[#09251C]">
+                    8-Bit İşaretli Değer: <span className="font-mono text-lg text-[#A55704]">{clampedSigned}</span>
+                  </div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {[-35, 35, -104, -115, -128, 127].map((v) => (
+                      <button
+                        key={v}
+                        type="button"
+                        onClick={() => setSignedVal(v)}
+                        className={`rounded-md border px-2 py-1 font-mono text-xs font-bold ${
+                          clampedSigned === v
+                            ? 'border-[#09251C] bg-[#09251C] text-[#F8EADC]'
+                            : 'border-slate-200 bg-white text-slate-700 hover:bg-[#F8EADC]'
+                        }`}
+                      >
+                        {v}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                <input
+                  type="range"
+                  min={-128}
+                  max={127}
+                  value={clampedSigned}
+                  onChange={(e) => setSignedVal(Number(e.target.value))}
+                  aria-label="8 bit işaretli tam sayı"
+                  className="w-full accent-[#09251C]"
+                />
+                <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3 text-xs">
+                  <div className="rounded-lg border border-slate-200 bg-white p-3">
+                    <div className="font-bold text-slate-500">İşaret-Büyüklük</div>
+                    <div className="mt-1 font-mono text-sm font-extrabold text-[#09251C]">{signMag8}</div>
+                    <div className="mt-0.5 text-[11px] text-slate-500">+0 ve −0 iki sıfır vardır</div>
+                  </div>
+                  <div className="rounded-lg border border-[#A55704]/35 bg-white p-3">
+                    <div className="font-bold text-[#A55704]">İkinin Tümleyeni</div>
+                    <div className="mt-1 font-mono text-sm font-extrabold text-[#09251C]">{twosComp8}</div>
+                    <div className="mt-0.5 text-[11px] text-slate-500">Tek sıfır · Aralık −128..127</div>
+                  </div>
+                  <div className="rounded-lg border border-slate-200 bg-white p-3">
+                    <div className="font-bold text-slate-500">Fazlalık-128 (Excess)</div>
+                    <div className="mt-1 font-mono text-sm font-extrabold text-[#09251C]">{excess128}</div>
+                    <div className="mt-0.5 text-[11px] text-slate-500">{clampedSigned} + 128 = {clampedSigned + 128}</div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="rounded-xl border border-slate-200 bg-white p-4">
+                <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+                  <div className="text-xs font-bold uppercase tracking-wide text-[#09251C]">
+                    4-Bit İkinin Tümleyeni Toplama & Taşma Testi (Aralık: −8 .. +7)
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setAddA(5);
+                      setAddB(4);
+                    }}
+                    className="rounded border border-slate-300 bg-[#FAF6F0] px-2 py-0.5 text-[11px] font-bold text-[#A55704] hover:bg-[#F8EADC]"
+                  >
+                    Ders Örneği (5 + 4)
+                  </button>
+                </div>
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  <div className="flex items-center justify-between rounded-lg border border-slate-200 bg-[#FAF6F0] px-3 py-2 text-xs">
+                    <span className="font-bold">A (−8..7):</span>
+                    <input
+                      type="range"
+                      min={-8}
+                      max={7}
+                      value={addA}
+                      onChange={(e) => setAddA(Number(e.target.value))}
+                      aria-label="A sayısı"
+                      className="mx-2 flex-1 accent-[#09251C]"
+                    />
+                    <span className="font-mono font-bold text-[#09251C]">{addA} ({to4Bit(addA)})</span>
+                  </div>
+                  <div className="flex items-center justify-between rounded-lg border border-slate-200 bg-[#FAF6F0] px-3 py-2 text-xs">
+                    <span className="font-bold">B (−8..7):</span>
+                    <input
+                      type="range"
+                      min={-8}
+                      max={7}
+                      value={addB}
+                      onChange={(e) => setAddB(Number(e.target.value))}
+                      aria-label="B sayısı"
+                      className="mx-2 flex-1 accent-[#09251C]"
+                    />
+                    <span className="font-mono font-bold text-[#09251C]">{addB} ({to4Bit(addB)})</span>
+                  </div>
+                </div>
+                <div
+                  className={`mt-3 rounded-lg border p-3 text-xs font-semibold ${
+                    isOverflow4
+                      ? 'border-rose-300 bg-rose-50 text-rose-950'
+                      : 'border-emerald-300 bg-emerald-50 text-emerald-950'
+                  }`}
+                >
+                  <div className="font-mono text-sm">
+                    {to4Bit(addA)} ({addA}) + {to4Bit(addB)} ({addB}) = {to4Bit(wrapped4)} ({wrapped4})
+                  </div>
+                  <div className="mt-1">
+                    {isOverflow4
+                      ? `TAŞMA (Overflow) VAR! Gerçek toplam ${raw4Sum}, 4 bit aralığının (−8..+7) dışında kaldığı için işaret biti bozuldu.`
+                      : `Taşma yok: 4 bitlik sonuç (${wrapped4}) gerçek toplama eşittir.`}
+                  </div>
+                </div>
+              </div>
+            </div>
+          ),
+        },
+        {
+          id: 'w9-comp',
+          badge: '3. Kart · RLE Sıkıştırma & Kazanç',
+          title: 'Canlı RLE (Run-Length Encoding) ve Kazanç Hesaplayıcı',
+          headerRight: <SlideRefButton weekId="w9" slideNum={58} onPeekSlide={onPeekSlide} />,
+          content: (
+            <div className="space-y-4">
+              <div className="rounded-xl border border-slate-200 bg-[#FAF6F0] p-4 space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <label htmlFor="w9-rle-input" className="text-xs font-bold text-[#09251C]">
+                    Sıkıştırılacak Metin (Yalnızca harf/rakam, en fazla 32):
+                  </label>
+                  <div className="flex flex-wrap gap-1.5">
+                    {['AAAAAABBBCCCCD', 'GGGGAAAZZZ', 'ABCD'].map((sample) => (
+                      <button
+                        key={sample}
+                        type="button"
+                        onClick={() => setRleInput(sample)}
+                        className={`rounded-md border px-2 py-1 font-mono text-[11px] font-bold ${
+                          cleanRleInput === sample
+                            ? 'border-[#09251C] bg-[#09251C] text-[#F8EADC]'
+                            : 'border-slate-200 bg-white text-slate-700 hover:bg-[#F8EADC]'
+                        }`}
+                      >
+                        {sample}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                <input
+                  id="w9-rle-input"
+                  type="text"
+                  value={rleInput}
+                  onChange={(e) => setRleInput(e.target.value)}
+                  className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-mono text-sm font-bold text-[#09251C]"
+                />
+              </div>
+
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 text-center">
+                <div className="rounded-xl border border-slate-200 bg-white p-3.5">
+                  <div className="text-[11px] font-bold uppercase text-slate-500">Orijinal ({cleanRleInput.length} kar.)</div>
+                  <div className="mt-1 break-all font-mono text-sm font-bold text-slate-800">{cleanRleInput}</div>
+                </div>
+                <div className="rounded-xl border border-slate-200 bg-white p-3.5">
+                  <div className="text-[11px] font-bold uppercase text-slate-500">RLE Çıktısı ({rleEncoded.length} kar.)</div>
+                  <div className="mt-1 break-all font-mono text-sm font-extrabold text-[#A55704]">{rleEncoded}</div>
+                </div>
+                <div
+                  className={`rounded-xl border p-3.5 ${
+                    rleGainPct >= 0
+                      ? 'border-emerald-300 bg-emerald-50 text-emerald-950'
+                      : 'border-rose-300 bg-rose-50 text-rose-950'
+                  }`}
+                >
+                  <div className="text-[11px] font-bold uppercase">Sıkıştırma Kazancı</div>
+                  <div className="mt-1 font-mono text-xl font-extrabold">%{rleGainPct}</div>
+                  <div className="text-[11px]">
+                    {rleGainPct < 0 ? 'Tekrar yoksa RLE veriyi büyütür!' : 'Başarılı kayıpsız sıkıştırma'}
+                  </div>
+                </div>
+              </div>
+            </div>
+          ),
+        },
+      ]}
+    />
   );
 };

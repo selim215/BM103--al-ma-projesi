@@ -1,7 +1,9 @@
 import { MAT101Module } from '../types/mat101';
 import { PL_VIDEOS, plUrl } from './mat101Youtube';
+import { R2_BASE_URL } from '../utils/pdfLoader';
 
 export const LECTURE_NOTES_PDF = 'lecture_notes_b5c6234b.pdf';
+export const LECTURE_NOTES_PDF_URL = `${R2_BASE_URL}/${LECTURE_NOTES_PDF}`;
 export const LECTURE_NOTES_LABEL = 'MAT101 Lecture Notes (210 s.)';
 export const LECTURE_NOTES_TOTAL_PAGES = 210;
 
@@ -12,6 +14,8 @@ export const MAT101_MODULES: MAT101Module[] = [
     title: 'Temel Cebir, Analitik Geometri, Kümeler ve Eşitsizlikler',
     chapterLabel: 'Chapter 0 & Chapter 1',
     pageRange: 's. 1 – 27',
+    pdfFile: LECTURE_NOTES_PDF,
+    pdfUrl: LECTURE_NOTES_PDF_URL,
     desc: 'Üslü/köklü ifadeler, özdeşlikler, ikinci derece denklemler, Polinom Kalan Teoremi, doğru-çember-parabol analitiği, kümeler ve işaret tablosu ile eşitsizlik çözümü.',
     midtermScope: 'full',
     youtubeUrl: plUrl(PL_VIDEOS.precalcPrep.id),
@@ -217,6 +221,8 @@ export const MAT101_MODULES: MAT101Module[] = [
     title: 'Fonksiyonlar, Özel Fonksiyonlar, Bileşke ve Ters Fonksiyon',
     chapterLabel: 'Chapter 2',
     pageRange: 's. 28 – 49',
+    pdfFile: LECTURE_NOTES_PDF,
+    pdfUrl: LECTURE_NOTES_PDF_URL,
     desc: 'Doğal tanım kümesi, grafik ötelemeleri, mutlak değer grafikleri, tam değer ⌊x⌋ ve işaret sgn(x) fonksiyonları, tek/çift fonksiyonlar, bileşke (f∘g) ve birebir/ters fonksiyon.',
     midtermScope: 'full',
     youtubeUrl: plUrl(PL_VIDEOS.domain.id),
@@ -418,6 +424,8 @@ export const MAT101_MODULES: MAT101Module[] = [
     title: 'Trigonometrik, Üstel, Logaritmik ve Hiperbolik Fonksiyonlar',
     chapterLabel: 'Chapter 2 (Devam)',
     pageRange: 's. 50 – 75',
+    pdfFile: LECTURE_NOTES_PDF,
+    pdfUrl: LECTURE_NOTES_PDF_URL,
     desc: 'Radyan ve birim çember, trigonometrik özdeşlikler, ters trigonometrik fonksiyonlar, üstel/logaritmik yasalar ve hiperbolik + ters hiperbolik fonksiyonların logaritmik formülleri.',
     midtermScope: 'full',
     youtubeUrl: plUrl(PL_VIDEOS.trigRelations.id),
@@ -604,6 +612,8 @@ export const MAT101_MODULES: MAT101Module[] = [
     title: 'Limit ve Süreklilik (Limits & Continuity)',
     chapterLabel: 'Chapter 3',
     pageRange: 's. 76 – 106',
+    pdfFile: LECTURE_NOTES_PDF,
+    pdfUrl: LECTURE_NOTES_PDF_URL,
     desc: 'Sağ-sol limitler, Squeeze (Sıkıştırma) Teoremi ve sin(x)/x=1 ispatı, eşlenik ile belirsizlik giderme, ±∞ ve yatay/düşey asimptotlar, ε-δ tanımı, süreksizlik türleri ve IVT.',
     midtermScope: 'full',
     youtubeUrl: plUrl(PL_VIDEOS.limitIntro.id),
@@ -802,6 +812,8 @@ export const MAT101_MODULES: MAT101Module[] = [
     title: 'Türev, Türev Alma Teknikleri ve Ortalama Değer Teoremleri',
     chapterLabel: 'Chapter 4',
     pageRange: 's. 107 – 133',
+    pdfFile: LECTURE_NOTES_PDF,
+    pdfUrl: LECTURE_NOTES_PDF_URL,
     desc: 'Limit tanımıyla türev, türevlenebilirlik şartları, Teğet/Normal doğruları, Çarpım-Bölüm-Zincir Kuralı ve Yüksek Mertebeden Türevler (VİZE SON KONUSU: s. 117–118). s. 119+ konular (Kapalı, Logaritmik, Ters, Parametrik türev ve Rolle/MVT) vizede sorulmayacaktır.',
     midtermScope: 'partial',
     midtermCutoffNote:
@@ -834,30 +846,30 @@ export const MAT101_MODULES: MAT101Module[] = [
         pdfPage: 117,
       },
       {
-        badge: 'Logaritmik Türev · Vize Dışı',
+        badge: 'Logaritmik Türev · Final',
         q: '$y = [u(x)]^{v(x)}$ (taban ve üs değişken) fonksiyonunun türevi nasıl alınır?',
-        a: 'İki tarafın $\\ln$\'i alınır: $\\ln y = v(x)\\ln(u(x))$. Türev: $\\frac{y\'}{y} = v\'\\ln u + v\\frac{u\'}{u}$, sonra $y = u^v$ ile çarpılır. Asla normal güç kuralı ($v \\cdot u^{v-1}$) uygulanmaz! (Not: s. 119+ vize kapsamı dışındadır.)',
+        a: 'İki tarafın $\\ln$\'i alınır: $\\ln y = v(x)\\ln(u(x))$. Türev: $\\frac{y\'}{y} = v\'\\ln u + v\\frac{u\'}{u}$, sonra $y = u^v$ ile çarpılır. Asla normal güç kuralı ($v \\cdot u^{v-1}$) uygulanmaz! (Final kapsamındadır.)',
         pdfPage: 122,
         afterMidterm: true,
       },
       {
-        badge: 'Ters Fonksiyon Türevi · Vize Dışı',
+        badge: 'Ters Fonksiyon Türevi · Final',
         q: '$f^{-1}$ formülünü bulmadan $(f^{-1})\'(b)$ değeri nasıl hesaplanır?',
-        a: '$(f^{-1})\'(b) = \\frac{1}{f\'(f^{-1}(b))} = \\frac{1}{f\'(a)}$ burada $f(a) = b$ ve $f\'(a) \\neq 0$. (Not: s. 119+ vize kapsamı dışındadır.)',
+        a: '$(f^{-1})\'(b) = \\frac{1}{f\'(f^{-1}(b))} = \\frac{1}{f\'(a)}$ burada $f(a) = b$ ve $f\'(a) \\neq 0$. (Final kapsamındadır.)',
         pdfPage: 123,
         afterMidterm: true,
       },
       {
-        badge: 'Rolle & MVT · Vize Dışı',
+        badge: 'Rolle & MVT · Final',
         q: 'Ortalama Değer Teoremi (MVT) ve Rolle Teoremi ne söyler?',
-        a: '$f$, $[a,b]$ üzerinde sürekli ve $(a,b)$\'de türevlenebilir ise $\\exists c \\in (a,b) : f\'(c) = \\frac{f(b)-f(a)}{b-a}$ (teğet kirişe paralel). $f(a)=f(b)$ özel hali Rolle Teoremidir ($f\'(c)=0$). (Not: Vize kapsamı dışındadır.)',
+        a: '$f$, $[a,b]$ üzerinde sürekli ve $(a,b)$\'de türevlenebilir ise $\\exists c \\in (a,b) : f\'(c) = \\frac{f(b)-f(a)}{b-a}$ (teğet kirişe paralel). $f(a)=f(b)$ özel hali Rolle Teoremidir ($f\'(c)=0$). (Final kapsamındadır.)',
         pdfPage: 128,
         afterMidterm: true,
       },
     ],
     summaryA4: [
       {
-        h: '1. Türev Tanımı, Süreklilik & Kırılma (s. 107–115 · Vize Dahili)',
+        h: '1. Türev Tanımı, Süreklilik & Kırılma (s. 107–115 · Vize)',
         items: [
           '$f\'(c) = \\lim_{h\\to 0} \\frac{f(c+h)-f(c)}{h} = \\lim_{x\\to c} \\frac{f(x)-f(c)}{x-c}$.',
           'Türevlenebilir $\\implies$ Sürekli (Tersi YANLIŞ! Örn: $f(x)=|x|$, $x=0$\'da sürekli ama türevsiz).',
@@ -874,7 +886,7 @@ export const MAT101_MODULES: MAT101Module[] = [
         ],
       },
       {
-        h: '3. Kapalı, Logaritmik, Ters & Parametrik Türev (s. 119–127 · Vize Dışı / Final)',
+        h: '3. Kapalı, Logaritmik, Ters & Parametrik Türev (s. 119–127 · Final)',
         afterMidterm: true,
         items: [
           'Kapalı türev: $y$\'yi $x$\'in fonksiyonu sayıp her $y$ türevinde $y\'$ çarpanı ekle.',
@@ -883,7 +895,7 @@ export const MAT101_MODULES: MAT101Module[] = [
         ],
       },
       {
-        h: '4. Rolle ve Ortalama Değer Teoremleri (s. 128–133 · Vize Dışı / Final)',
+        h: '4. Rolle ve Ortalama Değer Teoremleri (s. 128–133 · Final)',
         afterMidterm: true,
         items: [
           'Rolle: $[a,b]$ sürekli, $(a,b)$ türevli ve $f(a)=f(b) \\implies \\exists c \\in (a,b): f\'(c)=0$.',
@@ -1030,10 +1042,12 @@ export const MAT101_MODULES: MAT101Module[] = [
     title: 'Türev Uygulamaları: Ekstremum, Optimizasyon, Grafik & L\'Hospital',
     chapterLabel: 'Chapter 5',
     pageRange: 's. 134 – 182',
+    pdfFile: LECTURE_NOTES_PDF,
+    pdfUrl: LECTURE_NOTES_PDF_URL,
     desc: 'Artan/azalan aralıklar, kritik/tekil noktalar, 1. ve 2. Türev Testleri, konkavlık ve dönüm noktaları, optimizasyon problemleri, eğik asimptotlu grafik çizimi ve L\'Hospital belirsizlikleri.',
     midtermScope: 'after-midterm',
     midtermCutoffNote:
-      'Vize Dışı (Final Kapsamı): Vize sınavı Modül 5 Yüksek Mertebeden Türevler (s. 117–118) konusunda sona erdiği için bu modül vizede sorulmayacaktır.',
+      'Final: Vize sınavı Modül 5 Yüksek Mertebeden Türevler (s. 117–118) konusunda sona erdiği için bu modül final kapsamındadır.',
     youtubeUrl: plUrl(PL_VIDEOS.firstSecondDerivOverview.id),
     youtubeTitle: PL_VIDEOS.firstSecondDerivOverview.title,
     hapBilgiler: [
@@ -1206,10 +1220,12 @@ export const MAT101_MODULES: MAT101Module[] = [
     title: 'İntegral: Belirsiz İntegral ve İntegral Alma Teknikleri',
     chapterLabel: 'Chapter 6',
     pageRange: 's. 183 – 210',
+    pdfFile: LECTURE_NOTES_PDF,
+    pdfUrl: LECTURE_NOTES_PDF_URL,
     desc: 'Ters türev (antiderivative), temel integral tablosu, u-değişken dönüşümü, trigonometrik dönüşümler, basit kesirlere ayırma, kısmi integrasyon (LIATE) ve Weierstrass t=tan(x/2).',
     midtermScope: 'after-midterm',
     midtermCutoffNote:
-      'Vize Dışı (Final Kapsamı): Vize sınavı Modül 5 Yüksek Mertebeden Türevler (s. 117–118) konusunda sona erdiği için bu modül vizede sorulmayacaktır.',
+      'Final: Vize sınavı Modül 5 Yüksek Mertebeden Türevler (s. 117–118) konusunda sona erdiği için bu modül final kapsamındadır.',
     youtubeUrl: plUrl(PL_VIDEOS.integralBasics.id),
     youtubeTitle: PL_VIDEOS.integralBasics.title,
     hapBilgiler: [

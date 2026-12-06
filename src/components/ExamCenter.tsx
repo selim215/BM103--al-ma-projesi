@@ -10,8 +10,10 @@ import {
   ListChecks,
   FileText,
 } from 'lucide-react';
-import { EXAM_SCENARIOS } from '../data/bm103Data';
+import { EXAM_SCENARIOS, WEEKS } from '../data/bm103Data';
 import { ExamQuestion, ExamScenario } from '../types/course';
+import { trackClarityEvent } from '../utils/analytics';
+import { SingleQuestionCarouselNav, QuestionNavItem } from './SwipeDeckPrimitives';
 
 interface ExamCenterProps {
   onPeekSlideBySource: (srcLabel: string) => void;
@@ -93,6 +95,7 @@ export const ExamCenter: React.FC<ExamCenterProps> = ({ onPeekSlideBySource }) =
   }, [timeLeftSec]);
 
   const startScenario = (sc: ExamScenario) => {
+    trackClarityEvent('sinav_baslatildi');
     setActiveExamId(sc.id);
     setChoiceAnswers({});
     setClassicAnswers({});
@@ -119,6 +122,7 @@ export const ExamCenter: React.FC<ExamCenterProps> = ({ onPeekSlideBySource }) =
 
   const handleSubmitExam = () => {
     if (!activeScenario || submitted) return;
+    trackClarityEvent('sinav_tamamlandi');
     const initialGrades: Record<number, ClassicGrade> = {};
     activeScenario.questions.forEach((item, idx) => {
       if (item.kind === 'classic') {
@@ -133,7 +137,7 @@ export const ExamCenter: React.FC<ExamCenterProps> = ({ onPeekSlideBySource }) =
       [activeScenario.id]: { earned, totalPoints },
     }));
     setSubmitted(true);
-    setViewAllReview(true);
+    setViewAllReview(false);
   };
 
   const handleUpdateClassicGrade = (qIdx: number, grade: ClassicGrade) => {
@@ -289,11 +293,11 @@ export const ExamCenter: React.FC<ExamCenterProps> = ({ onPeekSlideBySource }) =
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-2.5">
-          <div className="text-xs font-semibold text-slate-700">
+        <div className="flex flex-wrap items-center justify-center sm:justify-between gap-3 rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-2.5">
+          <div className="text-xs font-semibold text-slate-700 text-center sm:text-left">
             Klasik Değerlendirme ({pts} / {item.points} Puan) · Anahtar kelime eşleşmesine göre önerildi, düzenleyebilirsiniz:
           </div>
-          <div className="flex flex-wrap items-center gap-1.5">
+          <div className="flex flex-wrap items-center justify-center gap-1.5">
             {(
               [
                 { id: 'full', label: `Tam Puan (${item.points}p)` },
@@ -324,12 +328,41 @@ export const ExamCenter: React.FC<ExamCenterProps> = ({ onPeekSlideBySource }) =
     );
   };
 
+  const navItems: QuestionNavItem[] = activeScenario.questions.map((item, idx) => {
+    const isAns = isQuestionAnswered(item, idx);
+    let tone: QuestionNavItem['tone'] = currentQ === idx ? 'active' : 'default';
+    if (submitted) {
+      if (item.kind === 'classic') {
+        const g = classicGrades[idx] ?? 'zero';
+        tone = g === 'full' ? 'correct' : g === 'partial' ? 'classical' : 'wrong';
+      } else {
+        tone = choiceAnswers[idx] === item.ans ? 'correct' : 'wrong';
+      }
+    } else if (isAns) {
+      tone = 'answered';
+    }
+    const weekMatch = item.src.match(/Hafta\s*(\d+)/i);
+    const weekTagNum = weekMatch ? Number(weekMatch[1]) : undefined;
+    const matchedWeek = weekTagNum
+      ? WEEKS.find((w) => w.tag.includes(String(weekTagNum)))
+      : undefined;
+    const topicLabel = matchedWeek
+      ? `Konu: ${matchedWeek.title} (${item.src})`
+      : `Konu: ${item.src}`;
+    return {
+      id: idx,
+      label: `Soru ${idx + 1} / ${totalQ}`,
+      topic: topicLabel,
+      tone,
+    };
+  });
+
   return (
     <div className="space-y-5">
       {/* Top Exam Status Bar */}
-      <section className="rounded-xl border border-slate-200 bg-white p-5">
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <div>
+      <section className="rounded-xl border border-slate-200 bg-white p-4 sm:p-5">
+        <div className="flex flex-col items-center justify-between gap-4 sm:flex-row sm:flex-wrap">
+          <div className="text-center sm:text-left">
             <div className="text-xs font-bold text-[#A55704]">{activeScenario.badge}</div>
             <h1 className="text-lg font-extrabold text-[#09251C]">{activeScenario.title}</h1>
             <div className="mt-0.5 text-xs font-medium text-slate-500">
@@ -337,7 +370,7 @@ export const ExamCenter: React.FC<ExamCenterProps> = ({ onPeekSlideBySource }) =
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-wrap items-center justify-center gap-2.5">
             {!submitted ? (
               <div
                 className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 font-mono text-sm font-bold tabular-nums ${
@@ -358,7 +391,7 @@ export const ExamCenter: React.FC<ExamCenterProps> = ({ onPeekSlideBySource }) =
             <button
               type="button"
               onClick={exitExam}
-              className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 whitespace-nowrap"
+              className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 whitespace-nowrap"
             >
               Senaryolara Dön
             </button>
@@ -367,7 +400,7 @@ export const ExamCenter: React.FC<ExamCenterProps> = ({ onPeekSlideBySource }) =
               <button
                 type="button"
                 onClick={handleSubmitExam}
-                className="rounded-lg bg-[#A55704] px-4 py-1.5 text-xs font-bold text-[#F8EADC] hover:bg-[#894603] whitespace-nowrap"
+                className="rounded-lg bg-[#A55704] px-4 py-2 text-xs font-bold text-[#F8EADC] hover:bg-[#894603] whitespace-nowrap"
               >
                 Sınavı Bitir ({answeredCount}/{totalQ})
               </button>
@@ -375,7 +408,7 @@ export const ExamCenter: React.FC<ExamCenterProps> = ({ onPeekSlideBySource }) =
               <button
                 type="button"
                 onClick={() => startScenario(activeScenario)}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-[#09251C] px-3.5 py-1.5 text-xs font-bold text-[#F8EADC] hover:bg-[#0f3a2c] whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[#09251C] px-3.5 py-2 text-xs font-bold text-[#F8EADC] hover:bg-[#0f3a2c] whitespace-nowrap"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 Tekrar Çöz
@@ -383,75 +416,56 @@ export const ExamCenter: React.FC<ExamCenterProps> = ({ onPeekSlideBySource }) =
             )}
           </div>
         </div>
-
-        {/* Question Navigation Dots */}
-        <div className="mt-4 flex flex-wrap gap-1.5 border-t border-slate-100 pt-4">
-          {activeScenario.questions.map((item, idx) => {
-            const isAns = isQuestionAnswered(item, idx);
-            const isCur = !viewAllReview && currentQ === idx;
-            let dotClass = 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50';
-
-            if (submitted) {
-              if (item.kind === 'classic') {
-                const g = classicGrades[idx] ?? 'zero';
-                dotClass =
-                  g === 'full'
-                    ? 'border-emerald-700 bg-emerald-700 text-white'
-                    : g === 'partial'
-                    ? 'border-amber-600 bg-amber-600 text-white'
-                    : 'border-red-700 bg-red-700 text-white';
-              } else if (choiceAnswers[idx] === item.ans) {
-                dotClass = 'border-emerald-700 bg-emerald-700 text-white';
-              } else {
-                dotClass = 'border-red-700 bg-red-700 text-white';
-              }
-            } else if (isAns) {
-              dotClass = 'border-[#A55704] bg-[#F8EADC] font-bold text-[#09251C]';
-            }
-
-            const shortType = item.kind === 'tf' ? 'D/Y' : item.kind === 'classic' ? 'K' : 'T';
-
-            return (
-              <button
-                key={idx}
-                type="button"
-                title={`${idx + 1}. Soru (${getKindLabel(item.kind)} · ${item.points} Puan)`}
-                onClick={() => {
-                  setViewAllReview(false);
-                  setCurrentQ(idx);
-                }}
-                className={`inline-flex h-8 min-w-[2.4rem] items-center justify-center gap-1 rounded-lg border px-1.5 font-mono text-xs font-bold tabular-nums transition-all ${dotClass} ${
-                  isCur ? 'ring-2 ring-[#A55704] ring-offset-1' : ''
-                }`}
-              >
-                <span>{idx + 1}</span>
-                <span className="text-[10px] opacity-80">{shortType}</span>
-              </button>
-            );
-          })}
-        </div>
       </section>
+
+      <SingleQuestionCarouselNav
+        heading={activeScenario.title}
+        statusRow={
+          submitted ? (
+            <>
+              <span className="inline-flex items-center gap-1 text-emerald-700">
+                <CheckCircle2 className="h-4 w-4 shrink-0" />
+                <span>{objCorrect} Doğru</span>
+              </span>
+              <span className="inline-flex items-center gap-1 text-red-600">
+                <XCircle className="h-4 w-4 shrink-0" />
+                <span>{objWrong + objBlank} Yanlış/Boş</span>
+              </span>
+            </>
+          ) : (
+            <span className="font-mono text-slate-600 tabular-nums">
+              Yanıtlanan: {answeredCount} / {totalQ}
+            </span>
+          )
+        }
+        items={navItems}
+        activeIndex={currentQ}
+        onSelectIndex={(idx) => {
+          setViewAllReview(false);
+          setCurrentQ(idx);
+        }}
+      />
 
       {/* Post-submission Summary Banner */}
       {submitted && (
-        <section className="rounded-xl border border-slate-200 bg-white p-5">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <div className="flex flex-wrap items-center gap-6 font-mono text-sm tabular-nums">
-              <div>
+        <section className="rounded-xl border border-slate-200 bg-white p-4 sm:p-5">
+          <div className="flex flex-col items-center justify-between gap-4 sm:flex-row sm:flex-wrap">
+            <div className="flex flex-wrap items-center justify-center gap-5 font-mono text-sm tabular-nums">
+              <div className="text-center sm:text-left">
                 <span className="font-sans text-xs text-slate-500">Toplam Puan</span>
                 <div className="text-2xl font-extrabold text-[#09251C]">
                   {totalEarned} / {totalPoints}
                 </div>
               </div>
-              <div>
+              <div className="text-center sm:text-left">
                 <span className="font-sans text-xs text-slate-500">D/Y + Test Doğru</span>
                 <div className="text-lg font-bold text-emerald-700">{objCorrect}</div>
               </div>
-              <div>
+              <div className="text-center sm:text-left">
                 <span className="font-sans text-xs text-slate-500">D/Y + Test Yanlış/Boş</span>
                 <div className="text-lg font-bold text-red-700">{objWrong + objBlank}</div>
               </div>
-              <div>
+              <div className="text-center sm:text-left">
                 <span className="font-sans text-xs text-slate-500">Klasik (Tam / Yarım / 0)</span>
                 <div className="text-lg font-bold text-[#09251C]">
                   {classicFull} / {classicPartial} / {classicZero}
@@ -462,7 +476,7 @@ export const ExamCenter: React.FC<ExamCenterProps> = ({ onPeekSlideBySource }) =
             <button
               type="button"
               onClick={() => setViewAllReview((v) => !v)}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-[#FAF6F0] px-3.5 py-2 text-xs font-bold text-[#09251C] hover:bg-[#F8EADC] whitespace-nowrap"
+              className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-[#FAF6F0] px-3.5 py-2 text-xs font-bold text-[#09251C] hover:bg-[#F8EADC] whitespace-nowrap"
             >
               <ListChecks className="h-4 w-4" />
               {viewAllReview ? 'Tek Tek Soru Görünümü' : 'Tüm Çözümleri Listele'}
@@ -571,129 +585,140 @@ export const ExamCenter: React.FC<ExamCenterProps> = ({ onPeekSlideBySource }) =
           })}
         </div>
       ) : (
-        <article className="rounded-xl border border-slate-200 bg-white p-6">
-          <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
-            <div className="flex flex-wrap items-center gap-2 font-mono text-xs font-bold text-slate-600 tabular-nums">
-              <span>
-                Soru {currentQ + 1} / {totalQ}
-              </span>
-              <span className="text-slate-300">·</span>
-              <span className="text-[#A55704]">{getKindLabel(q.kind)}</span>
-              <span className="text-slate-300">·</span>
-              <span className="text-[#09251C]">{q.points} Puan</span>
+        <article className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs">
+          <div className="h-[3px] w-full bg-[#A55704]" aria-hidden="true" />
+
+          <div className="space-y-5 p-4 sm:p-6">
+            <div className="rounded-xl border border-slate-200 bg-[#FAF6F0] p-4 sm:p-5">
+              <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold uppercase tracking-wide text-slate-500">
+                <span>
+                  {getKindLabel(q.kind)} · {q.points} Puan
+                </span>
+                {submitted ? (
+                  <button
+                    type="button"
+                    onClick={() => onPeekSlideBySource(q.src)}
+                    className="inline-flex max-w-full items-center gap-1 text-left text-[#09251C] hover:underline [overflow-wrap:anywhere]"
+                  >
+                    <BookOpen className="h-3 w-3 shrink-0" />
+                    {q.src}
+                  </button>
+                ) : (
+                  <span>Kaynak sınav sonunda açılır</span>
+                )}
+              </div>
+              <h2 className="whitespace-pre-line text-[15px] font-semibold leading-relaxed text-[#09251C] [overflow-wrap:anywhere] sm:text-base">
+                {q.q}
+              </h2>
             </div>
 
-            {submitted ? (
-              <button
-                type="button"
-                onClick={() => onPeekSlideBySource(q.src)}
-                className="inline-flex max-w-full items-center gap-1 rounded border border-slate-200 bg-[#FAF6F0] px-2.5 py-1 text-left text-xs font-semibold text-[#09251C] hover:bg-[#F8EADC] [overflow-wrap:anywhere]"
-              >
-                <BookOpen className="h-3.5 w-3.5 shrink-0" />
-                {q.src}
-              </button>
-            ) : (
-              <span className="text-xs text-slate-400">Kaynak bilgisi sınav sonunda açılır</span>
-            )}
-          </div>
-
-          <h2 className="mb-4 whitespace-pre-line text-base font-bold leading-snug text-[#09251C] [overflow-wrap:anywhere]">
-            {q.q}
-          </h2>
-
-          {q.kind === 'classic' ? (
-            submitted ? (
-              renderClassicReviewBox(q, currentQ)
-            ) : (
-              <div className="space-y-2">
-                <label
-                  htmlFor={`classic-q-${currentQ}`}
-                  className="block text-xs font-semibold text-slate-600"
-                >
-                  Klasik Yanıtınız (Sözel açıklama veya adım adım sayısal çözüm yazınız):
-                </label>
-                <textarea
-                  id={`classic-q-${currentQ}`}
-                  rows={6}
-                  value={classicAnswers[currentQ] || ''}
-                  onChange={(e) =>
-                    setClassicAnswers((prev) => ({ ...prev, [currentQ]: e.target.value }))
-                  }
-                  placeholder="Cevabınızı buraya yazınız..."
-                  className="w-full rounded-lg border border-slate-300 bg-[#FAF6F0]/60 p-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#09251C] focus:bg-white focus:outline-none"
-                />
-              </div>
-            )
-          ) : (
-            <div className={q.kind === 'tf' ? 'grid grid-cols-1 gap-3 sm:grid-cols-2' : 'space-y-2.5'}>
-              {(q.opts ?? []).map((opt, oIdx) => {
-                const isChosen = choiceAnswers[currentQ] === oIdx;
-                const showOk = submitted && oIdx === q.ans;
-                const showBad = submitted && isChosen && oIdx !== q.ans;
-
-                return (
+            {q.kind === 'classic' ? (
+              submitted ? (
+                renderClassicReviewBox(q, currentQ)
+              ) : (
+                <div className="space-y-2">
                   <label
-                    key={oIdx}
-                    className={`flex cursor-pointer items-start gap-3 rounded-lg border px-4 py-3 text-sm transition-colors ${
-                      showOk
-                        ? 'border-emerald-500 bg-emerald-50 font-semibold text-emerald-950'
-                        : showBad
-                        ? 'border-red-400 bg-red-50 text-red-950'
-                        : isChosen
-                        ? 'border-[#09251C] bg-[#F8EADC]/60 font-semibold text-[#09251C]'
-                        : 'border-slate-200 bg-white text-slate-800 hover:bg-[#FAF6F0]'
-                    } ${submitted ? 'cursor-default' : ''}`}
+                    htmlFor={`classic-q-${currentQ}`}
+                    className="block text-xs font-semibold text-slate-600"
                   >
-                    <input
-                      type="radio"
-                      name={`exam-q-${currentQ}`}
-                      checked={isChosen}
+                    Klasik Yanıtınız (Sözel açıklama veya adım adım sayısal çözüm yazınız):
+                  </label>
+                  <textarea
+                    id={`classic-q-${currentQ}`}
+                    rows={6}
+                    value={classicAnswers[currentQ] || ''}
+                    onChange={(e) =>
+                      setClassicAnswers((prev) => ({ ...prev, [currentQ]: e.target.value }))
+                    }
+                    placeholder="Cevabınızı buraya yazınız..."
+                    className="w-full rounded-lg border border-slate-300 bg-[#FAF6F0]/60 p-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#09251C] focus:bg-white focus:outline-none"
+                  />
+                </div>
+              )
+            ) : (
+              <div className={q.kind === 'tf' ? 'grid grid-cols-1 gap-3 sm:grid-cols-2' : 'space-y-2.5'}>
+                {(q.opts ?? []).map((opt, oIdx) => {
+                  const isChosen = choiceAnswers[currentQ] === oIdx;
+                  const showOk = submitted && oIdx === q.ans;
+                  const showBad = submitted && isChosen && oIdx !== q.ans;
+                  let btnClass =
+                    'border-slate-200 bg-white text-slate-900 hover:border-[#09251C] hover:bg-slate-50';
+                  let badgeClass = 'bg-slate-100 text-[#09251C]';
+
+                  if (submitted) {
+                    if (showOk) {
+                      btnClass = 'border-emerald-500 bg-emerald-50 font-semibold text-emerald-950 ring-1 ring-emerald-500';
+                      badgeClass = 'bg-emerald-600 text-white';
+                    } else if (showBad) {
+                      btnClass = 'border-red-400 bg-red-50 text-red-950';
+                      badgeClass = 'bg-red-600 text-white';
+                    } else {
+                      btnClass = 'border-slate-200 bg-slate-50/60 text-slate-500';
+                      badgeClass = 'bg-slate-200 text-slate-600';
+                    }
+                  } else if (isChosen) {
+                    btnClass = 'border-[#09251C] bg-[#F8EADC]/60 font-semibold text-[#09251C] ring-1 ring-[#09251C]';
+                    badgeClass = 'bg-[#09251C] text-[#F8EADC]';
+                  }
+
+                  return (
+                    <button
+                      key={oIdx}
+                      type="button"
                       disabled={submitted}
-                      onChange={() =>
+                      onClick={() =>
                         setChoiceAnswers((prev) => ({ ...prev, [currentQ]: oIdx }))
                       }
-                      className="mt-0.5 accent-[#09251C]"
-                    />
-                    <span className="min-w-0 [overflow-wrap:anywhere]">
+                      className={`flex w-full items-center gap-3 rounded-xl border px-4 py-3 text-left text-sm transition-all ${btnClass} ${
+                        submitted ? 'cursor-default' : 'cursor-pointer'
+                      }`}
+                    >
                       {q.kind === 'test' && (
-                        <strong className="mr-1.5 font-mono">
-                          {String.fromCharCode(65 + oIdx)})
-                        </strong>
+                        <span
+                          className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg font-mono text-xs font-extrabold ${badgeClass}`}
+                        >
+                          {String.fromCharCode(65 + oIdx)}
+                        </span>
                       )}
-                      {opt}
-                    </span>
-                  </label>
-                );
-              })}
-            </div>
-          )}
-
-          {submitted && (
-            <div className="mt-4 flex items-start gap-2 rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-800">
-              {getQuestionEarnedPoints(q, currentQ, choiceAnswers, classicGrades) === q.points ? (
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700" />
-              ) : q.kind === 'classic' ? (
-                <FileText className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" />
-              ) : (
-                <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-700" />
-              )}
-              <div className="min-w-0 [overflow-wrap:anywhere]">
-                <strong>Açıklama:</strong> {q.exp}
+                      <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">{opt}</span>
+                      {submitted && showOk && (
+                        <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-600" />
+                      )}
+                      {submitted && showBad && (
+                        <XCircle className="h-5 w-5 shrink-0 text-red-600" />
+                      )}
+                    </button>
+                  );
+                })}
               </div>
-            </div>
-          )}
+            )}
 
-          <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4">
-            <div className="flex items-center gap-2">
+            {submitted && (
+              <div className="flex items-start gap-2 rounded-xl border border-slate-200 bg-[#FAF6F0] px-4 py-3 text-sm text-slate-800">
+                {getQuestionEarnedPoints(q, currentQ, choiceAnswers, classicGrades) === q.points ? (
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700" />
+                ) : q.kind === 'classic' ? (
+                  <FileText className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" />
+                ) : (
+                  <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-700" />
+                )}
+                <div className="min-w-0 leading-relaxed [overflow-wrap:anywhere]">
+                  <strong>Açıklama:</strong> {q.exp}
+                </div>
+              </div>
+            )}
+
+            <div className="flex flex-wrap items-center justify-center gap-2.5 border-t border-slate-100 pt-3">
               <button
                 type="button"
-                disabled={currentQ === 0}
+                disabled={currentQ <= 0}
                 onClick={() => setCurrentQ((c) => Math.max(0, c - 1))}
-                className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-40 whitespace-nowrap"
+                className="inline-flex min-h-[42px] items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-bold text-[#09251C] hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40 whitespace-nowrap"
               >
-                <ArrowLeft className="h-3.5 w-3.5" />
-                Önceki Soru
+                <ArrowLeft className="h-4 w-4" />
+                {currentQ > 0 ? `Soru ${currentQ}'e Dön` : 'Önceki Soru'}
               </button>
+
               {!submitted && isQuestionAnswered(q, currentQ) && (
                 <button
                   type="button"
@@ -712,31 +737,32 @@ export const ExamCenter: React.FC<ExamCenterProps> = ({ onPeekSlideBySource }) =
                       });
                     }
                   }}
-                  className="rounded-lg border border-slate-200 px-3 py-2 text-xs font-medium text-slate-600 hover:bg-slate-50 whitespace-nowrap"
+                  className="inline-flex min-h-[42px] items-center rounded-lg border border-slate-200 px-3.5 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50 whitespace-nowrap"
                 >
                   Yanıtı Temizle
                 </button>
               )}
-            </div>
 
-            {currentQ < totalQ - 1 ? (
-              <button
-                type="button"
-                onClick={() => setCurrentQ((c) => Math.min(totalQ - 1, c + 1))}
-                className="inline-flex items-center gap-1 rounded-lg bg-[#09251C] px-4 py-2 text-xs font-bold text-[#F8EADC] hover:bg-[#0f3a2c] whitespace-nowrap"
-              >
-                Sonraki Soru
-                <ArrowRight className="h-3.5 w-3.5" />
-              </button>
-            ) : !submitted ? (
-              <button
-                type="button"
-                onClick={handleSubmitExam}
-                className="rounded-lg bg-[#A55704] px-4 py-2 text-xs font-bold text-[#F8EADC] hover:bg-[#894603] whitespace-nowrap"
-              >
-                Sınavı Bitir ve Puanla
-              </button>
-            ) : null}
+              {!submitted && currentQ >= totalQ - 1 ? (
+                <button
+                  type="button"
+                  onClick={handleSubmitExam}
+                  className="inline-flex min-h-[42px] items-center rounded-lg bg-[#A55704] px-4 py-2 text-xs font-bold text-[#F8EADC] hover:bg-[#894603] whitespace-nowrap"
+                >
+                  Sınavı Bitir ve Puanla
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  disabled={currentQ >= totalQ - 1}
+                  onClick={() => setCurrentQ((c) => Math.min(totalQ - 1, c + 1))}
+                  className="inline-flex min-h-[42px] items-center gap-1.5 rounded-lg bg-[#09251C] px-4 py-2 text-xs font-bold text-[#F8EADC] hover:bg-[#0f3a2c] disabled:cursor-not-allowed disabled:opacity-40 whitespace-nowrap"
+                >
+                  {currentQ < totalQ - 1 ? `Soru ${currentQ + 2}'ye Geç` : 'Sonraki Soru'}
+                  <ArrowRight className="h-4 w-4" />
+                </button>
+              )}
+            </div>
           </div>
         </article>
       )}

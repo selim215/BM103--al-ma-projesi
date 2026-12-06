@@ -1,6 +1,7 @@
-export type CourseChoice = 'bm103' | 'bm101' | 'mat101';
+export type CourseChoice = 'bm103' | 'bm101' | 'mat101' | 'fiz103';
+export type AppModeChoice = CourseChoice | 'scheduler';
 
-export type BM101TopMode = 'learn' | 'examples' | 'extra' | 'exam' | 'slides' | 'a4';
+export type BM101TopMode = 'learn' | 'examples' | 'extra' | 'exam' | 'slides' | 'a4' | 'videos';
 export type BM101SubTab = 'interactive' | 'examples' | 'hap' | 'quiz' | 'a4' | 'slides';
 
 export interface BM101HapBilgi {
@@ -46,7 +47,11 @@ export interface BM101WeekModule {
   tag: string;
   title: string;
   pdfName: string;
+  pdfFile: string;
+  pdfUrl: string;
   labPdfName: string;
+  labPdfFile: string;
+  labPdfUrl: string;
   desc: string;
   hapBilgiler: BM101HapBilgi[];
   summaryA4: BM101A4Section[];
@@ -57,7 +62,7 @@ export interface BM101WeekModule {
 export interface BM101SolvedExample {
   id: string;
   weekId: string;
-  category: 'akıs-diyagramı' | 'temel-io' | 'kosul-dongu' | 'fonksiyon-scope' | 'ozyineleme' | 'yildiz-desen';
+  category: 'akıs-diyagramı' | 'temel-io' | 'kosul-dongu' | 'fonksiyon-scope' | 'ozyineleme' | 'yildiz-desen' | 'diziler' | 'isaretciler';
   title: string;
   pdfFile: string;
   pdfLabel: string;

@@ -1,5 +1,5 @@
 import React from 'react';
-import { X, BookOpen } from 'lucide-react';
+import { X, BookOpen, ExternalLink } from 'lucide-react';
 import { resolveSlideForWeek } from '../data/bm103Data';
 
 interface SlidePeekModalProps {
@@ -54,19 +54,32 @@ export const SlidePeekModal: React.FC<SlidePeekModalProps> = ({ peek, onClose, o
           <span className="min-w-0 text-xs text-slate-500 [overflow-wrap:anywhere]">
             Kaynak: {week.title}
           </span>
-          {onOpenFullReader && (
-            <button
-              type="button"
-              onClick={() => {
-                onOpenFullReader(week.id, slide.n);
-                onClose();
-              }}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#09251C] px-3.5 py-1.5 text-xs font-semibold text-[#F8EADC] transition-colors hover:bg-[#0f3a2c] whitespace-nowrap"
-            >
-              <BookOpen className="h-3.5 w-3.5" />
-              PDF Sayfa Okuyucuda Aç
-            </button>
-          )}
+          <div className="flex flex-wrap items-center gap-2">
+            {week.pdfUrl && (
+              <a
+                href={`${week.pdfUrl}#page=${requestedNum}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[#A55704]/35 bg-white px-3 py-1.5 text-xs font-semibold text-[#A55704] transition-colors hover:bg-[#A55704] hover:text-[#F8EADC] whitespace-nowrap"
+              >
+                <ExternalLink className="h-3.5 w-3.5" />
+                Orijinal PDF&apos;i Aç
+              </a>
+            )}
+            {onOpenFullReader && (
+              <button
+                type="button"
+                onClick={() => {
+                  onOpenFullReader(week.id, slide.n);
+                  onClose();
+                }}
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[#09251C] px-3.5 py-1.5 text-xs font-semibold text-[#F8EADC] transition-colors hover:bg-[#0f3a2c] whitespace-nowrap"
+              >
+                <BookOpen className="h-3.5 w-3.5" />
+                PDF Sayfa Okuyucuda Aç
+              </button>
+            )}
+          </div>
         </div>
       </div>
     </div>

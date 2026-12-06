@@ -8,9 +8,13 @@ import {
   Terminal,
   Cpu,
   Layers,
+  ChevronLeft,
+  ChevronRight,
 } from 'lucide-react';
 import { BM101_EXAM_SCENARIOS } from '../data/bm101PracticeAndExams';
 import { BM101ExamScenario } from '../types/bm101';
+import { trackClarityEvent } from '../utils/analytics';
+import { SingleQuestionCarouselNav, QuestionNavItem } from './SwipeDeckPrimitives';
 
 interface BM101ExamCenterProps {
   onPeekSlide: (pdfFile: string, pdfLabel: string, slideNum: number) => void;
@@ -32,6 +36,7 @@ function normalizeVal(s: string): string {
 
 export const BM101ExamCenter: React.FC<BM101ExamCenterProps> = ({ onPeekSlide }) => {
   const [activeId, setActiveId] = useState<string | null>(null);
+  const [activeQIdx, setActiveQIdx] = useState<number>(0);
   const [q1Input, setQ1Input] = useState<string>('');
   const [q2Input, setQ2Input] = useState<string>('');
   const [q3Inputs, setQ3Inputs] = useState<Record<number, string>>({});
@@ -53,7 +58,9 @@ export const BM101ExamCenter: React.FC<BM101ExamCenterProps> = ({ onPeekSlide })
   }, [activeId, submitted]);
 
   const startExam = (sc: BM101ExamScenario) => {
+    trackClarityEvent('sinav_baslatildi');
     setActiveId(sc.id);
+    setActiveQIdx(0);
     setQ1Input('');
     setQ2Input('');
     setQ3Inputs({});
@@ -102,6 +109,7 @@ export const BM101ExamCenter: React.FC<BM101ExamCenterProps> = ({ onPeekSlide })
 
   const handleFinish = () => {
     if (!activeScenario || submitted) return;
+    trackClarityEvent('sinav_tamamlandi');
     const p1 = evaluateQ1(activeScenario);
     const p2 = suggestQ2Points(activeScenario);
     const p3 = evaluateQ3(activeScenario);
@@ -177,18 +185,71 @@ export const BM101ExamCenter: React.FC<BM101ExamCenterProps> = ({ onPeekSlide })
   const p3 = submitted ? evaluateQ3(activeScenario) : 0;
   const totalScore = p1 + q2SelfPts + p3;
 
+  const q3HasAny = Object.values(q3Inputs).some((v) => v.trim().length > 0);
+  const examAnsweredCount =
+    (q1Input.trim().length > 0 ? 1 : 0) + (q2Input.trim().length > 0 ? 1 : 0) + (q3HasAny ? 1 : 0);
+  const q1Passed = p1 >= activeScenario.q1Output.points * 0.5;
+  const q2Passed = q2SelfPts >= activeScenario.q2Coding.points * 0.5;
+  const q3Passed = p3 >= activeScenario.q3Memory.points * 0.5;
+  const passedCount = (q1Passed ? 1 : 0) + (q2Passed ? 1 : 0) + (q3Passed ? 1 : 0);
+
+  const navItems: QuestionNavItem[] = [
+    {
+      id: 'q1',
+      label: 'Soru 1 / 3',
+      topic: 'Konu: Kod → Ekran Çıktısı Analizi',
+      tone: submitted
+        ? q1Passed
+          ? 'correct'
+          : 'wrong'
+        : activeQIdx === 0
+        ? 'active'
+        : q1Input.trim().length > 0
+        ? 'answered'
+        : 'default',
+    },
+    {
+      id: 'q2',
+      label: 'Soru 2 / 3',
+      topic: 'Konu: C Kodu Yazma & Algoritma',
+      tone: submitted
+        ? q2Passed
+          ? 'correct'
+          : 'wrong'
+        : activeQIdx === 1
+        ? 'active'
+        : q2Input.trim().length > 0
+        ? 'answered'
+        : 'default',
+    },
+    {
+      id: 'q3',
+      label: 'Soru 3 / 3',
+      topic: 'Konu: Bellek & Call Stack İzleme',
+      tone: submitted
+        ? q3Passed
+          ? 'correct'
+          : 'wrong'
+        : activeQIdx === 2
+        ? 'active'
+        : q3HasAny
+        ? 'answered'
+        : 'default',
+    },
+  ];
+
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       {/* Top Status Bar */}
-      <section className="rounded-xl border border-slate-200 bg-white p-5">
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <div>
+      <section className="rounded-xl border border-slate-200 bg-white p-4 sm:p-5">
+        <div className="flex flex-col items-center justify-between gap-4 sm:flex-row sm:flex-wrap">
+          <div className="text-center sm:text-left">
             <div className="text-xs font-bold text-[#A55704]">{activeScenario.badge}</div>
             <h1 className="text-lg font-extrabold text-[#09251C]">{activeScenario.title}</h1>
             <div className="text-xs text-slate-500">{activeScenario.formatSummary}</div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5">
+          <div className="flex flex-wrap items-center justify-center gap-2.5">
             {!submitted ? (
               <div className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-[#FAF6F0] px-3 py-1.5 font-mono text-sm font-bold text-[#09251C]">
                 <Clock className="h-4 w-4" />
@@ -203,7 +264,7 @@ export const BM101ExamCenter: React.FC<BM101ExamCenterProps> = ({ onPeekSlide })
             <button
               type="button"
               onClick={() => setActiveId(null)}
-              className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+              className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
             >
               Senaryolara Dön
             </button>
@@ -212,7 +273,7 @@ export const BM101ExamCenter: React.FC<BM101ExamCenterProps> = ({ onPeekSlide })
               <button
                 type="button"
                 onClick={handleFinish}
-                className="rounded-lg bg-[#A55704] px-4 py-1.5 text-xs font-bold text-[#F8EADC] hover:bg-[#894603]"
+                className="rounded-lg bg-[#A55704] px-4 py-2 text-xs font-bold text-[#F8EADC] hover:bg-[#894603]"
               >
                 Sınavı Bitir &amp; Çözümleri Aç
               </button>
@@ -220,7 +281,7 @@ export const BM101ExamCenter: React.FC<BM101ExamCenterProps> = ({ onPeekSlide })
               <button
                 type="button"
                 onClick={() => startExam(activeScenario)}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-[#09251C] px-3.5 py-1.5 text-xs font-bold text-[#F8EADC] hover:bg-[#0f3a2c]"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[#09251C] px-3.5 py-2 text-xs font-bold text-[#F8EADC] hover:bg-[#0f3a2c]"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 Baştan Başla
@@ -230,40 +291,66 @@ export const BM101ExamCenter: React.FC<BM101ExamCenterProps> = ({ onPeekSlide })
         </div>
       </section>
 
-      {/* SORU 1: Kod -> Ekran Çıktısı */}
-      <article className="overflow-hidden rounded-xl border border-slate-200 bg-white">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-[#FAF6F0] px-5 py-3.5">
-          <div className="flex items-center gap-2">
-            <Terminal className="h-4 w-4 text-[#A55704]" />
-            <h2 className="text-base font-extrabold text-[#09251C]">
-              {activeScenario.q1Output.title} ({activeScenario.q1Output.points} Puan)
-            </h2>
-          </div>
-          {submitted && (
-            <div className="flex items-center gap-2">
-              <span className="rounded bg-emerald-100 px-2.5 py-1 font-mono text-xs font-bold text-emerald-900">
-                {p1} / {activeScenario.q1Output.points}p
+      <SingleQuestionCarouselNav
+        heading={activeScenario.title}
+        statusRow={
+          submitted ? (
+            <>
+              <span className="inline-flex items-center gap-1 text-emerald-700">
+                <CheckCircle2 className="h-4 w-4 shrink-0" />
+                <span>{passedCount} / 3 Başarılı</span>
               </span>
-              <button
-                type="button"
-                onClick={() =>
-                  onPeekSlide(
-                    activeScenario.q1Output.pdfFile,
-                    activeScenario.q1Output.srcLabel,
-                    activeScenario.q1Output.slideNum
-                  )
-                }
-                className="inline-flex items-center gap-1 rounded border border-slate-300 bg-white px-2.5 py-1 text-xs font-bold text-[#09251C]"
-              >
-                <BookOpen className="h-3.5 w-3.5" />
-                {activeScenario.q1Output.srcLabel}
-              </button>
-            </div>
-          )}
-        </div>
+              <span className="font-mono text-[#09251C] tabular-nums">
+                {totalScore} / 100 Puan
+              </span>
+            </>
+          ) : (
+            <span className="font-mono text-slate-600 tabular-nums">
+              Yanıtlanan: {examAnsweredCount} / 3
+            </span>
+          )
+        }
+        items={navItems}
+        activeIndex={activeQIdx}
+        onSelectIndex={setActiveQIdx}
+      />
 
-        <div className="space-y-4 p-5">
-          <p className="text-sm font-medium text-slate-800">{activeScenario.q1Output.prompt}</p>
+      {/* SORU 1: Kod -> Ekran Çıktısı */}
+      {activeQIdx === 0 && (
+      <article className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs">
+        <div className="h-[3px] w-full bg-[#A55704]" aria-hidden="true" />
+
+        <div className="space-y-4 p-4 sm:p-6">
+          <div className="rounded-xl border border-slate-200 bg-[#FAF6F0] p-4 sm:p-5">
+            <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold uppercase tracking-wide text-slate-500">
+              <span>{activeScenario.q1Output.points} Puan</span>
+              {submitted && (
+                <div className="flex items-center gap-2">
+                  <span className="rounded bg-emerald-100 px-2 py-0.5 font-mono text-[11px] font-bold text-emerald-900">
+                    {p1} / {activeScenario.q1Output.points}p
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      onPeekSlide(
+                        activeScenario.q1Output.pdfFile,
+                        activeScenario.q1Output.srcLabel,
+                        activeScenario.q1Output.slideNum
+                      )
+                    }
+                    className="inline-flex items-center gap-1 text-[#09251C] hover:underline"
+                  >
+                    <BookOpen className="h-3 w-3" />
+                    {activeScenario.q1Output.srcLabel}
+                  </button>
+                </div>
+              )}
+            </div>
+            <h2 className="text-[15px] font-extrabold text-[#09251C] sm:text-base">
+              {activeScenario.q1Output.title}
+            </h2>
+            <p className="mt-1.5 text-sm font-medium text-slate-800">{activeScenario.q1Output.prompt}</p>
+          </div>
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
             <pre className="overflow-x-auto rounded-xl bg-slate-950 p-4 font-mono text-xs leading-relaxed text-slate-100">
               {activeScenario.q1Output.code}
@@ -304,43 +391,46 @@ export const BM101ExamCenter: React.FC<BM101ExamCenterProps> = ({ onPeekSlide })
           )}
         </div>
       </article>
+      )}
 
       {/* SORU 2: Program Yazma */}
-      <article className="overflow-hidden rounded-xl border border-slate-200 bg-white">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-[#FAF6F0] px-5 py-3.5">
-          <div className="flex items-center gap-2">
-            <Code2 className="h-4 w-4 text-[#A55704]" />
-            <h2 className="text-base font-extrabold text-[#09251C]">
-              {activeScenario.q2Coding.title} ({activeScenario.q2Coding.points} Puan)
-            </h2>
-          </div>
-          {submitted && (
-            <div className="flex items-center gap-2">
-              <span className="rounded bg-amber-100 px-2.5 py-1 font-mono text-xs font-bold text-amber-900">
-                {q2SelfPts} / {activeScenario.q2Coding.points}p
-              </span>
-              <button
-                type="button"
-                onClick={() =>
-                  onPeekSlide(
-                    activeScenario.q2Coding.pdfFile,
-                    activeScenario.q2Coding.srcLabel,
-                    activeScenario.q2Coding.slideNum
-                  )
-                }
-                className="inline-flex items-center gap-1 rounded border border-slate-300 bg-white px-2.5 py-1 text-xs font-bold text-[#09251C]"
-              >
-                <BookOpen className="h-3.5 w-3.5" />
-                {activeScenario.q2Coding.srcLabel}
-              </button>
-            </div>
-          )}
-        </div>
+      {activeQIdx === 1 && (
+      <article className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs">
+        <div className="h-[3px] w-full bg-[#A55704]" aria-hidden="true" />
 
-        <div className="space-y-4 p-5">
-          <p className="whitespace-pre-line text-sm font-medium text-slate-800">
-            {activeScenario.q2Coding.prompt}
-          </p>
+        <div className="space-y-4 p-4 sm:p-6">
+          <div className="rounded-xl border border-slate-200 bg-[#FAF6F0] p-4 sm:p-5">
+            <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold uppercase tracking-wide text-slate-500">
+              <span>{activeScenario.q2Coding.points} Puan</span>
+              {submitted && (
+                <div className="flex items-center gap-2">
+                  <span className="rounded bg-amber-100 px-2 py-0.5 font-mono text-[11px] font-bold text-amber-900">
+                    {q2SelfPts} / {activeScenario.q2Coding.points}p
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      onPeekSlide(
+                        activeScenario.q2Coding.pdfFile,
+                        activeScenario.q2Coding.srcLabel,
+                        activeScenario.q2Coding.slideNum
+                      )
+                    }
+                    className="inline-flex items-center gap-1 text-[#09251C] hover:underline"
+                  >
+                    <BookOpen className="h-3 w-3" />
+                    {activeScenario.q2Coding.srcLabel}
+                  </button>
+                </div>
+              )}
+            </div>
+            <h2 className="text-[15px] font-extrabold text-[#09251C] sm:text-base">
+              {activeScenario.q2Coding.title}
+            </h2>
+            <p className="mt-1.5 whitespace-pre-line text-sm font-medium text-slate-800">
+              {activeScenario.q2Coding.prompt}
+            </p>
+          </div>
 
           <div className="rounded-lg border border-slate-200 bg-[#FAF6F0] p-3 text-xs text-slate-700">
             <div className="font-bold text-[#09251C]">Kısıtlar ve Örnek G/Ç:</div>
@@ -365,11 +455,11 @@ export const BM101ExamCenter: React.FC<BM101ExamCenterProps> = ({ onPeekSlide })
 
           {submitted && (
             <div className="space-y-3 rounded-xl border border-emerald-200 bg-emerald-50/50 p-4">
-              <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center justify-center sm:justify-between gap-2">
                 <span className="text-xs font-bold text-emerald-950">
                   Öz Değerlendirme Puanı ({q2SelfPts} / {activeScenario.q2Coding.points}):
                 </span>
-                <div className="flex gap-1.5">
+                <div className="flex flex-wrap justify-center gap-1.5">
                   {[0, 20, 30, 40].map((val) => (
                     <button
                       key={val}
@@ -412,41 +502,44 @@ export const BM101ExamCenter: React.FC<BM101ExamCenterProps> = ({ onPeekSlide })
           )}
         </div>
       </article>
+      )}
 
       {/* SORU 3: Çalışma Anında Bellek & Call Stack Değerleri */}
-      <article className="overflow-hidden rounded-xl border border-slate-200 bg-white">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-[#FAF6F0] px-5 py-3.5">
-          <div className="flex items-center gap-2">
-            <Cpu className="h-4 w-4 text-[#A55704]" />
-            <h2 className="text-base font-extrabold text-[#09251C]">
-              {activeScenario.q3Memory.title} ({activeScenario.q3Memory.points} Puan)
-            </h2>
-          </div>
-          {submitted && (
-            <div className="flex items-center gap-2">
-              <span className="rounded bg-emerald-100 px-2.5 py-1 font-mono text-xs font-bold text-emerald-900">
-                {p3} / {activeScenario.q3Memory.points}p
-              </span>
-              <button
-                type="button"
-                onClick={() =>
-                  onPeekSlide(
-                    activeScenario.q3Memory.pdfFile,
-                    activeScenario.q3Memory.srcLabel,
-                    activeScenario.q3Memory.slideNum
-                  )
-                }
-                className="inline-flex items-center gap-1 rounded border border-slate-300 bg-white px-2.5 py-1 text-xs font-bold text-[#09251C]"
-              >
-                <BookOpen className="h-3.5 w-3.5" />
-                {activeScenario.q3Memory.srcLabel}
-              </button>
-            </div>
-          )}
-        </div>
+      {activeQIdx === 2 && (
+      <article className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs">
+        <div className="h-[3px] w-full bg-[#A55704]" aria-hidden="true" />
 
-        <div className="space-y-4 p-5">
-          <p className="text-sm font-medium text-slate-800">{activeScenario.q3Memory.prompt}</p>
+        <div className="space-y-4 p-4 sm:p-6">
+          <div className="rounded-xl border border-slate-200 bg-[#FAF6F0] p-4 sm:p-5">
+            <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold uppercase tracking-wide text-slate-500">
+              <span>{activeScenario.q3Memory.points} Puan</span>
+              {submitted && (
+                <div className="flex items-center gap-2">
+                  <span className="rounded bg-emerald-100 px-2 py-0.5 font-mono text-[11px] font-bold text-emerald-900">
+                    {p3} / {activeScenario.q3Memory.points}p
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      onPeekSlide(
+                        activeScenario.q3Memory.pdfFile,
+                        activeScenario.q3Memory.srcLabel,
+                        activeScenario.q3Memory.slideNum
+                      )
+                    }
+                    className="inline-flex items-center gap-1 text-[#09251C] hover:underline"
+                  >
+                    <BookOpen className="h-3 w-3" />
+                    {activeScenario.q3Memory.srcLabel}
+                  </button>
+                </div>
+              )}
+            </div>
+            <h2 className="text-[15px] font-extrabold text-[#09251C] sm:text-base">
+              {activeScenario.q3Memory.title}
+            </h2>
+            <p className="mt-1.5 text-sm font-medium text-slate-800">{activeScenario.q3Memory.prompt}</p>
+          </div>
           <div className="rounded-lg border border-amber-300 bg-amber-50 px-3.5 py-2 text-xs font-bold text-amber-950">
             İstenen An: {activeScenario.q3Memory.targetMoment}
           </div>
@@ -546,6 +639,40 @@ export const BM101ExamCenter: React.FC<BM101ExamCenterProps> = ({ onPeekSlide })
           )}
         </div>
       </article>
+      )}
+
+      {/* Symmetrical Centered Question Stepper */}
+      <div className="flex flex-wrap items-center justify-center gap-2.5 rounded-xl border border-slate-200 bg-white p-4">
+        <button
+          type="button"
+          disabled={activeQIdx <= 0}
+          onClick={() => setActiveQIdx((q) => Math.max(0, q - 1))}
+          className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-bold text-[#09251C] hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
+        >
+          <ChevronLeft className="h-4 w-4" />
+          {activeQIdx > 0 ? `Soru ${activeQIdx}'e Dön` : 'Önceki Soru'}
+        </button>
+
+        {!submitted && (
+          <button
+            type="button"
+            onClick={handleFinish}
+            className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-lg bg-[#A55704] px-4 py-2 text-xs font-bold text-[#F8EADC] hover:bg-[#894603]"
+          >
+            Sınavı Bitir &amp; Puanla
+          </button>
+        )}
+
+        <button
+          type="button"
+          disabled={activeQIdx >= 2}
+          onClick={() => setActiveQIdx((q) => Math.min(2, q + 1))}
+          className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-lg bg-[#09251C] px-4 py-2 text-xs font-bold text-[#F8EADC] hover:bg-[#0f3a2c] disabled:cursor-not-allowed disabled:opacity-40"
+        >
+          {activeQIdx < 2 ? `Soru ${activeQIdx + 2}'ye Geç` : 'Sonraki Soru'}
+          <ChevronRight className="h-4 w-4" />
+        </button>
+      </div>
     </div>
   );
 };

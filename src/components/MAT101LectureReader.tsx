@@ -1,14 +1,15 @@
-import React, { useMemo, useState } from 'react';
-import { ChevronLeft, ChevronRight, Search, CheckCircle2, FileText, Sigma } from 'lucide-react';
+import React, { useEffect, useMemo, useState } from 'react';
+import { ChevronLeft, ChevronRight, Search, CheckCircle2, FileText, Sigma, ExternalLink } from 'lucide-react';
 import { MAT101Module } from '../types/mat101';
 import {
   LECTURE_NOTES_LABEL,
-  LECTURE_NOTES_PDF,
+  LECTURE_NOTES_PDF_URL,
   LECTURE_NOTES_TOTAL_PAGES,
   MAT101_MODULES,
 } from '../data/mat101Modules';
+import { resolvePdfOpenUrl } from '../utils/pdfLoader';
 import { PdfSlidePreview } from './PdfSlidePreview';
-import { MathText } from './MathText';
+import { MathText, WrappingFormulaList } from './MathText';
 
 interface MAT101ModuleSlideReaderProps {
   module: MAT101Module;
@@ -33,8 +34,8 @@ export const MAT101ModuleSlideReader: React.FC<MAT101ModuleSlideReaderProps> = (
   }
 
   return (
-    <section className="rounded-xl border border-slate-200 bg-white p-5 sm:p-6">
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
+    <section className="rounded-xl border border-slate-200 bg-white p-4 sm:p-6">
+      <div className="mb-4 flex flex-col items-center gap-3 border-b border-slate-200 pb-4 text-center sm:flex-row sm:items-center sm:justify-between sm:text-left">
         <div className="min-w-0">
           <h2 className="text-lg font-bold text-[#09251C]">
             {module.tag} — Lecture Notes (PDF + Yan Yana Açıklama)
@@ -43,12 +44,21 @@ export const MAT101ModuleSlideReader: React.FC<MAT101ModuleSlideReaderProps> = (
             Kaynak: {LECTURE_NOTES_LABEL} ({module.pageRange}) · Gösterilen: {safeIdx + 1} / {module.slides.length}
           </p>
         </div>
-        <div className="flex shrink-0 items-center gap-2">
+        <div className="flex shrink-0 flex-wrap items-center justify-center gap-2">
+          <a
+            href={resolvePdfOpenUrl(module.pdfUrl, slide.n)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-[38px] items-center gap-1.5 whitespace-nowrap rounded-lg border border-slate-300 bg-[#FAF6F0] px-3 py-1.5 text-xs font-bold text-[#09251C] hover:bg-[#F8EADC]"
+          >
+            <ExternalLink className="h-3.5 w-3.5 text-[#A55704]" />
+            PDF&apos;i Aç
+          </a>
           <button
             type="button"
             disabled={safeIdx === 0}
             onClick={() => onChangeSlideIdx(safeIdx - 1)}
-            className="inline-flex items-center gap-1 whitespace-nowrap rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-800 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
+            className="inline-flex min-h-[38px] items-center gap-1 whitespace-nowrap rounded-lg border border-slate-300 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-800 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
           >
             <ChevronLeft className="h-3.5 w-3.5" />
             Önceki
@@ -57,7 +67,7 @@ export const MAT101ModuleSlideReader: React.FC<MAT101ModuleSlideReaderProps> = (
             type="button"
             disabled={safeIdx >= module.slides.length - 1}
             onClick={() => onChangeSlideIdx(safeIdx + 1)}
-            className="inline-flex items-center gap-1 whitespace-nowrap rounded-lg bg-[#09251C] px-3 py-1.5 text-xs font-semibold text-[#F8EADC] hover:bg-[#0f3a2c] disabled:cursor-not-allowed disabled:opacity-40"
+            className="inline-flex min-h-[38px] items-center gap-1 whitespace-nowrap rounded-lg bg-[#09251C] px-3.5 py-1.5 text-xs font-semibold text-[#F8EADC] hover:bg-[#0f3a2c] disabled:cursor-not-allowed disabled:opacity-40"
           >
             Sonraki
             <ChevronRight className="h-3.5 w-3.5" />
@@ -65,7 +75,7 @@ export const MAT101ModuleSlideReader: React.FC<MAT101ModuleSlideReaderProps> = (
         </div>
       </div>
 
-      <div className="mb-5 flex flex-wrap gap-1.5">
+      <div className="mb-5 flex flex-wrap justify-center gap-1.5 sm:justify-start">
         {module.slides.map((s, idx) => {
           const isAfter = Boolean(s.afterMidterm) || module.midtermScope === 'after-midterm';
           return (
@@ -106,9 +116,13 @@ export const MAT101ModuleSlideReader: React.FC<MAT101ModuleSlideReaderProps> = (
                   VİZE SON KONUSU
                 </span>
               )}
-              {(slide.afterMidterm || module.midtermScope === 'after-midterm') && (
+              {slide.afterMidterm || module.midtermScope === 'after-midterm' ? (
                 <span className="rounded bg-slate-500/40 px-2 py-0.5 text-[10px] font-bold text-slate-200">
-                  Vize Dışı / Final
+                  Final
+                </span>
+              ) : (
+                <span className="rounded bg-emerald-500/25 px-2 py-0.5 text-[10px] font-bold text-emerald-200">
+                  Vize
                 </span>
               )}
             </div>
@@ -124,8 +138,9 @@ export const MAT101ModuleSlideReader: React.FC<MAT101ModuleSlideReaderProps> = (
         <div className="grid grid-cols-1 gap-5 bg-white p-5 lg:grid-cols-12">
           <div className="min-w-0 lg:col-span-7">
             <PdfSlidePreview
-              pdfFile={LECTURE_NOTES_PDF}
+              pdfFile={module.pdfUrl}
               pageNumber={slide.n}
+              openUrl={resolvePdfOpenUrl(module.pdfUrl, slide.n)}
               pdfLabel={LECTURE_NOTES_LABEL}
               caption={slide.visualCaption || `${LECTURE_NOTES_LABEL} · Sayfa ${slide.n} birebir görüntü`}
             />
@@ -164,9 +179,7 @@ export const MAT101ModuleSlideReader: React.FC<MAT101ModuleSlideReaderProps> = (
                   <Sigma className="h-3.5 w-3.5" />
                   Kritik Formül / Özdeşlik
                 </div>
-                <div className="overflow-x-auto text-sm text-[#F8EADC]">
-                  <MathText text={`$$${slide.keyFormula}$$`} />
-                </div>
+                <WrappingFormulaList formula={slide.keyFormula} className="text-[#F8EADC]" />
               </div>
             )}
           </div>
@@ -194,6 +207,13 @@ export const MAT101AllSlidesView: React.FC<MAT101AllSlidesViewProps> = ({
   const [searchQuery, setSearchQuery] = useState('');
   const [rawBrowserOpen, setRawBrowserOpen] = useState<boolean>(!!directPageNum);
   const [rawPageNum, setRawPageNum] = useState<number>(directPageNum || 1);
+
+  useEffect(() => {
+    if (directPageNum) {
+      setRawPageNum(directPageNum);
+      setRawBrowserOpen(true);
+    }
+  }, [directPageNum]);
 
   const activeModule = MAT101_MODULES.find((m) => m.id === selectedModuleId) || MAT101_MODULES[0];
 
@@ -330,7 +350,7 @@ export const MAT101AllSlidesView: React.FC<MAT101AllSlidesViewProps> = ({
                 </div>
               </div>
 
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <button
                   type="button"
                   disabled={rawPageNum <= 1}
@@ -358,12 +378,22 @@ export const MAT101AllSlidesView: React.FC<MAT101AllSlidesViewProps> = ({
                 >
                   Sonraki &gt;
                 </button>
+                <a
+                  href={resolvePdfOpenUrl(LECTURE_NOTES_PDF_URL, rawPageNum)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-[#FAF6F0] px-3 py-2 text-xs font-bold text-[#09251C] hover:bg-[#F8EADC]"
+                >
+                  <ExternalLink className="h-3.5 w-3.5 text-[#A55704]" />
+                  PDF&apos;i Aç
+                </a>
               </div>
             </div>
 
             <PdfSlidePreview
-              pdfFile={LECTURE_NOTES_PDF}
+              pdfFile={LECTURE_NOTES_PDF_URL}
               pageNumber={rawPageNum}
+              openUrl={resolvePdfOpenUrl(LECTURE_NOTES_PDF_URL, rawPageNum)}
               pdfLabel={LECTURE_NOTES_LABEL}
               caption={`${LECTURE_NOTES_LABEL} · Sayfa ${rawPageNum} / ${LECTURE_NOTES_TOTAL_PAGES}`}
             />

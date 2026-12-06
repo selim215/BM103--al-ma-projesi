@@ -31,6 +31,7 @@ export interface WeekModule {
   tag: string;
   title: string;
   pdfName: string;
+  pdfUrl?: string;
   desc: string;
   hapBilgiler: HapBilgi[];
   summaryA4: A4Section[];

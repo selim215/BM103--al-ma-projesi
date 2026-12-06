@@ -1,7 +1,8 @@
 import React, { useEffect } from 'react';
-import { X, BookOpen, CheckCircle2, Code2 } from 'lucide-react';
+import { X, BookOpen, CheckCircle2, Code2, ExternalLink } from 'lucide-react';
 import { BM101_WEEKS } from '../data/bm101Weeks';
 import { PdfSlidePreview } from './PdfSlidePreview';
+import { resolvePdfOpenUrl } from '../utils/pdfLoader';
 
 export interface BM101SlidePeekTarget {
   weekId?: string;
@@ -147,15 +148,24 @@ export const BM101SlidePeekModal: React.FC<BM101SlidePeekModalProps> = ({
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 bg-[#FAF6F0] px-5 py-3">
-          <span className="text-xs text-slate-500">
+        <div className="flex flex-col items-center justify-between gap-3 border-t border-slate-200 bg-[#FAF6F0] px-4 py-3 sm:flex-row sm:px-5">
+          <span className="text-center text-xs text-slate-500 sm:text-left">
             Kaynak: {peek.pdfLabel} (Yalnızca BM101 arşivi)
           </span>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center justify-center gap-2">
+            <a
+              href={resolvePdfOpenUrl(peek.pdfFile, peek.slideNum)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-1.5 text-xs font-bold text-[#09251C] hover:bg-[#F8EADC]"
+            >
+              <ExternalLink className="h-3.5 w-3.5 text-[#A55704]" />
+              Yeni Sekmede Aç
+            </a>
             <button
               type="button"
               onClick={onClose}
-              className="rounded-lg border border-slate-300 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100"
+              className="min-h-[38px] rounded-lg border border-slate-300 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100"
             >
               Kapat
             </button>
@@ -166,7 +176,7 @@ export const BM101SlidePeekModal: React.FC<BM101SlidePeekModalProps> = ({
                   onClose();
                   onOpenFullReader(matchedWeek.id, matchedIdx);
                 }}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-[#09251C] px-3.5 py-1.5 text-xs font-bold text-[#F8EADC] hover:bg-[#0f3a2c]"
+                className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg bg-[#09251C] px-3.5 py-1.5 text-xs font-bold text-[#F8EADC] hover:bg-[#0f3a2c]"
               >
                 <BookOpen className="h-3.5 w-3.5" />
                 Slayt Okuyucuda Aç

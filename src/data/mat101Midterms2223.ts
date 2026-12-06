@@ -1,4 +1,5 @@
 import { MAT101PastMidtermPaper } from '../types/mat101';
+import { R2_BASE_URL } from '../utils/pdfLoader';
 
 export const MAT101_MIDTERMS_2223: MAT101PastMidtermPaper[] = [
   {
@@ -8,6 +9,7 @@ export const MAT101_MIDTERMS_2223: MAT101PastMidtermPaper[] = [
     examDate: '15.11.2022 · 17:35',
     durationMin: 120,
     pdfFile: 'MATH101_22-23_MIDTERM_A__100cea37.pdf',
+    pdfUrl: `${R2_BASE_URL}/MATH101_22-23_MIDTERM_A__100cea37.pdf`,
     pdfLabel: 'MATH101 2022-23 Midterm (A) + Key',
     hasHandwrittenKey: true,
     summaryNote: '20 çoktan seçmeli soru (her biri 5 puan). PDF\'in 3–9. sayfalarında hocanın el yazısı resmi çözüm anahtarı (Group A Key) yer almaktadır.',
@@ -405,6 +407,7 @@ export const MAT101_MIDTERMS_2223: MAT101PastMidtermPaper[] = [
     examDate: '15.11.2022 · 17:35',
     durationMin: 120,
     pdfFile: 'MATH101_22-23_MIDTERM_B__1576ce8b.pdf',
+    pdfUrl: `${R2_BASE_URL}/MATH101_22-23_MIDTERM_B__1576ce8b.pdf`,
     pdfLabel: 'MATH101 2022-23 Midterm (B) + Key',
     hasHandwrittenKey: true,
     summaryNote: '20 çoktan seçmeli soru (her biri 5 puan). PDF\'in 3–8. sayfalarında hocanın el yazısı resmi çözüm anahtarı (Group B Key) yer almaktadır.',

@@ -1282,6 +1282,464 @@ export const WEEKS: WeekModule[] = [
       },
     ],
   },
+  {
+    id: 'w8',
+    tag: 'Hafta 8',
+    title: 'Bilgisayar Ağları',
+    pdfName: 'Bilgisayar Ağları (42 Sayfa)',
+    pdfUrl: '/assets/aistudio/H8-Bilgisayar_A_lar__de2f68e1.pdf',
+    desc: 'Ağ sınıflandırması (PAN/LAN/MAN/WAN), yayın ve anahtarlamalı iletişim, topolojiler (Bus/Ring/Star/Tree/Mesh), CSMA/CD & CSMA/CA, istemci-sunucu ve P2P, ağ cihazları (Hub/Switch/Router/Modem/NAT/DHCP), TCP/IP, IPv4/IPv6, MAC ve DNS.',
+    hapBilgiler: [
+      {
+        badge: 'Ağ Amacı · Sayfa 3–4',
+        q: 'Bilgisayar ağının tanımı ve temel 3 amacı nedir?',
+        a: 'İki veya daha fazla bilgisayarın belirli bir protokol (TCP/IP, HTTP, GSM, GPRS) altında iletişim kurduğu yapıdır. 3 temel amaç: (1) Bilgi alışverişi, (2) Kaynak paylaşımı (yazıcı, disk, internet), (3) Ağ çapında işletim.',
+        slide: 3,
+      },
+      {
+        badge: 'Kapsama Alanı · Sayfa 6–8',
+        q: 'PAN, LAN, MAN ve WAN farkları nelerdir?',
+        a: 'PAN: Oda/kişi çevresi (Bluetooth, IR, USB). LAN: Bina/kampüs (Ethernet 10 Mbps–10 Gbps+, Wi-Fi, Token Ring, FDDI). MAN: Şehir içi/yerleşkeler arası (fiber metro). WAN: Ülke/kıta/dünya (fiber, uydu, denizaltı; en büyük WAN = İnternet). Ağlar iç içe bağlanır.',
+        slide: 6,
+      },
+      {
+        badge: 'İletişim Teknolojisi · Sayfa 9–11',
+        q: 'Yayın (Broadcast) vs Anahtarlamalı (Switched) ağ ve Unicast/Multicast/Broadcast farkı?',
+        a: 'Yayın ağında tek ortam paylaşılır; herkes paketi duyar, adres uyarsa alır. Türleri: Tekli (Unicasting: 1 cihaza), Çoklu (Multicasting: seçilmiş gruba — IPTV), Genel (Broadcasting: tüm ağa — cihaz keşfi). Anahtarlamalı ağda ise noktadan noktaya ara düğümler üzerinden yönlendirme yapılır.',
+        slide: 9,
+      },
+      {
+        badge: 'Topoloji & Mesh · Sayfa 13–20',
+        q: '5 ağ topolojisi nedir ve Tam Örgü (Full Mesh) bağlantı sayısı nasıl hesaplanır?',
+        a: 'Bus (tek kablo; koparsa ağ çöker), Ring (jetonla geçiş; eşit yetki ama tek arıza etkileyebilir), Star (merkezde switch/hub; günümüzde en yaygın), Tree (hiyerarşik yıldız; kurumsal omurga), Mesh (uçtan uca yedekli). Tam örgü bağlantı sayısı: n(n−1)/2 (ör. 10 düğüm → 45 kablo).',
+        slide: 19,
+      },
+      {
+        badge: 'Erişim Protokolü · Sayfa 22–23',
+        q: 'CSMA/CD ile CSMA/CA ne işe yarar ve hangi adımları izler?',
+        a: 'CSMA/CD (kablolu yarı çift yönlü Ethernet): (1) Taşıyıcı algılama (hattı dinle) → (2) Çoklu erişim → (3) Çarpışma algılama (dur) → (4) Geri çekilme (Backoff: rastgele süre bekle). Günümüzde switch’li full-duplex Ethernet’te çarpışma olmaz; kablosuz Wi-Fi çarpışmadan kaçınan CSMA/CA kullanır.',
+        slide: 23,
+      },
+      {
+        badge: 'Modeller · Sayfa 24–26',
+        q: 'İstemci–Sunucu (Client–Server) ve Eşler Arası (P2P) farkı nedir?',
+        a: 'İstemci–Sunucu’da sunucu sürekli çalışır/istek bekler, istemci istek yollar (merkezi yönetim/güvenlik kolay ama tek nokta arızası riski). P2P’de merkezi sunucu yoktur; her eş hem istemci hem sunucudur (BitTorrent, VoIP, çok oyunculu oyunlar, Bitcoin/Blokzincir).',
+        slide: 24,
+      },
+      {
+        badge: 'Ağ Cihazları · Sayfa 28–33',
+        q: 'Repeater, Hub, Bridge, Switch, Router ve Modem neye bakar?',
+        a: 'Repeater & Hub: Sinyal güçlendirir/herkese yayar (adrese bakmaz). Bridge & Switch: MAC adresine bakar; Switch yalnızca hedef porta ileterek eşzamanlı çoklu iletişimi sağlar. Router: IP adresine bakar, farklı ağları (LAN–WAN) bağlar, LAN kurar, DHCP, NAT ve yönlendirme yapar. Modem: Sinyal↔veri dönüştürür (modülasyon/demodülasyon).',
+        slide: 33,
+      },
+      {
+        badge: 'İnternet & ISP · Sayfa 35–37',
+        q: 'TCP/IP 4 katmanı ve Tier-1/2/3 ISP hiyerarşisi nasıldır?',
+        a: 'Katmanlar: Uygulama (HTTP, DNS, SMTP) → Taşıma (TCP, UDP) → İnternet (IP) → Ağ erişim (Ethernet, Wi-Fi). ISP’ler: Tier-1 (küresel omurga fiber) → Tier-2 (bölgesel) → Tier-3 (ev/okul erişim). İntranet özel kurumsal ağdır; Firewall İnternet↔İntranet trafiğini denetler.',
+        slide: 35,
+      },
+      {
+        badge: 'Adresleme · Sayfa 39–42',
+        q: 'IPv4, IPv6, MAC adresi ve DNS çözümlemesi arasındaki farklar nelerdir?',
+        a: 'IPv4: 32 bit (4 sayı, 0–255; ~4,3 milyar adres, NAT ömrünü uzatır). IPv6: 128 bit (8 hex grup; 3,4×10³⁸ adres). MAC: 48 bit sabit donanım adresi (ilk 24 bit OUI üretici + son 24 bit cihaz no; aynı yerel ağda geçerli). DNS: Alan adını (www.google.com) Resolver → Root → TLD → Authoritative adımlarıyla IP’ye çevirir.',
+        slide: 40,
+      },
+    ],
+    summaryA4: [
+      {
+        h: '1. Ağ Sınıflandırması ve İletişim Türleri',
+        items: [
+          'Bilgisayar Ağı: İki+ cihazın belirli protokollerle (TCP/IP, HTTP, GSM, GPRS) bilgi alışverişi, kaynak paylaşımı ve ağ çapında işletim için bağlandığı yapı.',
+          'Alanına Göre: PAN (oda/kişi: Bluetooth, IR, USB) → LAN (bina/kampüs: Ethernet, Wi-Fi, Token Ring, FDDI) → MAN (şehir: fiber metro) → WAN (ülke/kıta: fiber, uydu, denizaltı; en büyüğü İnternet).',
+          'Yayın Ağları (Broadcast): Paylaşılan tek ortamda herkes duyar, adres kontrolüyle alır/yok sayar (Unicasting: 1 cihaz, Multicasting: grup/IPTV, Broadcasting: tüm ağ).',
+          'Anahtarlamalı Ağlar: Noktadan noktaya bağlantılar ve ara yönlendirici düğümler içerir; telefon şebekesi ve İnternet bu yapıdadır.',
+        ],
+      },
+      {
+        h: '2. Topolojiler (Fiziksel vs Mantıksal)',
+        items: [
+          'Doğrusal (Bus): Tek ortak kablo; az kablo/ekonomik ama ana kablo koparsa tüm ağ çöker, aynı anda 1 gönderim.',
+          'Halka (Ring) & Token Ring: Başlangıç-bitiş birleşik; jeton (token) almadan gönderim yapılmaz. Çift yönlü halka arızayı aşabilir; tekli halkada tek arıza ağı bozabilir.',
+          'Yıldız (Star): Ortak merkez (switch/hub); günümüzde en yaygın. Switch ile hızlı ve tek uç arızasından etkilenmez; merkez çökerse ağ çöker.',
+          'Ağaç (Tree) & Örgü (Mesh): Ağaç kurumsal hiyerarşidir. Tam örgüde n(n−1)/2 bağlantı gerekir (maliyetli ama yüksek yedeklilik; WAN’da hibrit/kısmi örgü yaygındır).',
+        ],
+      },
+      {
+        h: '3. Protokoller ve İletişim Modelleri',
+        items: [
+          'CSMA/CD: Yarı çift yönlü kablolu Ethernet’te dinle → gönder → çarpışma varsa dur → rastgele geri çekil (Backoff). Wi-Fi’da çarpışmadan kaçınan CSMA/CA kullanılır.',
+          'İstemci–Sunucu: Sunucu pasif/sürekli bekler, istemci aktif/istek gönderir; merkezi yönetim kolay ama tek nokta arızası riski taşır.',
+          'Eşler Arası (P2P): Merkezi sunucu yok, her eş hem client hem server (BitTorrent, VoIP, çok oyunculu oyunlar, Blokzincir/Bitcoin).',
+        ],
+      },
+      {
+        h: '4. Ağ Cihazları, Ev Ağı (NAT/DHCP) ve İnternet',
+        items: [
+          'Repeater (adrese bakmaz, sinyal güçlendirir) · Hub (adrese bakmaz, herkese yollar) · Bridge & Switch (MAC tablosuyla yalnızca hedefe iletir) · Router (IP ile farklı ağları bağlar).',
+          'Router’ın 4 Görevi: LAN kurma, DHCP (otomatik yerel IP), NAT (çok sayıda 192.168.x.x yerel IP’yi tek public IP ile İnternet’e çıkarma) ve Yönlendirme.',
+          'Modem (Modülasyon/Demodülasyon): Dijital veriyi iletim ortamı sinyaline (telefon/ADSL, fiber ONT, kablo, uydu, 4G/5G) çevirir ve geri çözer.',
+          'TCP/IP 4 Katmanı: Uygulama (HTTP, DNS, SMTP) · Taşıma (TCP, UDP) · İnternet (IP) · Ağ Erişim (Ethernet, Wi-Fi). ISP: Tier-1 → Tier-2 → Tier-3; Firewall (Güvenlik Duvarı) İntranet↔İnternet sınırını korur.',
+        ],
+      },
+      {
+        h: '5. Adresleme: IPv4, IPv6, MAC ve DNS',
+        items: [
+          'IPv4 vs IPv6: IPv4 = 32 bit (4 oktet 0–255; ~4,3 milyar adres); IPv6 = 128 bit (8 onaltılık grup; 3,4×10³⁸ adres).',
+          'MAC Adresi: 48 bit fiziksel/sabit kart adresi (ilk 24 bit OUI üretici + son 24 bit cihaz no). Yalnızca aynı yerel ağda geçerlidir; ipconfig /all ile görülür.',
+          'DNS (Alan Adı Sistemi): Alan adını IP’ye çeviren telefon rehberi; sırasıyla Yerel Önbellek → Resolver → Kök (Root) → TLD (.com, .tr) → Yetkili (Authoritative) sunucu adımlarını izler.',
+        ],
+      },
+    ],
+    quiz: [
+      {
+        q: '7 düğümlü (bilgisayarlı) Tam Örgü (Full Mesh) bir ağ kurmak için toplam kaç adet doğrudan bağlantı gerekir?',
+        opts: ['14', '21', '28', '42'],
+        ans: 1,
+        exp: 'Sayfa 19: Tam örgü bağlantı formülü n(n−1)/2 dir. n=7 için 7×6/2 = 21 bağlantı gerekir.',
+      },
+      {
+        q: 'Aynı anda birden fazla cihazın birbirinin trafiğini kesmeden yalnızca hedef MAC adresine göre iletişim kurmasını sağlayan ağ cihazı hangisidir?',
+        opts: ['Repeater (Tekrarlayıcı)', 'Hub (Dağıtıcı)', 'Switch (Anahtar)', 'Modem'],
+        ans: 2,
+        exp: 'Sayfa 30 & 33: Hub gelen veriyi tüm portlara yollarken, Switch MAC adres tablosunu kullanarak veriyi yalnızca hedef cihaza iletir ve eşzamanlı çok iletişime izin verir.',
+      },
+      {
+        q: 'Ev ağındaki birden çok cihazın (ör. 192.168.1.10, .11, .12) tek bir genel (public) IP adresi üzerinden İnternet’e çıkmasını sağlayan Router işlevi hangisidir?',
+        opts: ['DHCP', 'NAT (Ağ Adresi Çevirisi)', 'CSMA/CD', 'Token Ring'],
+        ans: 1,
+        exp: 'Sayfa 31: DHCP cihazlara otomatik yerel IP dağıtırken, NAT (Network Address Translation) yerel IP adreslerini tek bir genel IP adresi üzerinden İnternet’e çıkarır.',
+      },
+      {
+        q: 'Kablolu paylaşımlı Ethernet’te çarpışma algılandığında durup rastgele süre bekleyen protokol ile kablosuz Wi-Fi’da kullanılan protokol sırasıyla hangileridir?',
+        opts: ['CSMA/CD ve CSMA/CA', 'CSMA/CA ve CSMA/CD', 'Token Ring ve FDDI', 'DHCP ve DNS'],
+        ans: 0,
+        exp: 'Sayfa 23: Yarı çift yönlü kablolu Ethernet çarpışmayı algılayan CSMA/CD, Wi-Fi ise çarpışmadan kaçınan CSMA/CA kullanır.',
+      },
+      {
+        q: '48 bitlik bir MAC adresinin ilk 24 biti ve son 24 biti neyi ifade eder?',
+        opts: [
+          'İlk 24 bit IP ağ numarası, son 24 bit port numarasıdır',
+          'İlk 24 bit üretici kodu (OUI), son 24 bit cihaza özgü benzersiz numaradır',
+          'İlk 24 bit DNS sunucusu, son 24 bit alt ağ maskesidir',
+          'İlk 24 bit IPv4, son 24 bit IPv6 öneki olarak kullanılır',
+        ],
+        ans: 1,
+        exp: 'Sayfa 40: MAC adresi 48 bittir; ilk 24 bit OUI (üretici kodu), son 24 bit ise o üreticinin cihaza verdiği benzersiz numaradır.',
+      },
+      {
+        q: 'DNS çözümleme sürecinde, çözümleyicinin (Resolver) .com veya .tr gibi alan uzantısından sorumlu sunucuya yönlendirilmesi hangi aşamadır?',
+        opts: [
+          'Kök (Root) Sunucu',
+          'Üst Düzey Alan Adı (TLD) Sunucusu',
+          'İntranet Güvenlik Duvarı',
+          'Repeater Katmanı',
+        ],
+        ans: 1,
+        exp: 'Sayfa 42: Resolver önce Root sunucuya sorar, Root ise .com/.tr/.org gibi uzantılardan sorumlu TLD (Top-Level Domain) sunucusuna yönlendirir.',
+      },
+      {
+        q: 'Seçilmiş bir alıcı grubuna (ör. IPTV veya video konferans) paket gönderilen yayın türü aşağıdakilerden hangisidir?',
+        opts: ['Unicasting (Tekli yayın)', 'Multicasting (Çoklu yayın)', 'Broadcasting (Genel yayın)', 'Modülasyon'],
+        ans: 1,
+        exp: 'Sayfa 10: Unicasting tek cihaza, Multicasting seçilmiş gruba (IPTV, video konferans), Broadcasting ağdaki tüm cihazlara gönderimdir.',
+      },
+    ],
+    slides: [
+      {
+        n: 3,
+        t: 'Bilgisayar Ağı Nedir? Amaçlar ve Sınıflandırma (Sayfa 3–5)',
+        body: '<p><strong>Tanım:</strong> İki veya daha fazla bilgisayarın belirli bir protokol (TCP/IP, HTTP, GSM, GPRS) altında iletişimde bulundukları yapıdır.</p><ul><li><strong>3 Amaç:</strong> Bilgi alışverişi, Kaynak paylaşımı (yazıcı, disk, internet), Ağ çapında işletim.</li><li><strong>3 Sınıflandırma Kriteri:</strong> Kapsadıkları alan (PAN, LAN, MAN, WAN) · İletişim teknolojisi (Yayın, Anahtarlamalı) · Topoloji (Bus, Ring, Star, Tree, Mesh).</li></ul>',
+      },
+      {
+        n: 6,
+        t: 'Alanına Göre Ağlar: PAN, LAN, MAN, WAN (Sayfa 6–8)',
+        body: '<ul><li><strong>PAN:</strong> Oda/kişi çevresi; Bluetooth, kızılötesi, USB (telefon–kulaklık/akıllı saat).</li><li><strong>LAN:</strong> Bina, okul, kampüs; Ethernet (10 Mbps → 1 Gbps → 10 Gbps+), Token Ring, FDDI, Wi-Fi.</li><li><strong>MAN:</strong> Şehir içi / yerleşkeler arası fiber metro ağlar; birden çok LAN’ı bağlar.</li><li><strong>WAN:</strong> Ülke/kıta/dünya (fiber, uydu, denizaltı kablo). En büyük WAN = <strong>İnternet</strong>. Ağlar iç içe geçer (PAN → LAN → MAN → WAN).</li></ul>',
+      },
+      {
+        n: 9,
+        t: 'Yayın Ağları vs Anahtarlamalı Ağlar (Sayfa 9–11)',
+        body: '<p><strong>Yayın Ağları (Broadcast):</strong> Tek iletişim ortamı paylaşılır (Ortamı dinle → Paket gönder → Adresi kontrol et → Al ya da yok say). <em>Unicasting</em> (1 cihaza), <em>Multicasting</em> (seçilmiş grup: IPTV), <em>Broadcasting</em> (tüm ağ: cihaz keşfi).</p><p><strong>Anahtarlamalı Ağlar (Switched):</strong> Alıcı–verici arasında noktadan noktaya ara düğümler (yönlendiriciler) bulunur; düğümler içeriğe bakmaz yalnızca yönlendirir (ör. telefon şebekesi, İnternet).</p>',
+      },
+      {
+        n: 13,
+        t: 'Topolojiler: Bus (Doğrusal) ve Ring (Halka) (Sayfa 13–16)',
+        body: '<p><strong>Fiziksel Topoloji</strong> kablo/cihaz yerleşimini, <strong>Mantıksal Topoloji</strong> verinin akış biçimini gösterir.</p><ul><li><strong>Bus (Doğrusal):</strong> Tek ortak kablo; ekonomik/kolay ama ana kablo koparsa tüm ağ çöker, aynı anda 1 gönderim.</li><li><strong>Ring (Halka) & Token Ring:</strong> Başlangıç–bitiş birleşik; <em>Bekle → Jetonu (Token) al → Gönder → Serbest bırak</em>. Eşit yetki sunar ama tekli halkada 1 cihaz arızası ağı çökertebilir (çift yönlü halka ters yönden devam eder).</li></ul>',
+      },
+      {
+        n: 17,
+        t: 'Star (Yıldız) ve Tree (Ağaç) Topolojileri (Sayfa 17–18)',
+        body: '<ul><li><strong>Star (Yıldız):</strong> Ortak merkeze (switch/hub) noktadan noktaya bağlı; günümüzde en yaygın. Switch ile hızlı/güvenli, cihaz ekle-çıkar ve arıza bulma kolay; ancak merkez çökerse tüm ağ çöker.</li><li><strong>Tree (Ağaç / Hiyerarşik):</strong> Kökte sorumluluğu en fazla cihaz, birbirine bağlı yıldız ağlar. Kurumsal omurgada kullanılır; kolay genişler fakat kök arızası büyük etki yapar ve üst katmanda trafik yoğunlaşır.</li></ul>',
+      },
+      {
+        n: 19,
+        t: 'Mesh (Örgü) Topolojisi ve Karşılaştırma (Sayfa 19–20)',
+        body: '<p><strong>Tam Örgü (Full Mesh):</strong> Her düğüm diğer tüm düğümlere doğrudan bağlıdır. Bağlantı sayısı = <code>n(n−1)/2</code> (5 düğüm→10, 10→45, 100→4.950). Yüksek yedeklilik sağlar ama kablolaması çok pahalıdır.</p><p><strong>Hibrit (Kısmi) Örgü:</strong> Yalnızca kritik düğümler arası çoklu bağlantı kurulur (WAN omurgaları, banka merkezleri).</p>',
+      },
+      {
+        n: 23,
+        t: 'Protokoller, CSMA/CD ve İletişim Modelleri (Sayfa 22–26)',
+        body: '<p><strong>CSMA/CD:</strong> Taşıyıcı algılama → Çoklu erişim → Çarpışma algılama → Rastgele geri çekilme (Backoff). Günümüzde switch’li full-duplex Ethernet’te çarpışma olmaz; Wi-Fi ise <strong>CSMA/CA</strong> kullanır.</p><ul><li><strong>İstemci–Sunucu:</strong> Sunucu sürekli çalışır/istek bekler, istemci istek yollar (yönetim kolay, tek nokta arızası riski).</li><li><strong>Eşler Arası (P2P):</strong> Merkezi sunucu yok, her eş hem client hem server (BitTorrent, VoIP, oyunlar, <strong>Blokzincir/Bitcoin</strong>).</li></ul>',
+      },
+      {
+        n: 28,
+        t: 'Ağ Cihazları: NIC, Repeater, Hub, Bridge, Switch (Sayfa 28–30, 33)',
+        body: '<ul><li><strong>Ağ Kartı (NIC):</strong> Benzersiz MAC adresine sahip RJ-45 veya Wi-Fi arayüzü.</li><li><strong>Repeater & Hub:</strong> Adrese bakmaz; Repeater sinyali güçlendirir, Hub gelen veriyi tüm portlara gönderir (aynı anda tek iletim).</li><li><strong>Bridge & Switch:</strong> MAC adresine bakar; Switch MAC tablosuyla veriyi yalnızca hedef porta ileterek eşzamanlı çok iletişime imkân tanır.</li></ul>',
+      },
+      {
+        n: 31,
+        t: 'Router, Modem ve Ev Ağı: NAT & DHCP (Sayfa 31–33)',
+        body: '<p><strong>Router (Yönlendirici):</strong> IP adresine bakarak farklı ağları (LAN–WAN) bağlar. 4 temel görevi: (1) <strong>LAN kurar</strong>, (2) <strong>DHCP</strong> ile otomatik yerel IP (192.168.1.x) verir, (3) <strong>NAT</strong> ile tüm yerel IP’leri tek public IP üzerinden İnternet’e çıkarır, (4) <strong>Yönlendirme</strong> yapar.</p><p><strong>Modem (MOdulator/DEModulator):</strong> Dijital veriyi telefon/ADSL, fiber (ONT), kablo, uydu veya 4G/5G sinyaline çevirir ve geri çözer.</p>',
+      },
+      {
+        n: 35,
+        t: 'İnternet, TCP/IP Katmanları, ISP ve İntranet (Sayfa 35–37)',
+        body: '<p><strong>Tarihçe:</strong> 1969 ARPANET → 1983 TCP/IP geçişi → 1991 WWW.</p><p><strong>TCP/IP 4 Katmanı:</strong> (4) Uygulama (HTTP, DNS, SMTP) · (3) Taşıma (TCP, UDP) · (2) İnternet (IP) · (1) Ağ Erişim (Ethernet, Wi-Fi).</p><p><strong>ISP Hiyerarşisi:</strong> Tier-1 (küresel omurga) → Tier-2 (bölgesel) → Tier-3 (ev/okul erişimi). Kurumsal özel ağlara <strong>İntranet</strong> denir; İnternet↔İntranet trafiğini <strong>Firewall (Güvenlik Duvarı)</strong> denetler.</p>',
+      },
+      {
+        n: 39,
+        t: 'Adresleme: IPv4, IPv6, MAC (OUI) ve DNS (Sayfa 39–42)',
+        body: '<ul><li><strong>IPv4 vs IPv6:</strong> IPv4 = 32 bit (4 sayı 0–255; ~4,3 milyar, NAT ile idare edilir). IPv6 = 128 bit (8 hex blok; 3,4×10³⁸ adres).</li><li><strong>MAC Adresi:</strong> 48 bit sabit donanım adresi (<code>00-23-C3-45-00-B3</code>). İlk 24 bit <strong>OUI</strong> (üretici), son 24 bit cihaza özgüdür; yalnızca yerel ağda geçerlidir (<code>ipconfig /all</code>).</li><li><strong>DNS Adımları:</strong> Kullanıcı → Çözümleyici (Resolver) → Kök (Root) → TLD (<code>.com</code>, <code>.tr</code>) → Yetkili (Authoritative) sunucu → IP adresi döner.</li></ul>',
+      },
+    ],
+  },
+  {
+    id: 'w9',
+    tag: 'Hafta 9',
+    title: 'Sayı Sistemleri',
+    pdfName: 'Sayı Sistemleri (61 Sayfa)',
+    pdfUrl: '/assets/aistudio/H9-Sayi_Sistemleri_a48bc7b6.pdf',
+    desc: 'Konumsal sayı sistemleri (İkili, Sekizli, Onlu, Onaltılı), taban dönüşümleri ve kesirli sayı sınırları, ikili aritmetik, tam sayı depolama (İşaret-Büyüklük, İkinin Tümleyeni, Fazlalık) ve taşma, veri birimleri, veri türleri ve RLE/Huffman sıkıştırma.',
+    hapBilgiler: [
+      {
+        badge: 'Bit Anlamı · Sayfa 4–5',
+        q: 'Aynı bit dizisi (10001101) neden farklı değerler ifade edebilir?',
+        a: 'Bitler tek başına anlam taşımaz; nasıl yorumlandığına bağlıdır: İşaretsiz tamsayıda 141 (128+8+4+1), İkinin tümleyeninde −115 (141−256), 8-bit RGB kanalında Kırmızı=141, ASCII tablosunda bir karakter olarak yorumlanır.',
+        slide: 5,
+      },
+      {
+        badge: 'Konumsal Sistem · Sayfa 6–11',
+        q: 'MSD/LSD ve MSB/LSB nedir? k basamaklı b tabanında kaç farklı sayı yazılır?',
+        a: 'En soldaki en yüksek basamak MSD/MSB (Most Significant), en sağdaki en düşük basamak LSD/LSB (Least Significant), nokta DP/BP’dir. k basamaklı b tabanında b^k farklı sayı yazılır ve en büyük sayı b^k − 1 olur (ör. 8-bit bayt: 2⁸ = 256 değer, 0–255).',
+        slide: 8,
+      },
+      {
+        badge: 'Taban 8 & 16 · Sayfa 12–14',
+        q: 'Sekizli (Octal) ve Onaltılı (Hexadecimal) sistemler nerelerde kullanılır?',
+        a: 'Octal (0–7): 3 bit grubunu temsil eder; UNIX dosya izinleri (chmod 755 → rwx r-x r-x). Hexadecimal (0–9, A=10..F=15): 4 bit (1 nibble) grubudur; Web renkleri (#C00000), bellek adresleri (0x7FFE_A3B0) ve MAC adreslerinde (3C:5A:...) kullanılır.',
+        slide: 13,
+      },
+      {
+        badge: 'Dönüşüm & Kesir · Sayfa 16–24',
+        q: 'Onlu↔İkili dönüşüm nasıl yapılır ve neden 0.1 + 0.2 = 0.30000000000000004 çıkar?',
+        a: 'Onlu→İkili tamsayıda 2’ye bölüp kalanlar aşağıdan yukarı (ilk kalan LSB) okunur; kesirde 2 ile çarpılıp tam kısımlar yukarıdan aşağı alınır. İkili↔Sekizli 3’lü, İkili↔Onaltılı 4’lü gruplamadır. Bazı ondalık kesirler (0.1, 0.2, 0.86) ikilide sonsuz devrettiği için yuvarlama hatası oluşur.',
+        slide: 19,
+      },
+      {
+        badge: 'İkili Aritmetik · Sayfa 26–28',
+        q: 'İkili toplama ve çıkarmada borç alma (borrow) kuralı nasıldır?',
+        a: 'Toplamada 1+1=10 (0 yaz, 1 elde), 1+1+1=11. Çıkarmada 0−1 yapılamadığında sol basamaktan 1 borç alınır ve mevcut basamağa taban kadar (2) eklenir: 2 − 1 = 1 (ör. 11011₂ − 10101₂ = 00110₂ → 27−21=6).',
+        slide: 27,
+      },
+      {
+        badge: 'İkinin Tümleyeni · Sayfa 30–34',
+        q: 'İkinin tümleyenini (Two’s Complement) almanın 2 pratik yolu ve aralık formülü nedir?',
+        a: 'Yöntem 1: Tüm bitleri ters çevir (birin tümleyeni) + 1 ekle. Yöntem 2: Sağdan sola ilk "1" bitine kadar (ilk 1 dahil) aynen kopyala, solundaki tüm bitleri ters çevir. k bitlik aralık: −2^(k−1) .. 2^(k−1)−1 (8-bit: −128..127), tek sıfır (000...), ALU çıkarma işlemini toplama devresiyle yapar (a − b = a + (−b)).',
+        slide: 32,
+      },
+      {
+        badge: 'Taşma & Fazlalık · Sayfa 35–38',
+        q: 'Taşma (Overflow) nasıl anlaşılır ve Fazlalık (Excess) gösterimi nerede kullanılır?',
+        a: 'Taşma: İki pozitif toplanıp sonuç negatif (işaret biti 1) veya iki negatif toplanıp sonuç pozitif çıkarsa oluşur (4 bitte 5+4 = 0101+0100 = 1001 = −7 ✗). Örnek: 2014 YouTube 32-bit sayaç taşması, 1996 Ariane 5. Excess gösteriminde saklanan = gerçek değer + 2^(k−1) dir; pozitiflerde işaret biti 1’dir, kayan noktalı üs (exponent) için kullanılır.',
+        slide: 35,
+      },
+      {
+        badge: 'Veri, Birimler & Hız · Sayfa 40–46',
+        q: '1 TB disk bilgisayarda neden ≈ 931 GB görünür ve 90 GB film 10 Gbps ile kaç saniyede iner?',
+        a: 'Üretici SI tabanında 1 TB = 10¹² bayt alır; işletim sistemi ikili tabanda (1024⁴ = 2⁴⁰ bayt) böldüğü için 10¹² / 2⁴⁰ ≈ 931 GiB görünür. Hızda b=bit, B=bayt’tır: 90 GB = 720 Gb; 10 Gbps hızla 720 / 10 = 72 saniye sürer.',
+        slide: 45,
+      },
+      {
+        badge: 'Çoklu Ortam · Sayfa 48–55',
+        q: 'ASCII/UTF-8, ses örnekleme ve 1080p sıkıştırmasız video boyutu nasıldır?',
+        a: 'ASCII 7 bit (128 karakter: A=65, a=97 → fark 32; 0=48); UTF-8 değişken uzunluklu (ASCII 1B, Türkçe "ş" 2B, emoji 4B). CD ses: 44.100 Hz × 16 bit × 2 kanal ≈ 10,6 MB/dk. RGB: 3×8=24 bit (~16,7 milyon renk). Full HD 1080p tek kare ≈ 6,2 MB; 30 fps 1 saat sıkıştırmasız video ≈ 670 GB olur.',
+        slide: 51,
+      },
+      {
+        badge: 'Sıkıştırma · Sayfa 57–61',
+        q: 'Kazanç formülü, RLE ve Huffman kodlama nasıl çalışır? Kayıplı vs Kayıpsız farkı nedir?',
+        a: 'Kazanç (%) = (1 − sıkıştırılmış/orijinal) × 100. RLE tekrarları sayar (AAAAAABBBCCCCD → 6A3B4C1D, %43 kazanç; tekrar yoksa boyutu büyütebilir!). Huffman sık karaktere kısa, nadire uzun kod verir (31 karakter: ASCII 248 bit → sabit 3-bit 93 bit → Huffman 69 bit). Kayıpsız (ZIP, PNG, FLAC) birebir geri döner; Kayıplı (JPEG, MP3, H.264) insan algısının duymadığı/görmediği veriyi atar.',
+        slide: 58,
+      },
+    ],
+    summaryA4: [
+      {
+        h: '1. Konumsal Sayı Sistemleri ve Temel Kavramlar',
+        items: [
+          'Analog (sürekli değer) vs Dijital/İkili (0 veya 1). Bitler bağlamına göre işaretsiz sayı, ikinin tümleyeni, RGB renk veya ASCII karakteri ifade edebilir.',
+          'Konumsal Sistem: Basamak değeri = rakam × taban^konum. En sol basamak MSD/MSB, en sağ basamak LSD/LSB. k basamaklı b tabanında b^k sayı yazılır (max b^k − 1).',
+          'Tabanlar: İkili (2: 0–1), Sekizli/Octal (8: 0–7, UNIX chmod 755), Onlu (10), Onaltılı/Hex (16: 0–9 ve A–F; renk #C00000, bellek 0x..., MAC).',
+        ],
+      },
+      {
+        h: '2. Taban Dönüşümleri ve Kesirli Gösterim',
+        items: [
+          'Onlu → İkili (Tamsayı): Sayıyı sürekli 2’ye böl, kalanları aşağıdan yukarı (son kalan MSB, ilk kalan LSB) yaz (41₁₀ = 101001₂).',
+          'Onlu → İkili (Kesir): Kesirli kısmı 2 ile çarp, oluşan tam kısımları yukarıdan aşağı yaz (0.6875₁₀ = 0.1011₂). Bazı kesirler (0.1, 0.2, 0.86) ikilide sonsuz devreder (0.1+0.2 kayan nokta hatası).',
+          'Hızlı Gruplama: İkili ↔ Sekizli için 3’lü bit grupları (653₈ = 110 101 011₂); İkili ↔ Onaltılı için 4’lü bit grupları (CA45₁₆ = 1100 1010 0100 0101₂) kullanılır.',
+        ],
+      },
+      {
+        h: '3. İkili Aritmetik ve Tam Sayıların Depolanması',
+        items: [
+          'İkili Toplama (1+1=10), Çıkarma (borç=2), Çarpma ve Bölme konumsal elde/borç kurallarıyla yürür.',
+          '−35 (8-bit): İşaret-Büyüklük = 10100011 (+0 ve −0 iki sıfır vardır) · İkinin Tümleyeni = 11011101 · Fazlalık-128 (−35+128=93) = 01011101.',
+          'İkinin Tümleyeni: Bitleri ters çevir + 1 ekle (veya sağdan ilk 1 dahil koruyup solunu tersle). k bit aralığı: −2^(k−1) .. 2^(k−1)−1; tek sıfır; çıkarma = toplama (a + (−b)).',
+          'Taşma (Overflow): İki pozitifin toplamı negatif veya iki negatifin toplamı pozitif çıkarsa taşma olur (ör. 4 bitte 5+4 = −7; YouTube 32-bit sayaç, Ariane 5). Fazlalık (Excess) float üs alanında kullanılır.',
+        ],
+      },
+      {
+        h: '4. Veri, Bilgi, Kapasite ve Hız Birimleri',
+        items: [
+          'Veri ham ve bağlamsız gerçeklerdir (45, 78, 92...); Bilgi verinin işlenip yorumlanmasıdır (Ortalama: 71,8).',
+          'Birimler: 1 Bayt = 8 bit, 1 Nibble = 4 bit. İkili (IEC) 2¹⁰=1024 (KiB..QiB) vs SI 10³=1000. 1 TB üretici diski İS’de 10¹² / 2⁴⁰ ≈ 931 GB görünür.',
+          'Hızlar: Frekans Hz/MHz/GHz (16 MHz Arduino, 3–5 GHz CPU); Veri aktarım hızı bps (bit/sn). 100 Mbps ≈ 12,5 MB/s; 90 GB (720 Gb) dosya 10 Gbps ile 72 saniyede iner.',
+        ],
+      },
+      {
+        h: '5. Metin, Ses, Görüntü ve Video Temsili',
+        items: [
+          'Metin: ASCII (7 bit, 128 karakter; A=65, a=97, 0=48) · Unicode & UTF-8 (ASCII 1B, Türkçe "ş" 2B, emoji 4B).',
+          'Ses: Frekans (Hz, insan 20–20.000 Hz) ve Genlik (dB). CD kalitesi: 44.100 örnek/sn × 16 bit × 2 kanal ≈ 10,6 MB/dk.',
+          'Görüntü & Video: Piksel ve çözünürlük; 1-bit Bitmap (8×8 = 8B); 24-bit RGB (16,7M renk, #708090 = 112,128,144). Sıkıştırmasız 1080p video 30 fps’de ≈ 1,5 Gbps (1 saat ≈ 670 GB) tutar.',
+        ],
+      },
+      {
+        h: '6. Veri Sıkıştırma (RLE, Huffman, Kayıplı/Kayıpsız)',
+        items: [
+          'Kazanç (%) = (1 − sıkıştırılmış / orijinal) × 100.',
+          'RLE (Run-Length Encoding): Ardışık tekrarları kodlar (AAAAAABBBCCCCD → 6A3B4C1D, %43 kazanç); tekrar yoksa veriyi büyütebilir (ABCD → 1A1B1C1D).',
+          'Huffman Kodlama: Sık karaktere kısa, nadire uzun öneksiz kod atar (A:10, B:8, C:6, D:5, E:2 → 248 bit ASCII yerine 69 bit; %72 kazanç).',
+          'Kayıpsız (ZIP, PNG, FLAC, GIF; tıbbi/metin/kod) vs Kayıplı (JPEG, MP3, AAC, H.264/HEVC/AV1; %90+ sıkıştırma, geri alınamaz).',
+        ],
+      },
+    ],
+    quiz: [
+      {
+        q: '8 bitlik "10001101" dizisi sırasıyla İşaretsiz Tamsayı ve İkinin Tümleyeni (Two’s Complement) olarak yorumlandığında hangi onlu değerleri verir?',
+        opts: ['141 ve −115', '141 ve −13', '13 ve −115', '157 ve −99'],
+        ans: 0,
+        exp: 'Sayfa 5: İşaretsiz olarak 128+8+4+1 = 141. İkinin tümleyeninde ise işaret biti 1 olduğu için 141 − 256 = −115 elde edilir.',
+      },
+      {
+        q: 'Onlu tabandaki 41.6875 sayısının İkilik (Binary) tabandaki karşılığı hangisidir?',
+        opts: ['101001.1011₂', '100101.1101₂', '101011.1010₂', '110001.0111₂'],
+        ans: 0,
+        exp: 'Sayfa 17–18: 41₁₀ = 32+8+1 = 101001₂. Kesir: 0.6875×2=1.375 (1), 0.375×2=0.75 (0), 0.75×2=1.5 (1), 0.5×2=1.0 (1) → 0.1011₂.',
+      },
+      {
+        q: 'Onaltılık (Hex) tabandaki CA45₁₆ sayısının İkilik (Binary) karşılığı ve 4’lü gruplaması hangisidir?',
+        opts: [
+          '1100 1010 0100 0101₂',
+          '1011 1010 0100 0101₂',
+          '1100 1100 0101 0100₂',
+          '1101 1010 0010 0101₂',
+        ],
+        ans: 0,
+        exp: 'Sayfa 14 & 23: C=12 (1100), A=10 (1010), 4 (0100), 5 (0101) → 1100 1010 0100 0101₂.',
+      },
+      {
+        q: '−35 onlu sayısının 8 bitlik İkinin Tümleyeni (Two’s Complement) ve Fazlalık-128 (Excess-128) gösterimleri sırasıyla hangileridir?',
+        opts: [
+          '11011101 ve 01011101',
+          '10100011 ve 11011101',
+          '11011100 ve 01011101',
+          '00100011 ve 10100011',
+        ],
+        ans: 0,
+        exp: 'Sayfa 31–32: +35 = 00100011. İkinin tümleyeni: sağdan ilk 1 dahil kopyalayıp solunu tersle → 11011101. Excess-128: −35 + 128 = 93 → 01011101.',
+      },
+      {
+        q: '4 bitlik İkinin Tümleyeni sisteminde 5 + 4 işlemi yapıldığında sonuç neden −7 (1001₂) çıkar ve bu duruma ne ad verilir?',
+        opts: [
+          'Taşma (Overflow) oluşur; çünkü iki pozitif sayının toplamı 4 bit aralığını (−8..+7) aşıp işaret bitini 1 yapmıştır',
+          'Alt taşma (Underflow) oluşur; çünkü sıfır bitleri eksiktir',
+          'Normal toplama sonucudur; 4 bitte +9 yerine −7 yazılır',
+          'Modülasyon hatasıdır; Fazlalık gösteriminde yaşanır',
+        ],
+        ans: 0,
+        exp: 'Sayfa 35: 4 bit ikinin tümleyeni en fazla +7 saklar. 0101 (+5) + 0100 (+4) = 1001 (−7); iki pozitifin toplamı negatif çıktığı için Taşma (Overflow) oluşur.',
+      },
+      {
+        q: '90 GB boyutundaki bir dosya, 10 Gbps hızındaki bir ağ bağlantısı üzerinden ideal koşullarda kaç saniyede indirilir?',
+        opts: ['9 saniye', '72 saniye', '120 saniye', '720 saniye'],
+        ans: 1,
+        exp: 'Sayfa 46: 1 Bayt = 8 bit olduğu için 90 GB = 90 × 8 = 720 Gigabit (Gb) eder. 720 Gb / 10 Gbps = 72 saniye.',
+      },
+      {
+        q: '14 karakterlik "AAAAAABBBCCCCD" dizisi RLE (Run-Length Encoding) ile "6A3B4C1D" (8 karakter) biçiminde sıkıştırıldığında sıkıştırma kazancı yaklaşık yüzde kaç olur?',
+        opts: ['%14', '%43', '%57', '%70'],
+        ans: 1,
+        exp: 'Sayfa 57–58: Kazanç (%) = (1 − 8/14) × 100 ≈ (6/14) × 100 ≈ %42,9 (≈ %43).',
+      },
+    ],
+    slides: [
+      {
+        n: 4,
+        t: 'Analog vs Dijital ve Bitlerin Yorumlanması (Sayfa 4–5)',
+        body: '<p><strong>Analog</strong> sinyaller sürekli değişir; <strong>Dijital (ikili)</strong> veriler yalnızca <code>0</code> veya <code>1</code> değerini alır. Bit dizileri tek başına anlam taşımaz; aynı <code>10001101</code> dizisi:</p><ul><li>İşaretsiz tamsayıda <strong>141</strong>, İkinin tümleyeninde <strong>−115</strong>,</li><li>8-bit RGB’de <strong>Kırmızı=141</strong> veya genişletilmiş ASCII’de bir karakter olabilir.</li></ul>',
+      },
+      {
+        n: 8,
+        t: 'Konumsal Sayı Sistemleri: MSD/LSD & MSB/LSB (Sayfa 6–11)',
+        body: '<p>Basamak değeri = <code>rakam × taban^konum</code>. <em>k</em> basamaklı <em>b</em> tabanında <strong>b^k</strong> farklı sayı yazılır, en büyük sayı <strong>b^k − 1</strong> dir.</p><ul><li>Onluk <code>234.56₁₀</code>: <strong>MSD</strong> (2), <strong>DP</strong> (nokta), <strong>LSD</strong> (6).</li><li>İkili <code>101001110₂ = 334₁₀</code>; kesirli <code>1101.01₂ = 8+4+1+0.25 = 13.25₁₀</code>.</li><li>4 bit (nibble) → 0..15 · 8 bit (bayt) → 0..255 · 16 bit → 0..65.535 · 32 bit → ~4,29 milyar.</li></ul>',
+      },
+      {
+        n: 12,
+        t: 'Sekizli (Octal), Onaltılı (Hex) ve 0–15 Tablosu (Sayfa 12–14)',
+        body: '<ul><li><strong>Sekizli (Taban 8):</strong> 0–7 rakamları; <code>653₈ = 6×64 + 5×8 + 3 = 427₁₀</code>. UNIX <code>chmod 755</code> (<code>rwx r-x r-x</code>) izinleri 3’er bittir.</li><li><strong>Onaltılı (Taban 16):</strong> 0–9 ve A(10)..F(15); 16⁸ = 4 byte. Web renkleri (<code>#C00000</code>), bellek adresleri (<code>0x7FFE_A3B0</code>), MAC adresleri (<code>3C:5A:B4:1F:09:E2</code>).</li></ul>',
+      },
+      {
+        n: 16,
+        t: 'Taban Dönüşümleri & Ondalık Kesir Uyarısı (Sayfa 16–20)',
+        body: '<ul><li><strong>Onlu → İkili Tamsayı:</strong> <code>41₁₀</code> sayısını sürekli 2’ye böl, kalanları aşağıdan yukarı yaz (ilk kalan LSB) → <code>101001₂</code>.</li><li><strong>Onlu → İkili Kesir:</strong> <code>0.6875₁₀</code> kesrini 2 ile çarp, tam kısımları yukarıdan aşağı al → <code>0.1011₂</code>.</li><li><strong>Kayan Nokta Uyarısı:</strong> <code>0.1</code>, <code>0.2</code>, <code>0.86</code> ikilide sonsuz devreder; bu yüzden <code>0.1 + 0.2 = 0.30000000000000004</code> çıkar (finansal hesapta kuruş/tamsayı kullanılmalıdır).</li></ul>',
+      },
+      {
+        n: 21,
+        t: 'Hızlı Gruplama: İkili ↔ Sekizli (3 Bit) ve Onaltılı (4 Bit) (Sayfa 21–24)',
+        body: '<ul><li><strong>3’lü Gruplama (Octal ↔ Binary):</strong> <code>653₈ = 110 101 011₂</code>; kesirde noktanın solu sola, sağı sağa 0’la tamamlanır (<code>11.1₂ = 011.100₂ = 3.4₈</code>).</li><li><strong>4’lü Gruplama (Hex ↔ Binary):</strong> <code>(1100 1010 0100 0101)₂ = (CA45)₁₆</code>; <code>1000 1011 1011₂ = 4273₈ = 8BB₁₆</code>.</li></ul>',
+      },
+      {
+        n: 26,
+        t: 'İkili Aritmetik: Toplama, Çıkarma, Çarpma, Bölme (Sayfa 26–28)',
+        body: '<ul><li><strong>Toplama:</strong> <code>1011₂ + 0110₂ = 10001₂</code> (11+6=17); <code>1+1=10</code>, <code>1+1+1=11</code>.</li><li><strong>Çıkarma:</strong> <code>0−1</code> için üst basamaktan 1 borç alınır ve alta taban kadar (2) geçer: <code>11011₂ − 10101₂ = 00110₂</code> (27−21=6).</li><li><strong>Çarpma & Bölme:</strong> <code>1011011 × 101 = 111000111₂</code> (91×5=455) ve tersi bölme.</li></ul>',
+      },
+      {
+        n: 31,
+        t: 'İşaretli Tamsayı Depolama ve İkinin Tümleyeni (Sayfa 30–34)',
+        body: '<p>8 bitte <code>+35 = 00100011</code>. <strong>−35</strong> için 3 gösterim: İşaret-Büyüklük <code>10100011</code> · İkinin Tümleyeni <code>11011101</code> · Fazlalık-128 <code>01011101</code>.</p><p><strong>İkinin Tümleyeni:</strong> (1) Bitleri tersle + 1 ekle veya (2) Sağdan sola ilk 1’e kadar (dahil) kopyala, solunu tersle. <em>k</em> bitte aralık <code>−2^(k−1) .. 2^(k−1)−1</code>; tek sıfır (000...); ALU <code>a − b = a + (−b)</code> ile çalışır.</p>',
+      },
+      {
+        n: 35,
+        t: 'Taşma (Overflow), Fazlalık Gösterimi ve Karşılaştırma (Sayfa 35–38)',
+        body: '<ul><li><strong>Taşma:</strong> İki pozitif toplamı negatif veya iki negatif toplamı pozitif çıkarsa (4 bitte <code>5+4 → 1001 = −7 ✗</code>). Gerçek olaylar: 2014 YouTube 32-bit sayaç taşması, 1996 Ariane 5.</li><li><strong>Fazlalık (Excess):</strong> Saklanan = gerçek + <code>2^(k−1)</code>. İşaret biti 1 ise ≥0, 0 ise &lt;0 (kayan noktalı üs için kullanılır).</li></ul>',
+      },
+      {
+        n: 40,
+        t: 'Veri vs Bilgi ve Veri/Hız Birimleri (Sayfa 40–46)',
+        body: '<ul><li><strong>Veri vs Bilgi:</strong> Ham sayılar (<code>45, 78, 92</code>) veridir; işlenmiş sonuç (<code>Ortalama: 71,8</code>) bilgidir.</li><li><strong>Kapasite:</strong> Bit, Nibble (4 bit), Bayt (8 bit), KB (2¹⁰)..QB (2¹⁰⁰) / IEC KiB..QiB. 1 TB üretici diski (10¹² B) İS’de 2⁴⁰’a bölününce <strong>≈ 931 GB</strong> görünür.</li><li><strong>Hız:</strong> <code>100 Mbps ≈ 12,5 MB/s</code>. 90 GB (720 Gb) dosya 10 Gbps ile <strong>72 saniye</strong> (1 Gbps ile 12 dk) sürer.</li></ul>',
+      },
+      {
+        n: 48,
+        t: 'Metin (ASCII/UTF-8), Ses, Görüntü (Bitmap/RGB) ve Video (Sayfa 48–55)',
+        body: '<ul><li><strong>Metin:</strong> ASCII 7 bit (128 kar.: <code>A=65</code>, <code>a=97</code>, <code>0=48</code>), UTF-8 (ASCII 1B, <code>ş</code> 2B, emoji 4B).</li><li><strong>Ses:</strong> CD kalitesi 44.100 Hz × 16 bit × 2 kanal ≈ 10,6 MB/dk.</li><li><strong>Görüntü & Video:</strong> 1-bit 8×8 Bitmap = 8B; 24-bit RGB = 16,7M renk (<code>#708090</code> = 112,128,144); Full HD kare ≈ 6,2 MB; 30 fps 1 saat sıkıştırmasız video ≈ 670 GB (H.264/HEVC/AV1 ile küçülür).</li></ul>',
+      },
+      {
+        n: 57,
+        t: 'Veri Sıkıştırma: RLE, Huffman ve Kayıplı/Kayıpsız (Sayfa 57–61)',
+        body: '<ul><li><strong>Kazanç Formülü:</strong> <code>(1 − sıkıştırılmış / orijinal) × 100</code>.</li><li><strong>RLE:</strong> <code>AAAAAABBBCCCCD</code> (14) → <code>6A3B4C1D</code> (8, %43 kazanç); tekrarsız veriyi büyütebilir.</li><li><strong>Huffman:</strong> Sık karaktere kısa kod; 31 karakterde 248 bit ASCII → 69 bit (%72 kazanç).</li><li><strong>Kayıpsız vs Kayıplı:</strong> ZIP/PNG/FLAC (tıbbi, kod, arşiv) vs JPEG/MP3/H.264 (%90+ sıkıştırma, fotoğraf/video).</li></ul>',
+      },
+    ],
+  },
 ];
 
 // ============================================================================

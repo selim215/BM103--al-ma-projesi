@@ -4,6 +4,7 @@ interface YoutubeVideoLinkProps {
   url: string;
   title?: string;
   variant?: 'default' | 'hero' | 'compact';
+  label?: string;
   className?: string;
 }
 
@@ -25,6 +26,7 @@ export const YoutubeVideoLink: React.FC<YoutubeVideoLinkProps> = ({
   url,
   title,
   variant = 'default',
+  label = 'Konunun Videosu',
   className = '',
 }) => {
   const styles =
@@ -39,12 +41,12 @@ export const YoutubeVideoLink: React.FC<YoutubeVideoLinkProps> = ({
       href={url}
       target="_blank"
       rel="noopener noreferrer"
-      title={title ? `YouTube: ${title}` : 'YouTube — Konunun Videosu'}
+      title={title ? `YouTube: ${title}` : `YouTube — ${label}`}
       onClick={(e) => e.stopPropagation()}
       className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap transition-colors ${styles} ${className}`}
     >
       <YoutubeLogoIcon className={variant === 'hero' ? 'h-4 w-4' : 'h-3.5 w-3.5'} />
-      <span>Konunun Videosu</span>
+      <span>{label}</span>
     </a>
   );
 };

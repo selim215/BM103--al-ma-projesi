@@ -1,4 +1,5 @@
 import { MAT101PastMidtermPaper } from '../types/mat101';
+import { R2_BASE_URL } from '../utils/pdfLoader';
 
 export const MAT101_MIDTERMS_RECENT: MAT101PastMidtermPaper[] = [
   {
@@ -8,6 +9,7 @@ export const MAT101_MIDTERMS_RECENT: MAT101PastMidtermPaper[] = [
     examDate: '13.11.2024 · 17:30',
     durationMin: 90,
     pdfFile: 'MATH101_24-25_MIDTERM_ed52a673.pdf',
+    pdfUrl: `${R2_BASE_URL}/MATH101_24-25_MIDTERM_ed52a673.pdf`,
     pdfLabel: 'MATH101 2024-25 Midterm (A)',
     hasHandwrittenKey: false,
     summaryNote: '15 çoktan seçmeli soru (her biri 7 puan). Türev limit tanımı, teğet-normal, eksi sonsuzda limit, Squeeze, tam değer/signum ve süreklilik yoğunluklu sınav.',
@@ -311,6 +313,7 @@ export const MAT101_MIDTERMS_RECENT: MAT101PastMidtermPaper[] = [
     examDate: '13.11.2024 · 17:30',
     durationMin: 90,
     pdfFile: 'MATH101_24-25_MIDTERM_ed52a673.pdf',
+    pdfUrl: `${R2_BASE_URL}/MATH101_24-25_MIDTERM_ed52a673.pdf`,
     pdfLabel: 'MATH101 2024-25 Midterm (B)',
     hasHandwrittenKey: false,
     summaryNote: '2024-2025 Vize B kitapçığı (PDF s. 3–4): 15 çoktan seçmeli soru. A grubunun paralel/farklı değerli varyantıdır.',
@@ -593,6 +596,7 @@ export const MAT101_MIDTERMS_RECENT: MAT101PastMidtermPaper[] = [
     examDate: '27.11.2023 · 17:30',
     durationMin: 100,
     pdfFile: 'MATH101_23-24_MIDTERM_A__0db31124.pdf',
+    pdfUrl: `${R2_BASE_URL}/MATH101_23-24_MIDTERM_A__0db31124.pdf`,
     pdfLabel: 'MATH101 2023-24 Midterm (A)',
     hasHandwrittenKey: false,
     summaryNote: '12 çoktan seçmeli (5\'er puan) + 4 klasik açık uçlu soru (Q13–Q16, 10\'ar puan). Bileşke analizleri, 2. türev ve logaritmik/eşlenik limitler öne çıkar.',
@@ -893,6 +897,7 @@ export const MAT101_MIDTERMS_RECENT: MAT101PastMidtermPaper[] = [
     examDate: '27.11.2023 · 17:30',
     durationMin: 100,
     pdfFile: 'MATH101_23-24_MIDTERM_B__4e078f25.pdf',
+    pdfUrl: `${R2_BASE_URL}/MATH101_23-24_MIDTERM_B__4e078f25.pdf`,
     pdfLabel: 'MATH101 2023-24 Midterm (B)',
     hasHandwrittenKey: false,
     summaryNote: '12 çoktan seçmeli + 4 klasik soru (Q13–Q16). 2023-2024 sınavının B kitapçığıdır.',

@@ -361,6 +361,306 @@ for (int i = n - 1; i >= 1; i--) {
       'Alt yarıda i=4’ten 1’e azalır; tekrar (5 - i) boşluk ve (2*i - 1) yıldız basılarak simetrik 9 satırlık baklava tamamlanır.',
     ],
   },
+  {
+    id: 'ex-lab7-reverse-avg',
+    weekId: 'w7',
+    category: 'diziler',
+    title: 'Lab 7: Diziyi Tersten Yazdırma & Ortalamadan Yüksek Notlar',
+    pdfFile: '/assets/aistudio/lab_261123_7230ab3c.pdf',
+    pdfLabel: 'lab_261123.pdf',
+    slideNum: 9,
+    problem:
+      'Lab 7 Sayfa 8–9: 5 tamsayıyı sondan başa yazdırma (n[5]) ve 10 notun ortalamasını bulup ortalamadan yüksek olan notları listeleme.',
+    codeOrPseudo: `// 10 Notun Ortalamasi & Ustundekiler (Sayfa 9):
+int n[10], i;
+double toplam = 0, ortalama;
+for (i = 0; i < 10; i++) {
+    printf("%d. not :", i + 1);
+    scanf_s("%d", &n[i]);
+    toplam = toplam + n[i];
+}
+ortalama = toplam / 10;
+printf("Sinifin ortalamasi = %.2f\\n", ortalama);
+for (i = 0; i < 10; i++)
+    if (n[i] > ortalama)
+        printf("%d\\n", n[i]);`,
+    expectedOutput: 'Notlar: 50, 70, 90... (Ort: 70.00)  -->  Ortalamadan yüksek: 90...',
+    stepByStepSolution: [
+      'İlk döngü 10 notu n[0]..n[9] içine kaydeder ve toplam değişkenine ekler.',
+      'ortalama = toplam / 10; double bölme yaptığı için ondalıklı ortalamayı korur.',
+      'İkinci döngü dizide saklı her bir n[i] değerini ortalamayla kıyaslayıp büyük olanları yazdırır.',
+    ],
+  },
+  {
+    id: 'ex-lab7-search',
+    weekId: 'w7',
+    category: 'diziler',
+    title: 'Lab 7: Dizi İçinde Lineer Arama (yer = -1 ve break)',
+    pdfFile: '/assets/aistudio/lab_261123_7230ab3c.pdf',
+    pdfLabel: 'lab_261123.pdf',
+    slideNum: 10,
+    problem:
+      'Lab 7 Sayfa 10: int dizi[5] = {3, 0, 1, 4, -2} içinde kullanıcıdan alınan değeri arayıp bulunduğu indisi (yoksa bulunamadığını) yazdıran C kodu.',
+    codeOrPseudo: `int dizi[5] = { 3, 0, 1, 4, -2 }, m, aranacak, yer = -1;
+printf("Aranacak degeri giriniz: ");
+scanf_s("%d", &aranacak);
+for (m = 0; m < 5; m++) {
+    if (aranacak == dizi[m]) {
+        yer = m;
+        break;
+    }
+}
+if (yer == -1)
+    printf("Aranan eleman dizide bulunmamaktadir.");
+else
+    printf("Aranan eleman %d.indis icinde bulunmaktadir.", yer);`,
+    expectedOutput: 'aranacak=4 -> Aranan eleman 3.indis icinde bulunmaktadir. | aranacak=9 -> bulunmamaktadir.',
+    stepByStepSolution: [
+      'Başlangıçta yer = -1 atanır (geçerli indisler 0..4 olduğu için -1 bulunamama durumudur).',
+      'm=0 (3), m=1 (0), m=2 (1) eşleşmez; m=3 iken dizi[3] == 4 olduğu için yer = 3 yapılır ve break döngüyü sonlandırır.',
+      'Döngü sonunda yer != -1 olduğu için 3. indis yazdırılır.',
+    ],
+  },
+  {
+    id: 'ex-lab7-func-min',
+    weekId: 'w7',
+    category: 'diziler',
+    title: 'Lab 7: Fonksiyona Dizi Gönderme (degistir) & En Küçük Eleman (enk)',
+    pdfFile: '/assets/aistudio/lab_261123_7230ab3c.pdf',
+    pdfLabel: 'lab_261123.pdf',
+    slideNum: 12,
+    problem:
+      'Lab 7 Sayfa 11–14: degistir(d, 4) çağrısıyla dizinin yerinde 2 katına çıkarılması ve enk(m) fonksiyonuyla #define es 4 boyutlu dizinin en küçük elemanının bulunması.',
+    codeOrPseudo: `void degistir(int b[], int n) {
+    for (int i = 0; i < n; i++)
+        b[i] *= 2;
+}
+int enk(int m[]) {
+    int min = m[0], i;
+    for (i = 1; i < 4; i++)
+        if (m[i] < min) min = m[i];
+    return min;
+}`,
+    expectedOutput: 'degistir({1,3,5,7}, 4) -> once: 1 3 5 7 | sonra: 2 6 10 14',
+    stepByStepSolution: [
+      'Diziler fonksiyona başlangıç bellek adresiyle geçtiği için b[i] *= 2 doğrudan main içindeki d[] dizisini günceller.',
+      'enk fonksiyonunda min = m[0] alınır ve i=1’den başlanarak daha küçük değer bulundukça min güncellenir.',
+    ],
+    memoryHighlight: 'd[] ve b[] bellekte aynı ardışık adresi paylaşır!',
+  },
+  {
+    id: 'ex-ders7-sizeof-getsum',
+    weekId: 'w7',
+    category: 'diziler',
+    title: 'Ders 7: sizeof Hesabı, Matrisler & getSum(a, 3) Adresle Geçiş',
+    pdfFile: '/assets/aistudio/7-_Diziler_1f537b11.pdf',
+    pdfLabel: '7- Diziler.pdf',
+    slideNum: 18,
+    problem:
+      'Ders 7 Sayfa 14–18: int a[] = {1, 5, 10}; dizisinde sizeof(a) ile eleman sayısı bulma ve getSum(a, 3) fonksiyonu çağrıldıktan sonra main içindeki a[0], a[1], a[2] ve sum değerlerini belirleme.',
+    codeOrPseudo: `int getSum(int score[], int arraySize) {
+    int i, sum = 0;
+    for (i = 0; i < arraySize; i++) {
+        sum += score[i];
+        score[i] = sum;
+    }
+    return sum;
+}
+int main() {
+    int a[] = {1, 5, 10};
+    int sum = 0;
+    sum = getSum(a, 3);
+    printf("a[0]=%d, a[1]=%d, a[2]=%d , sum=%d\\n", a[0], a[1], a[2], sum);
+}`,
+    expectedOutput: 'a[0]=1, a[1]=6, a[2]=16 , sum=16',
+    stepByStepSolution: [
+      'sizeof(a) = 3 * 4 = 12 byte; eleman sayısı sizeof(a)/sizeof(a[0]) = 12 / 4 = 3 olarak hesaplanır.',
+      'getSum(a, 3) çağrıldığında a’nın bellek adresi geçer; score[] doğrudan main içindeki a[] dizisini gösterir.',
+      'i=0: sum = 1, score[0] = 1; i=1: sum = 1+5 = 6, score[1] = 6; i=2: sum = 6+10 = 16, score[2] = 16.',
+      'return 16 sonrası main’deki a[] dizisi kalıcı olarak {1, 6, 16} olur.',
+    ],
+    memoryHighlight: 'score[i] = sum ataması doğrudan main’deki a[] dizisini kümülatif toplama çevirir!',
+  },
+  {
+    id: 'ex-ders7-matrix-nxn',
+    weekId: 'w7',
+    category: 'diziler',
+    title: 'Ders 7: 2B Matris İşlemleri — Satır/Sütun Toplamları & const int a[N][N]',
+    pdfFile: '/assets/aistudio/7-_Diziler_1f537b11.pdf',
+    pdfLabel: '7- Diziler.pdf',
+    slideNum: 21,
+    problem:
+      'Ders 7 Sayfa 20–22: 3×3’lük bir x[N][N] matrisinin her satır ve sütun toplamını rSum[N] ve cSum[N] dizilerinde hesaplayan sumNxN fonksiyonunun çalışma mantığı.',
+    codeOrPseudo: `void sumNxN(const int a[N][N], int rSum[N], int cSum[N]) {
+    for (int i = 0; i < N; ++i)
+        for (int j = 0; j < N; ++j) {
+            rSum[i] += a[i][j];
+            cSum[j] += a[i][j];
+        }
+}`,
+    expectedOutput: 'Örnek 3×3 matris {{1,2,3},{4,5,6},{7,8,9}} -> rSum={6,15,24}, cSum={12,15,18}',
+    stepByStepSolution: [
+      'Matrisin okunacağı parametre const int a[N][N] olarak tanımlanarak matrisin içeride değiştirilmesi yasaklanır.',
+      'Dış döngü i satırı (0..2), iç döngü j sütunu (0..2) gezer.',
+      'Her a[i][j] elemanı hem kendi satır toplamı rSum[i]’ye hem de kendi sütun toplamı cSum[j]’ye eklenir.',
+    ],
+    memoryHighlight: 'a[i][j] → i: satır (row), j: sütun (column) indisidir.',
+  },
+  {
+    id: 'ex-ders8-char-static',
+    weekId: 'w8',
+    category: 'diziler',
+    title: 'Ders 8: Karakter Dizileri (\\0) & Statik vs Otomatik Dizi (fig06_11.c)',
+    pdfFile: '/assets/aistudio/8-_Diziler__S_ralama__Arama_bcfb0ff8.pdf',
+    pdfLabel: '8- Diziler, Sıralama, Arama.pdf',
+    slideNum: 12,
+    problem:
+      'Ders 8 Sayfa 7–12: char dizisinin null (\\0) ile taranması ve staticArrayInit() ile automaticArrayInit() fonksiyonlarının 1. ve 2. çağrılarındaki çıktı farkı.',
+    codeOrPseudo: `void staticArrayInit(void) {
+    static int array1[3]; // ilk cagrida 0 baslar
+    for (size_t i = 0; i <= 2; ++i) array1[i] += 5;
+}
+void automaticArrayInit(void) {
+    int array2[3] = {1, 2, 3}; // her cagrida 1,2,3 baslar
+    for (size_t i = 0; i <= 2; ++i) array2[i] += 5;
+}`,
+    expectedOutput: '1. Çağrı: array1={5,5,5}, array2={6,7,8} | 2. Çağrı: array1={10,10,10}, array2={6,7,8}',
+    stepByStepSolution: [
+      'staticArrayInit() ilk çağrıldığında array1[0..2] otomatik 0 ile başlar ve +5 eklenince 5, 5, 5 olarak bellekte korunur.',
+      'İkinci çağrıda static array1 kaldığı 5, 5, 5 değerlerinden devam edip 10, 10, 10 olur.',
+      'automaticArrayInit() içindeki array2 ise her çağrıda yeniden {1, 2, 3} başlatıldığı için hep 6, 7, 8 üretir.',
+    ],
+    memoryHighlight: 'static yerel dizi program boyunca yaşar; otomatik dizi her çağrıda sıfırlanır.',
+  },
+  {
+    id: 'ex-ders8-bubble-binary',
+    weekId: 'w8',
+    category: 'diziler',
+    title: 'Ders 8: Bubble Sort (O(N²)) & Binary Search (O(log N)) İzleme',
+    pdfFile: '/assets/aistudio/8-_Diziler__S_ralama__Arama_bcfb0ff8.pdf',
+    pdfLabel: '8- Diziler, Sıralama, Arama.pdf',
+    slideNum: 20,
+    problem:
+      'Ders 8 Sayfa 17–20: a[5] = {5, 1, 4, 2, 8} dizisinin bubbleSort ile sıralanması ve 15 elemanlı sıralı dizide Binary Search ile "12" değerinin en fazla kaç adımda bulunması.',
+    codeOrPseudo: `// Bubble Sort takas blogu:
+if (A[j] < A[j-1]) {
+    temp = A[j-1];
+    A[j-1] = A[j];
+    A[j] = temp;
+}
+// Binary Search (sirali 15 eleman):
+// {6, 7, 12, 13, 22, 25, 29, 34, 36, 42, 54, 63, 73, 83, 91}`,
+    expectedOutput: 'Bubble Sort -> {1, 2, 4, 5, 8} | Binary Search (12) -> 3 adımda (en fazla 4 adım) bulunur!',
+    stepByStepSolution: [
+      'Bubble Sort bitişik çiftleri kıyaslar: (5,1)->takas {1,5,4,2,8}, (5,4)->takas, (5,2)->takas... turlar sonunda {1,2,4,5,8} oluşur.',
+      '15 elemanlı sıralı dizide Binary Search 1. adımda ortadaki 34 (indis 7) elemanına bakar: 12 < 34 olduğu için sağ yarı atılır.',
+      '2. adımda sol yarının ortası 13 (indis 3): 12 < 13 olduğundan tekrar sola geçilir.',
+      '3. adımda {6, 7, 12} parçasında hedef 12 bulunur (Linear Search en kötü 15 adım alırdı).',
+    ],
+    memoryHighlight: 'Bubble Sort O(N²) · Linear Search O(N) · Binary Search O(log N)',
+  },
+  {
+    id: 'ex-ders9-ops-const',
+    weekId: 'w9',
+    category: 'isaretciler',
+    title: 'Ders 9: *, & Bellek İzleme ve const Pointer C2166 Kuralları',
+    pdfFile: '/assets/aistudio/9-_G_stergeler_-_Pointers_51352aef.pdf',
+    pdfLabel: '9- Göstergeler - Pointers.pdf',
+    slideNum: 12,
+    problem:
+      'Ders 9 Sayfa 5–13: countPtr = &count sonrası *countPtr = 10 atamasının etkisi ve const char *sPtr ile int *const ptr arasındaki derleme farkı.',
+    codeOrPseudo: `int *countPtr, count = 5;
+countPtr = &count;
+*countPtr = 10; // count artik 10!
+
+int x = 5, y = 10;
+const int *p1 = &x;       // *p1 = 7 HATA (C2166), p1 = &y GECERLI
+int *const p2 = &x;       // *p2 = 7 GECERLI, p2 = &y HATA (C2166)
+const int *const p3 = &x; // Ikisi de HATA!`,
+    expectedOutput: 'count = 10 | p1 veri kilidi, p2 adres kilidi, p3 tam kilit sağlar.',
+    stepByStepSolution: [
+      'countPtr = &count atamasıyla countPtr kutusuna count’un bellek adresi (örn. 5008) yazılır.',
+      '*countPtr = 10 ifadesi 5008 adresindeki veriyi değiştirir → count doğrudan 10 olur.',
+      'const solda (*’dan önce) ise gösterilen VERİ sabittir; const *’dan sonra (int *const) ise POINTER’IN KENDİ ADRESİ sabittir.',
+    ],
+    memoryHighlight: 'countPtr (5000: 5008) → count (5008: 10). const int *const en kısıtlı moddur.',
+  },
+  {
+    id: 'ex-ders9-pointer-arith',
+    weekId: 'w9',
+    category: 'isaretciler',
+    title: 'Ders 9: İşaretçi Aritmetiği (v = 3000 → vTemp = v + 1, v += 3, *v = 5)',
+    pdfFile: '/assets/aistudio/9-_G_stergeler_-_Pointers_51352aef.pdf',
+    pdfLabel: '9- Göstergeler - Pointers.pdf',
+    slideNum: 15,
+    problem:
+      'Ders 9 Sayfa 15–17: 5 elemanlı dinamik int dizisinin başlangıç adresi 3000 iken vTemp = v + 1, v += 3 ve *v = 5 işlemlerinin adres ve değer karşılıkları.',
+    codeOrPseudo: `int *v = (int*)malloc(sizeof(int) * 5); // 3000
+int *vTemp = v + 1; // 3000 + 1*4 = 3004 (v[1])
+v += 3;             // 3000 + 3*4 = 3012 (v[3])
+*v = 5;             // 3012 adresindeki hucreye 5 yazar`,
+    expectedOutput: 'vTemp = 3004 | v = 3012 | Başlangıçtaki 3. indis (v[3]) = 5',
+    stepByStepSolution: [
+      'C’de pointer + k işlemi adresi k byte değil, k × sizeof(tür) byte ileri taşır.',
+      'int 4 byte olduğu için v + 1 = 3000 + 4 = 3004 (2. eleman).',
+      'v += 3 ise 3000 + 3×4 = 3012 adresini işaret eder; *v = 5 bu kutuyu 5 yapar.',
+    ],
+    memoryHighlight: 'Adresler: [0]=3000, [1]=3004, [2]=3008, [3]=3012, [4]=3016.',
+  },
+  {
+    id: 'ex-ders10-cube-offset',
+    weekId: 'w10',
+    category: 'isaretciler',
+    title: 'Ders 10: cubeByReference(&number) ve *(bPtr + 3) vs *bPtr + 3',
+    pdfFile: '/assets/aistudio/10-_G_stergeler_-_Pointers_-_2_72006315.pdf',
+    pdfLabel: '10- Göstergeler - Pointers - 2.pdf',
+    slideNum: 9,
+    problem:
+      'Ders 10 Sayfa 5–11: cubeByReference ile main::number’ın yerinde değiştirilmesi ve Pointer/Offset notasyonunda parantez önceliği.',
+    codeOrPseudo: `void cubeByReference(int *nPtr) {
+    *nPtr = (*nPtr) * (*nPtr) * (*nPtr);
+}
+int main() {
+    int number = 5;
+    cubeByReference(&number); // number = 125
+    int b[4] = {10, 20, 30, 40};
+    int *bPtr = b;
+    printf("%d %d", *(bPtr + 3), *bPtr + 3);
+}`,
+    expectedOutput: 'number = 125 | *(bPtr + 3) = 40 | *bPtr + 3 = 13',
+    stepByStepSolution: [
+      'cubeByReference(&number) main’deki number adresini alır; *nPtr = 5*5*5 = 125 doğrudan asıl değişkeni değiştirir.',
+      '*(bPtr + 3) adresi 3 eleman kaydırıp b[3] değerini (40) okur.',
+      'Parantezsiz *bPtr + 3 ise önce *bPtr (b[0]=10) değerini alır, sonra 3 ekler → 13!',
+    ],
+    memoryHighlight: '*(bPtr + offset) ≡ b[offset]; parantez unutulursa öncelik * operatöründedir!',
+  },
+  {
+    id: 'ex-ders10-copy-malloc',
+    weekId: 'w10',
+    category: 'isaretciler',
+    title: 'Ders 10: copy2(char *s1, const char *s2) ve Dinamik Bellek (malloc/free)',
+    pdfFile: '/assets/aistudio/10-_G_stergeler_-_Pointers_-_2_72006315.pdf',
+    pdfLabel: '10- Göstergeler - Pointers - 2.pdf',
+    slideNum: 15,
+    problem:
+      'Ders 10 Sayfa 14–19: Pointer aritmetiği ile string kopyalama (fig07_21.c) ve malloc/free ile Memory Leak önleme.',
+    codeOrPseudo: `void copy2(char *s1, const char *s2) {
+    for (; (*s1 = *s2) != '\\0'; ++s1, ++s2) ;
+}
+// Dinamik bellek:
+int *array = malloc(5 * sizeof(int));
+array[0] = 5; array[1] = 4;
+free(array);
+array = NULL; // dangling pointer onlemi`,
+    expectedOutput: 'copy2 sonrası string3 = "Good Bye" | free(array) Memory Leak oluşmasını önler.',
+    stepByStepSolution: [
+      'copy2 içinde (*s1 = *s2) karakteri kopyalar; \'\\0\' atandığı anda döngü durur.',
+      'malloc(5 * sizeof(int)) heap üzerinde 20 byte ayırıp void * döndürür.',
+      'free(array) alanı iade eder; statik dizi (int a[]={5,4,3}) üzerine ise malloc atanamaz!',
+    ],
+    memoryHighlight: 'malloc ayrılan her bellek free() ile geri verilmezse Memory Leak oluşur.',
+  },
 ];
 
 export const BM101_EXTRA_EXERCISES: BM101ExtraExercise[] = [
@@ -518,6 +818,168 @@ int armstrongMu(int n);
     relatedPdf: 'lab_261109.pdf · Sayfa 2–9',
     relatedPdfFile: 'lab_261109_edd840a7.pdf',
     relatedSlide: 4,
+  },
+  {
+    id: 'ext-6-array-pass',
+    weekId: 'w7',
+    kind: 'memory',
+    difficulty: 'Vize Seviyesi',
+    title: 'Ek Alıştırma 6: Dizi vs Tekil Değişkenin Fonksiyona Aktarımı',
+    prompt: 'Aşağıdaki C programı çalıştığında main() içindeki son printf ekrana ne yazar?',
+    code: `#include <stdio.h>
+void guncelle(int b[], int tek) {
+    b[1] = b[1] + tek;
+    tek = 99;
+}
+int main() {
+    int d[3] = { 10, 20, 30 };
+    int x = 5;
+    guncelle(d, x);
+    printf("%d %d %d | x=%d", d[0], d[1], d[2], x);
+    return 0;
+}`,
+    quickCheckOpts: [
+      '10 25 30 | x=5',
+      '10 20 30 | x=5',
+      '10 25 30 | x=99',
+    ],
+    quickCheckAns: 0,
+    expectedOutputOrSnapshot: '10 25 30 | x=5 (d dizisi adresle geçtiği için d[1] 25 olur; tekil x değerle geçtiği için 5 kalır).',
+    solutionSteps: [
+      'd dizisi fonksiyona başlangıç bellek adresiyle aktarılır: b[1] = 20 + 5 = 25 doğrudan main içindeki d[1]’i günceller.',
+      'x değişkeni Değerle (Pass-by-Value) gönderilmiştir: fonksiyon içindeki tek = 99 yalnızca yerel kopyayı değiştirir, main’deki x 5 kalır.',
+    ],
+    relatedPdf: 'lab_261123.pdf · Sayfa 11–12',
+    relatedPdfFile: '/assets/aistudio/lab_261123_7230ab3c.pdf',
+    relatedSlide: 12,
+  },
+  {
+    id: 'ext-7-static-char-array',
+    weekId: 'w8',
+    kind: 'output',
+    difficulty: 'Vize Seviyesi',
+    title: 'Ek Alıştırma 7: Statik Dizi Kalıcılığı & Karakter Dizisi (\\0)',
+    prompt: 'Aşağıdaki C programı çalıştırıldığında konsol çıktısı ne olur?',
+    code: `#include <stdio.h>
+void artir(void) {
+    static int s[2];
+    int n[2] = {1, 1};
+    s[0] += 3;
+    n[0] += 3;
+    printf("s0=%d n0=%d | ", s[0], n[0]);
+}
+int main() {
+    char kelime[] = "GAZI";
+    artir();
+    artir();
+    printf("len=%d", (int)sizeof(kelime));
+    return 0;
+}`,
+    quickCheckOpts: [
+      's0=3 n0=4 | s0=6 n0=4 | len=5',
+      's0=3 n0=4 | s0=3 n0=4 | len=4',
+      's0=3 n0=4 | s0=6 n0=7 | len=5',
+    ],
+    quickCheckAns: 0,
+    expectedOutputOrSnapshot: 's0=3 n0=4 | s0=6 n0=4 | len=5 (static s[0] 3->6 kalıcı artar; "GAZI" sonunda \\0 olduğu için sizeof=5).',
+    solutionSteps: [
+      '1. artir() çağrısı: static s[0] otomatik 0 başlar ve 3 olur; normal n[0] 1+3=4 olur → "s0=3 n0=4 | ".',
+      '2. artir() çağrısı: static s[0] önceki 3 değerini korur ve 3+3=6 olur; normal n[0] yeniden 1+3=4 olur → "s0=6 n0=4 | ".',
+      '"GAZI" karakter dizisi {\'G\',\'A\',\'Z\',\'I\',\'\\0\'} olmak üzere 5 byte tutar → "len=5".',
+    ],
+    relatedPdf: '8- Diziler, Sıralama, Arama.pdf · Sayfa 7–12',
+    relatedPdfFile: '/assets/aistudio/8-_Diziler__S_ralama__Arama_bcfb0ff8.pdf',
+    relatedSlide: 12,
+  },
+  {
+    id: 'ext-8-bubble-binary-search',
+    weekId: 'w8',
+    kind: 'memory',
+    difficulty: 'Vize Seviyesi',
+    title: 'Ek Alıştırma 8: Bubble Sort İlk Turu & Binary Search Adım Sayısı',
+    prompt: 'a[5] = {5, 1, 4, 2, 8} dizisine küçükten büyüğe Bubble Sort’un YALNIZCA 1. dış turu uygulandığında dizinin hali ne olur? Ayrıca 15 elemanlı sıralı dizide Binary Search en fazla kaç karşılaştırma yapar?',
+    code: `int a[5] = {5, 1, 4, 2, 8};
+// 1. dis tur boyunca bitisik ciftler kontrol edilip buyuk olan saga tasinir.`,
+    quickCheckOpts: [
+      '{1, 4, 2, 5, 8} ve Binary Search en fazla 4 karşılaştırma',
+      '{1, 2, 4, 5, 8} ve Binary Search en fazla 15 karşılaştırma',
+      '{1, 5, 4, 2, 8} ve Binary Search en fazla 8 karşılaştırma',
+    ],
+    quickCheckAns: 0,
+    expectedOutputOrSnapshot: '1. tur sonrası: {1, 4, 2, 5, 8} (5 ile 1, sonra 5 ile 4, sonra 5 ile 2 yer değiştirir; 5 < 8 olduğu için sabit kalır). Binary Search en fazla 4 adımdır.',
+    solutionSteps: [
+      'Başlangıç: {5, 1, 4, 2, 8}.',
+      '5 > 1 → takas: {1, 5, 4, 2, 8}; 5 > 4 → takas: {1, 4, 5, 2, 8}; 5 > 2 → takas: {1, 4, 2, 5, 8}; 5 < 8 → takas yok.',
+      'Ders 8 s.20: 15 elemanlı sıralı dizide Binary Search en fazla 4 karşılaştırma yapar.',
+    ],
+    relatedPdf: '8- Diziler, Sıralama, Arama.pdf · Sayfa 17–20',
+    relatedPdfFile: '/assets/aistudio/8-_Diziler__S_ralama__Arama_bcfb0ff8.pdf',
+    relatedSlide: 20,
+  },
+  {
+    id: 'ext-9-pointer-const-arith',
+    weekId: 'w9',
+    kind: 'bug',
+    difficulty: 'Vize Seviyesi',
+    title: 'Ek Alıştırma 9: const Pointer C2166 Hatası & İşaretçi Aritmetiği',
+    prompt: 'Aşağıdaki C kodunda hangi satır derleme hatası (error C2166) verir ve hata veren satır çıkarılırsa son printf çıktısı ne olur?',
+    code: `int a = 10, b = 20;
+int *const p = &a;
+*p = 35;            // Satir A
+// p = &b;          // Satir B
+int d[4] = {2, 4, 6, 8};
+int *q = d + 1;
+q += 2;
+printf("a=%d *q=%d", a, *q);`,
+    quickCheckOpts: [
+      'Satir B hata verir; çıktısı a=35 *q=8 olur',
+      'Satir A hata verir; çıktısı a=10 *q=6 olur',
+      'Her iki satır da geçerlidir; çıktısı a=35 *q=6 olur',
+    ],
+    quickCheckAns: 0,
+    expectedOutputOrSnapshot: 'Satir B (p = &b) C2166 hatası verir çünkü int *const p sabit adrestir. Çıktı: a=35 *q=8.',
+    solutionSteps: [
+      'int *const p = &a; sabit bir işaretçidir: gösterilen veri *p = 35 değişebilir (Satir A geçerli, a=35), ancak p = &b ile adresi değiştirmek C2166 hatası verir (Satir B).',
+      'q = d + 1 → d[1] (4); q += 2 → d[3] (8). Sonuç: a=35 *q=8.',
+    ],
+    relatedPdf: '9- Göstergeler - Pointers.pdf · Sayfa 12–17',
+    relatedPdfFile: '/assets/aistudio/9-_G_stergeler_-_Pointers_51352aef.pdf',
+    relatedSlide: 12,
+  },
+  {
+    id: 'ext-10-cube-offset-malloc',
+    weekId: 'w10',
+    kind: 'memory',
+    difficulty: 'Vize Seviyesi',
+    title: 'Ek Alıştırma 10: Pass-by-Reference & *(p + 2) vs *p + 2 Çıktısı',
+    prompt: 'Aşağıdaki program çalıştırıldığında ekrana ne yazdırılır?',
+    code: `#include <stdio.h>
+void artir(int *p) {
+    *p = (*p) * 2;
+}
+int main() {
+    int x = 6;
+    int arr[4] = {10, 20, 30, 40};
+    int *ap = arr;
+    artir(&x);
+    printf("x=%d off=%d noPar=%d", x, *(ap + 2), *ap + 2);
+    return 0;
+}`,
+    quickCheckOpts: [
+      'x=12 off=30 noPar=12',
+      'x=6 off=30 noPar=30',
+      'x=12 off=12 noPar=30',
+    ],
+    quickCheckAns: 0,
+    expectedOutputOrSnapshot: 'x=12 off=30 noPar=12 (artir(&x) x’i yerinde 12 yapar; *(ap+2)=arr[2]=30; *ap+2=10+2=12).',
+    solutionSteps: [
+      'artir(&x) pass-by-reference ile main::x adresini alır ve *p = 6 * 2 = 12 yapar.',
+      '*(ap + 2) 2 eleman offset ilerleyip arr[2] = 30 değerini okur.',
+      '*ap + 2 parantezsiz olduğu için *ap = arr[0] = 10 alınır ve 10 + 2 = 12 hesaplanır!',
+    ],
+    relatedPdf: '10- Göstergeler - Pointers - 2.pdf · Sayfa 5–11',
+    relatedPdfFile: '/assets/aistudio/10-_G_stergeler_-_Pointers_-_2_72006315.pdf',
+    relatedSlide: 11,
   },
 ];
 

@@ -1,6 +1,7 @@
 import React from 'react';
-import { X, Maximize2 } from 'lucide-react';
+import { X, Maximize2, ExternalLink } from 'lucide-react';
 import { PdfSlidePreview } from './PdfSlidePreview';
+import { resolvePdfOpenUrl } from '../utils/pdfLoader';
 
 export interface MAT101SlidePeekTarget {
   pdfFile: string;
@@ -61,7 +62,16 @@ export const MAT101SlidePeekModal: React.FC<MAT101SlidePeekModalProps> = ({
           />
         </div>
 
-        <div className="flex flex-wrap items-center justify-end gap-2 border-t border-slate-200 bg-white px-5 py-3">
+        <div className="flex flex-wrap items-center justify-center gap-2.5 border-t border-slate-200 bg-white px-4 py-3 sm:justify-end sm:px-5">
+          <a
+            href={resolvePdfOpenUrl(peek.pdfFile, peek.slideNum)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-[#FAF6F0] px-3.5 py-2 text-xs font-bold text-[#09251C] hover:bg-[#F8EADC]"
+          >
+            <ExternalLink className="h-3.5 w-3.5 text-[#A55704]" />
+            Yeni Sekmede Aç
+          </a>
           {peek.moduleId && onOpenFullReader && (
             <button
               type="button"
@@ -69,7 +79,7 @@ export const MAT101SlidePeekModal: React.FC<MAT101SlidePeekModalProps> = ({
                 onOpenFullReader(peek.moduleId!, peek.slideNum);
                 onClose();
               }}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#09251C] px-3.5 py-2 text-xs font-bold text-[#F8EADC] hover:bg-[#0f3a2c]"
+              className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-lg bg-[#09251C] px-3.5 py-2 text-xs font-bold text-[#F8EADC] hover:bg-[#0f3a2c]"
             >
               <Maximize2 className="h-3.5 w-3.5" />
               Lecture Notes Okuyucuda Aç
@@ -78,7 +88,7 @@ export const MAT101SlidePeekModal: React.FC<MAT101SlidePeekModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50"
+            className="min-h-[40px] rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50"
           >
             Kapat
           </button>

@@ -1,31 +1,16 @@
 import React, { useEffect, useState } from 'react';
-import * as pdfjsLib from 'pdfjs-dist';
-import pdfWorkerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
-import { Maximize2, X, FileImage, Loader2 } from 'lucide-react';
+import { Maximize2, X, FileImage, Loader2, ExternalLink } from 'lucide-react';
+import { loadPdfPage, resolvePdfOpenUrl } from '../utils/pdfLoader';
 
-pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorkerUrl;
-
-// Caches PDF documents and rendered page images in memory across slide navigation
-const pdfDocCache = new Map<string, Promise<pdfjsLib.PDFDocumentProxy>>();
+// Caches rendered page images in memory across slide navigation
 const pageImageCache = new Map<string, string>();
-
-async function loadPdfDocument(pdfFile: string): Promise<pdfjsLib.PDFDocumentProxy> {
-  if (!pdfDocCache.has(pdfFile)) {
-    const url = `/assets/aistudio/${encodeURIComponent(pdfFile)}`;
-    const loadingTask = pdfjsLib.getDocument({ url });
-    pdfDocCache.set(pdfFile, loadingTask.promise);
-  }
-  return pdfDocCache.get(pdfFile)!;
-}
 
 async function renderPdfPageToDataUrl(pdfFile: string, pageNumber: number): Promise<string> {
   const key = `${pdfFile}#${pageNumber}`;
   const cached = pageImageCache.get(key);
   if (cached) return cached;
 
-  const pdfDoc = await loadPdfDocument(pdfFile);
-  const clampedPage = Math.min(Math.max(1, pageNumber), pdfDoc.numPages);
-  const page = await pdfDoc.getPage(clampedPage);
+  const page = await loadPdfPage(pdfFile, pageNumber);
   const viewport = page.getViewport({ scale: 1.75 });
 
   const canvas = document.createElement('canvas');
@@ -45,6 +30,8 @@ async function renderPdfPageToDataUrl(pdfFile: string, pageNumber: number): Prom
 interface PdfSlidePreviewProps {
   pdfFile: string;
   pageNumber: number;
+  openUrl?: string;
+  pageDisplay?: string;
   caption?: string;
   pdfLabel?: string;
   compact?: boolean;
@@ -53,6 +40,8 @@ interface PdfSlidePreviewProps {
 export const PdfSlidePreview: React.FC<PdfSlidePreviewProps> = ({
   pdfFile,
   pageNumber,
+  openUrl,
+  pageDisplay,
   caption,
   pdfLabel,
   compact = false,
@@ -63,6 +52,10 @@ export const PdfSlidePreview: React.FC<PdfSlidePreviewProps> = ({
   const [loading, setLoading] = useState<boolean>(!imgSrc);
   const [error, setError] = useState<boolean>(false);
   const [zoomOpen, setZoomOpen] = useState<boolean>(false);
+  const [retryCount, setRetryCount] = useState<number>(0);
+
+  const externalUrl = openUrl || resolvePdfOpenUrl(pdfFile, pageNumber);
+  const shownPageText = pageDisplay || `Sayfa ${pageNumber}`;
 
   useEffect(() => {
     let active = true;
@@ -93,7 +86,7 @@ export const PdfSlidePreview: React.FC<PdfSlidePreviewProps> = ({
     return () => {
       active = false;
     };
-  }, [pdfFile, pageNumber]);
+  }, [pdfFile, pageNumber, retryCount]);
 
   return (
     <>
@@ -102,19 +95,31 @@ export const PdfSlidePreview: React.FC<PdfSlidePreviewProps> = ({
           <div className="flex min-w-0 items-center gap-1.5 font-semibold text-[#09251C]">
             <FileImage className="h-3.5 w-3.5 shrink-0 text-[#A55704]" />
             <span className="truncate">
-              {pdfLabel || pdfFile} · Sayfa {pageNumber}
+              {pdfLabel || pdfFile} · {shownPageText}
             </span>
           </div>
-          {imgSrc && (
-            <button
-              type="button"
-              onClick={() => setZoomOpen(true)}
+          <div className="flex shrink-0 items-center gap-1.5">
+            <a
+              href={externalUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex shrink-0 items-center gap-1 rounded border border-slate-300 bg-white px-2 py-0.5 text-[11px] font-bold text-[#09251C] hover:bg-[#F8EADC]"
+              title="PDF dosyasını yeni sekmede aç"
             >
-              <Maximize2 className="h-3 w-3" />
-              Büyüt
-            </button>
-          )}
+              <ExternalLink className="h-3 w-3 text-[#A55704]" />
+              <span>PDF&apos;i Aç</span>
+            </a>
+            {imgSrc && (
+              <button
+                type="button"
+                onClick={() => setZoomOpen(true)}
+                className="inline-flex shrink-0 items-center gap-1 rounded border border-slate-300 bg-white px-2 py-0.5 text-[11px] font-bold text-[#09251C] hover:bg-[#F8EADC]"
+              >
+                <Maximize2 className="h-3 w-3" />
+                Büyüt
+              </button>
+            )}
+          </div>
         </div>
 
         <div
@@ -130,8 +135,28 @@ export const PdfSlidePreview: React.FC<PdfSlidePreviewProps> = ({
           )}
 
           {!loading && error && (
-            <div className="p-6 text-center text-xs text-slate-500">
-              PDF sayfası önizlemesi şu an oluşturulamadı ({pdfLabel || pdfFile} · Sayfa {pageNumber}).
+            <div className="flex flex-col items-center gap-3 p-6 text-center text-xs text-slate-500">
+              <span>
+                PDF sayfası önizlemesi şu an oluşturulamadı ({pdfLabel || pdfFile} · {shownPageText}).
+              </span>
+              <div className="flex flex-wrap items-center justify-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setRetryCount((c) => c + 1)}
+                  className="rounded-lg border border-slate-300 bg-slate-50 px-3.5 py-1.5 text-xs font-bold text-[#09251C] hover:bg-slate-100"
+                >
+                  Tekrar Dene
+                </button>
+                <a
+                  href={externalUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#09251C] px-3.5 py-1.5 text-xs font-bold text-[#F8EADC] hover:bg-[#0f3a2c]"
+                >
+                  <ExternalLink className="h-3.5 w-3.5" />
+                  Yeni Sekmede Aç
+                </a>
+              </div>
             </div>
           )}
 
@@ -144,7 +169,7 @@ export const PdfSlidePreview: React.FC<PdfSlidePreviewProps> = ({
             >
               <img
                 src={imgSrc}
-                alt={caption || `${pdfLabel || pdfFile} Sayfa ${pageNumber}`}
+                alt={caption || `${pdfLabel || pdfFile} ${shownPageText}`}
                 className="mx-auto block h-auto max-h-[460px] w-full object-contain"
               />
             </button>
@@ -171,20 +196,31 @@ export const PdfSlidePreview: React.FC<PdfSlidePreviewProps> = ({
           >
             <div className="mb-2 flex items-center justify-between gap-3 border-b border-slate-200 pb-2">
               <div className="text-sm font-bold text-[#09251C]">
-                {pdfLabel || pdfFile} · PDF Sayfa {pageNumber} (Birebir Slayt Görünümü)
+                {pdfLabel || pdfFile} · {shownPageText} (Birebir Slayt Görünümü)
               </div>
-              <button
-                type="button"
-                onClick={() => setZoomOpen(false)}
-                className="rounded-lg border border-slate-300 bg-white p-1.5 text-slate-700 hover:bg-slate-100"
-                aria-label="Kapat"
-              >
-                <X className="h-4 w-4" />
-              </button>
+              <div className="flex items-center gap-2">
+                <a
+                  href={externalUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-[#FAF6F0] px-2.5 py-1 text-xs font-bold text-[#09251C] hover:bg-[#F8EADC]"
+                >
+                  <ExternalLink className="h-3.5 w-3.5 text-[#A55704]" />
+                  Yeni Sekmede Aç
+                </a>
+                <button
+                  type="button"
+                  onClick={() => setZoomOpen(false)}
+                  className="rounded-lg border border-slate-300 bg-white p-1.5 text-slate-700 hover:bg-slate-100"
+                  aria-label="Kapat"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
             </div>
             <img
               src={imgSrc}
-              alt={caption || `${pdfLabel || pdfFile} Sayfa ${pageNumber}`}
+              alt={caption || `${pdfLabel || pdfFile} ${shownPageText}`}
               className="mx-auto h-auto w-full rounded border border-slate-200 object-contain"
             />
           </div>

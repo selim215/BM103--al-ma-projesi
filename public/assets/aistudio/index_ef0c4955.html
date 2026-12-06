@@ -1,0 +1,5182 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gazi Üniversitesi — Kendi Ders Programını Tasarla</title>
+  <meta name="description" content="Gazi Üniversitesi Bilgisayar Mühendisliği sıfır çakışmalı ders programı optimizasyon ve hoca filtreleme aracı." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&display=swap" rel="stylesheet" />
+
+  <!-- React 18 Production UMD -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+
+  <!-- Dışa aktarma kütüphaneleri -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+  <style>
+/* ============================================
+   DESIGN SYSTEM: DARK & LIGHT THEMES
+   ============================================ */
+:root, [data-theme="dark"], body.dark {
+  --bg-primary: #0a0e1a;
+  --bg-secondary: #111827;
+  --bg-tertiary: #1a2235;
+  --bg-card: rgba(17, 25, 45, 0.75);
+  --bg-card-solid: #11192d;
+  --bg-glass: rgba(255, 255, 255, 0.03);
+  --bg-glass-hover: rgba(255, 255, 255, 0.06);
+  --bg-popover: #151d32;
+
+  --border-primary: rgba(255, 255, 255, 0.07);
+  --border-secondary: rgba(255, 255, 255, 0.12);
+  --border-accent: rgba(99, 102, 241, 0.4);
+
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-tertiary: #64748b;
+  --text-muted: #475569;
+
+  --accent-primary: #6366f1;
+  --accent-primary-light: #818cf8;
+  --accent-secondary: #8b5cf6;
+  --accent-success: #10b981;
+  --accent-warning: #f59e0b;
+  --accent-danger: #ef4444;
+  --accent-info: #06b6d4;
+
+  --gradient-primary: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #a78bfa 100%);
+  --gradient-glow: radial-gradient(ellipse at 50% 0%, rgba(99, 102, 241, 0.18) 0%, transparent 60%);
+  --gradient-card: linear-gradient(135deg, rgba(99, 102, 241, 0.06) 0%, rgba(139, 92, 246, 0.02) 100%);
+
+  --table-bg: rgba(10, 14, 26, 0.55);
+  --table-header-bg: rgba(99, 102, 241, 0.07);
+  --input-bg: rgba(0, 0, 0, 0.35);
+  --shadow-panel: 0 8px 32px rgba(0, 0, 0, 0.35);
+}
+
+[data-theme="light"], body.light {
+  --bg-primary: #f8fafc;
+  --bg-secondary: #ffffff;
+  --bg-tertiary: #f1f5f9;
+  --bg-card: rgba(255, 255, 255, 0.94);
+  --bg-card-solid: #ffffff;
+  --bg-glass: rgba(0, 0, 0, 0.02);
+  --bg-glass-hover: rgba(0, 0, 0, 0.05);
+  --bg-popover: #ffffff;
+
+  --border-primary: #e2e8f0;
+  --border-secondary: #cbd5e1;
+  --border-accent: rgba(79, 70, 229, 0.3);
+
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-tertiary: #64748b;
+  --text-muted: #94a3b8;
+
+  --accent-primary: #4f46e5;
+  --accent-primary-light: #4338ca;
+  --accent-secondary: #7c3aed;
+  --accent-success: #059669;
+  --accent-warning: #d97706;
+  --accent-danger: #dc2626;
+  --accent-info: #0891b2;
+
+  --gradient-primary: linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #9333ea 100%);
+  --gradient-glow: radial-gradient(ellipse at 50% 0%, rgba(79, 70, 229, 0.1) 0%, transparent 60%);
+  --gradient-card: linear-gradient(135deg, rgba(79, 70, 229, 0.04) 0%, rgba(124, 58, 237, 0.01) 100%);
+
+  --table-bg: #ffffff;
+  --table-header-bg: #f8fafc;
+  --input-bg: #f8fafc;
+  --shadow-panel: 0 4px 20px rgba(0, 0, 0, 0.06);
+}
+
+:root {
+  --font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-full: 9999px;
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { font-size: 16px; scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+body {
+  font-family: var(--font-family); background: var(--bg-primary); color: var(--text-primary);
+  min-height: 100vh; line-height: 1.6; overflow-x: hidden;
+  transition: background-color var(--transition-base), color var(--transition-base);
+}
+body::before {
+  content: ''; position: fixed; top: 0; left: 0; right: 0; height: 500px;
+  background: var(--gradient-glow); pointer-events: none; z-index: 0;
+  transition: background var(--transition-base);
+}
+body::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-image: url('162286.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  opacity: 0.08;
+  pointer-events: none;
+  z-index: 0;
+  transition: opacity var(--transition-base);
+}
+[data-theme="light"] body::after, body.light::after {
+  opacity: 0.05;
+}
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(99, 102, 241, 0.35); border-radius: var(--radius-full); }
+
+.app { max-width: 1580px; margin: 0 auto; padding: 24px; position: relative; z-index: 1; }
+
+/* Header & Theme Toggle */
+.header { text-align: center; padding: 32px 20px 20px; }
+.header-top-bar {
+  display: flex; align-items: center; justify-content: center; gap: 16px; margin-bottom: 12px;
+}
+.header__badge {
+  display: inline-flex; align-items: center; gap: 8px; padding: 5px 16px;
+  background: rgba(99, 102, 241, 0.12); border: 1px solid rgba(99, 102, 241, 0.25);
+  border-radius: var(--radius-full); font-size: 0.72rem; font-weight: 600;
+  color: var(--accent-primary-light); text-transform: uppercase; letter-spacing: 1.5px;
+}
+.header__badge-dot {
+  width: 7px; height: 7px; border-radius: 50%; background: var(--accent-success);
+  box-shadow: 0 0 8px var(--accent-success);
+  animation: pulse-dot 2s infinite;
+}
+@keyframes pulse-dot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(0.8); } }
+
+.theme-toggle-btn {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 14px;
+  border-radius: var(--radius-full); border: 1px solid var(--border-secondary);
+  background: var(--bg-card); color: var(--text-primary); font-family: var(--font-family);
+  font-size: 0.74rem; font-weight: 600; cursor: pointer; transition: all var(--transition-fast);
+  user-select: none; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+.theme-toggle-btn:hover {
+  border-color: var(--accent-primary); background: var(--bg-glass-hover);
+  box-shadow: 0 0 12px rgba(99, 102, 241, 0.25); transform: translateY(-1px);
+}
+.theme-toggle-btn:active { transform: translateY(0); }
+.theme-toggle-icon { font-size: 0.95rem; line-height: 1; }
+
+.header__title {
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-size: 2.55rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  background: linear-gradient(135deg, #ffffff 10%, #e0e7ff 50%, #818cf8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 2px;
+  line-height: 1.25;
+  text-shadow: 0 4px 20px rgba(99, 102, 241, 0.2);
+}
+[data-theme="light"] .header__title, body.light .header__title {
+  background: linear-gradient(135deg, #0f172a 10%, #312e81 50%, #4f46e5 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: none;
+}
+.header__subtitle { display: none !important; }
+
+/* Layout */
+.main-layout { display: grid; grid-template-columns: 360px 1fr; gap: 24px; align-items: start; }
+@media (max-width: 1140px) { .main-layout { grid-template-columns: 1fr; } }
+.sidebar { display: flex; flex-direction: column; gap: 16px; }
+
+/* Panel */
+.panel {
+  background: var(--bg-card); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border-primary); border-radius: var(--radius-lg); overflow: hidden;
+  transition: border-color var(--transition-base), box-shadow var(--transition-base), background var(--transition-base);
+  box-shadow: var(--shadow-panel);
+}
+.panel:hover { border-color: var(--border-secondary); }
+.panel__header {
+  padding: 14px 20px; border-bottom: 1px solid var(--border-primary);
+  display: flex; align-items: center; gap: 12px;
+}
+.panel__icon {
+  width: 32px; height: 32px; border-radius: var(--radius-md); background: var(--gradient-primary);
+  display: flex; align-items: center; justify-content: center; font-size: 15px; flex-shrink: 0;
+  box-shadow: 0 2px 10px rgba(99, 102, 241, 0.3); color: white;
+}
+.panel__title { font-size: 0.95rem; font-weight: 700; }
+.panel__badge {
+  margin-left: auto; font-size: 0.68rem; padding: 2px 8px; border-radius: var(--radius-full);
+  background: rgba(99, 102, 241, 0.15); color: var(--accent-primary-light); font-weight: 600;
+}
+.panel__body { padding: 18px 20px; }
+
+/* Tags */
+.course-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.course-tag {
+  display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px;
+  border-radius: var(--radius-full); font-size: 0.7rem; font-weight: 600; border: 1px solid;
+}
+.course-tag--loaded { background: rgba(16, 185, 129, 0.12); border-color: rgba(16, 185, 129, 0.3); color: var(--accent-success); }
+
+/* Day Checkboxes */
+.constraint-group__label {
+  font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.8px;
+  color: var(--text-tertiary); margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center;
+}
+.day-checkboxes { display: flex; flex-wrap: wrap; gap: 6px; }
+.day-cb { position: relative; }
+.day-cb input { position: absolute; opacity: 0; pointer-events: none; }
+.day-cb label {
+  display: flex; align-items: center; justify-content: center; min-width: 50px;
+  padding: 7px 10px; border-radius: var(--radius-md); border: 1px solid var(--border-secondary);
+  background: var(--bg-glass); font-size: 0.72rem; font-weight: 600; color: var(--text-secondary);
+  cursor: pointer; transition: all var(--transition-fast); user-select: none;
+}
+.day-cb label:hover { border-color: var(--accent-primary); color: var(--text-primary); }
+.day-cb input:checked + label {
+  background: rgba(99, 102, 241, 0.18); border-color: var(--accent-primary);
+  color: var(--accent-primary-light); box-shadow: 0 0 12px rgba(99, 102, 241, 0.25);
+}
+
+/* Friday toggle */
+.friday-toggle {
+  display: flex; align-items: center; gap: 12px; padding: 10px 14px;
+  background: var(--gradient-card); border: 1px solid var(--border-primary); border-radius: var(--radius-md);
+  margin-top: 12px;
+}
+.friday-toggle__label { font-size: 0.78rem; color: var(--text-secondary); flex: 1; font-weight: 500; }
+.toggle-switch { position: relative; width: 42px; height: 22px; }
+.toggle-switch input { opacity: 0; width: 0; height: 0; }
+.toggle-switch__slider {
+  position: absolute; cursor: pointer; inset: 0; background: rgba(125, 125, 125, 0.25);
+  border-radius: var(--radius-full); transition: var(--transition-base);
+}
+.toggle-switch__slider::before {
+  content: ''; position: absolute; height: 16px; width: 16px; left: 3px; bottom: 3px;
+  background: white; border-radius: 50%; transition: var(--transition-base);
+}
+.toggle-switch input:checked + .toggle-switch__slider { background: var(--accent-primary); }
+.toggle-switch input:checked + .toggle-switch__slider::before { transform: translateX(20px); }
+
+/* Instructor Filtering Panel */
+.instructor-filters-wrapper {
+  max-height: 480px; overflow-y: auto; padding-right: 4px; display: flex; flex-direction: column; gap: 12px;
+  overscroll-behavior: contain;
+}
+.course-filter-card {
+  background: var(--bg-glass); border: 1px solid var(--border-primary);
+  border-radius: var(--radius-md); padding: 10px 12px; transition: border-color var(--transition-fast);
+}
+.course-filter-card:hover { border-color: rgba(99, 102, 241, 0.3); }
+.course-filter-card__header {
+  display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;
+}
+.course-filter-card__title {
+  font-size: 0.78rem; font-weight: 700; color: var(--accent-primary-light);
+  display: flex; align-items: center; gap: 6px;
+}
+.course-filter-card__sub {
+  font-size: 0.65rem; color: var(--text-tertiary); font-weight: normal; margin-left: 4px;
+}
+.course-filter-card__actions { display: flex; gap: 6px; }
+.btn-text-action {
+  background: none; border: none; font-size: 0.65rem; color: var(--text-tertiary);
+  cursor: pointer; padding: 2px 6px; border-radius: 4px; transition: all var(--transition-fast);
+}
+.btn-text-action:hover { color: var(--accent-primary-light); background: rgba(99, 102, 241, 0.1); }
+.instructor-list { display: flex; flex-direction: column; gap: 5px; }
+.instructor-item {
+  display: flex; align-items: center; gap: 8px; font-size: 0.73rem;
+  color: var(--text-secondary); cursor: pointer; padding: 4px 6px;
+  border-radius: var(--radius-sm); transition: background var(--transition-fast);
+  user-select: none;
+}
+.instructor-item:hover { background: var(--bg-glass-hover); color: var(--text-primary); }
+.instructor-item input[type="checkbox"] {
+  accent-color: var(--accent-primary); width: 14px; height: 14px; cursor: pointer;
+}
+.instructor-item__name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; word-break: break-word; }
+.instructor-item__sections {
+  font-size: 0.62rem; color: var(--text-tertiary); padding: 1px 5px;
+  background: var(--bg-glass); border-radius: 4px; font-variant-numeric: tabular-nums;
+}
+
+/* Button */
+.btn-generate {
+  width: 100%; padding: 13px 20px; border: none; border-radius: var(--radius-md);
+  background: var(--gradient-primary); color: white; font-family: var(--font-family);
+  font-size: 0.92rem; font-weight: 700; cursor: pointer; transition: all var(--transition-base);
+  box-shadow: 0 4px 20px rgba(99, 102, 241, 0.35); position: relative; overflow: hidden; letter-spacing: 0.3px;
+}
+.btn-generate:hover { transform: translateY(-1px); box-shadow: 0 6px 28px rgba(99, 102, 241, 0.5); }
+.btn-generate:active { transform: translateY(0); }
+.btn-generate:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+/* Stats Grid */
+.stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 16px; }
+@media (max-width: 768px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
+.stat-card {
+  padding: 10px 12px; border-radius: var(--radius-md); border: 1px solid var(--border-primary);
+  background: var(--gradient-card); text-align: center;
+}
+.stat-card__value { font-size: 1.25rem; font-weight: 800; color: var(--accent-primary-light); }
+.stat-card__label { font-size: 0.68rem; color: var(--text-tertiary); margin-top: 2px; }
+
+/* Advanced Pagination Bar */
+.pagination-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 10px 14px; background: var(--bg-glass);
+  border: 1px solid var(--border-primary); border-radius: var(--radius-md); margin-bottom: 16px;
+}
+.pagination-controls { display: flex; align-items: center; gap: 6px; }
+.btn-nav-page {
+  min-width: 36px; height: 36px; padding: 0 8px; border-radius: var(--radius-md);
+  border: 1px solid var(--border-secondary); background: var(--bg-card);
+  color: var(--text-secondary); font-size: 0.78rem; font-weight: 700; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; transition: all var(--transition-fast);
+  user-select: none;
+}
+.btn-nav-page:hover:not(:disabled) {
+  border-color: var(--accent-primary); color: var(--accent-primary-light);
+  background: rgba(99, 102, 241, 0.12); box-shadow: 0 0 12px rgba(99, 102, 241, 0.2);
+}
+.btn-nav-page:disabled { opacity: 0.25; cursor: not-allowed; }
+.page-jump-wrapper {
+  display: flex; align-items: center; gap: 6px; font-size: 0.8rem; color: var(--text-secondary); font-weight: 500;
+}
+.page-input {
+  width: 58px; height: 36px; text-align: center; background: var(--input-bg);
+  border: 1px solid var(--border-secondary); border-radius: var(--radius-sm);
+  color: var(--accent-primary-light); font-weight: 700; font-size: 0.9rem;
+  transition: border-color var(--transition-fast); outline: none; font-family: var(--font-family);
+}
+.page-input:focus { border-color: var(--accent-primary); box-shadow: 0 0 10px rgba(99, 102, 241, 0.3); }
+.page-total { color: var(--text-tertiary); font-size: 0.8rem; font-weight: 600; }
+
+/* Export Dropdown */
+.export-dropdown-wrapper { position: relative; }
+.btn-export-main {
+  display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px;
+  border-radius: var(--radius-md); border: 1px solid var(--border-accent);
+  background: rgba(99, 102, 241, 0.15); color: var(--accent-primary-light);
+  font-family: var(--font-family); font-size: 0.78rem; font-weight: 700; cursor: pointer;
+  transition: all var(--transition-fast); user-select: none;
+}
+.btn-export-main:hover {
+  background: rgba(99, 102, 241, 0.28); border-color: var(--accent-primary);
+  box-shadow: 0 0 16px rgba(99, 102, 241, 0.25);
+}
+.export-menu {
+  position: absolute; right: 0; top: calc(100% + 8px); min-width: 220px;
+  background: var(--bg-popover); border: 1px solid var(--border-secondary);
+  border-radius: var(--radius-md); box-shadow: 0 12px 36px rgba(0, 0, 0, 0.3);
+  padding: 6px; z-index: 100; display: none; flex-direction: column; gap: 2px;
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  animation: fadeIn 0.15s ease-out;
+}
+.export-menu.show { display: flex; }
+.export-item {
+  display: flex; align-items: center; gap: 10px; padding: 8px 12px;
+  border-radius: var(--radius-sm); color: var(--text-secondary);
+  font-size: 0.75rem; font-weight: 600; text-decoration: none; cursor: pointer;
+  background: transparent; border: none; width: 100%; text-align: left;
+  transition: all var(--transition-fast);
+}
+.export-item:hover { background: rgba(99, 102, 241, 0.15); color: var(--text-primary); }
+.export-item__icon { font-size: 1.1rem; width: 22px; text-align: center; }
+.export-item__desc { font-size: 0.65rem; color: var(--text-tertiary); font-weight: normal; margin-left: auto; }
+
+/* Score Bar */
+.score-bar { height: 5px; background: rgba(125, 125, 125, 0.15); border-radius: var(--radius-full); overflow: hidden; margin-top: 6px; }
+.score-bar__fill { height: 100%; border-radius: var(--radius-full); transition: width 350ms; }
+.score-bar__fill--excellent { background: var(--accent-success); box-shadow: 0 0 10px var(--accent-success); }
+.score-bar__fill--good { background: var(--accent-success); }
+.score-bar__fill--fair { background: var(--accent-warning); }
+.score-bar__fill--poor { background: var(--accent-danger); }
+
+/* Schedule Table */
+.schedule-container {
+  overflow-x: auto; border-radius: var(--radius-md);
+  border: 1px solid var(--border-primary); background: var(--table-bg);
+}
+.schedule-table { width: 100%; border-collapse: separate; border-spacing: 0; min-width: 750px; }
+.schedule-table th {
+  padding: 12px 10px; font-size: 0.72rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 1px; color: var(--text-tertiary); background: var(--table-header-bg);
+  border-bottom: 1px solid var(--border-primary); position: sticky; top: 0; z-index: 10; text-align: center;
+}
+.schedule-table th:first-child { text-align: right; padding-right: 14px; width: 85px; }
+.schedule-table td {
+  padding: 3px; border-bottom: 1px solid var(--border-primary);
+  border-right: 1px solid var(--border-primary); height: 42px;
+  vertical-align: top; position: relative;
+}
+.schedule-table td:first-child {
+  text-align: right; padding-right: 12px; font-size: 0.68rem; color: var(--text-muted);
+  font-weight: 600; font-variant-numeric: tabular-nums; vertical-align: middle; white-space: nowrap;
+  border-right: 1px solid var(--border-primary); background: var(--bg-glass);
+}
+
+/* Course Block */
+.course-block {
+  border-radius: var(--radius-sm); padding: 6px 8px; font-size: 0.7rem; line-height: 1.35;
+  overflow: hidden; cursor: pointer; transition: all var(--transition-fast);
+  border: 1px solid transparent; min-height: 100%; display: flex; flex-direction: column;
+  justify-content: flex-start; position: relative;
+}
+.course-block:hover {
+  transform: translateY(-2px) scale(1.015); z-index: 20;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), 0 0 16px rgba(99, 102, 241, 0.25);
+  border-color: rgba(255, 255, 255, 0.3) !important;
+}
+.course-block__code { font-weight: 800; font-size: 0.72rem; letter-spacing: 0.4px; display: flex; align-items: center; justify-content: space-between; }
+.course-block__section { font-weight: 600; opacity: 0.9; font-size: 0.65rem; margin-top: 1px; }
+.course-block__instructor { font-size: 0.62rem; opacity: 0.85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+.course-block__time { font-size: 0.58rem; opacity: 0.65; font-variant-numeric: tabular-nums; margin-top: auto; }
+
+/* Grouped / Alternative Section Badge */
+.course-block__alt-badge {
+  display: inline-flex; align-items: center; gap: 3px; font-size: 0.58rem;
+  font-weight: 700; padding: 1px 4px; border-radius: 4px;
+  background: rgba(245, 158, 11, 0.25); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.45);
+  margin-top: 3px; letter-spacing: 0.2px; width: fit-content;
+  box-shadow: 0 0 8px rgba(245, 158, 11, 0.2);
+}
+
+/* Course colors in Dark Mode */
+.course-block--0 { background: rgba(99, 102, 241, 0.18); border-color: rgba(99, 102, 241, 0.35); color: #c7d2fe; }
+.course-block--1 { background: rgba(139, 92, 246, 0.18); border-color: rgba(139, 92, 246, 0.35); color: #ddd6fe; }
+.course-block--2 { background: rgba(6, 182, 212, 0.18); border-color: rgba(6, 182, 212, 0.35); color: #a5f3fc; }
+.course-block--3 { background: rgba(16, 185, 129, 0.18); border-color: rgba(16, 185, 129, 0.35); color: #a7f3d0; }
+.course-block--4 { background: rgba(245, 158, 11, 0.18); border-color: rgba(245, 158, 11, 0.35); color: #fde68a; }
+.course-block--5 { background: rgba(239, 68, 68, 0.18); border-color: rgba(239, 68, 68, 0.35); color: #fecaca; }
+.course-block--6 { background: rgba(236, 72, 153, 0.18); border-color: rgba(236, 72, 153, 0.35); color: #fbcfe8; }
+
+/* Course colors in Light Mode */
+[data-theme="light"] .course-block--0, body.light .course-block--0 { background: #e0e7ff; border-color: #a5b4fc; color: #312e81; }
+[data-theme="light"] .course-block--1, body.light .course-block--1 { background: #ede9fe; border-color: #c4b5fd; color: #4c1d95; }
+[data-theme="light"] .course-block--2, body.light .course-block--2 { background: #cffafe; border-color: #67e8f9; color: #164e63; }
+[data-theme="light"] .course-block--3, body.light .course-block--3 { background: #d1fae5; border-color: #6ee7b7; color: #064e3b; }
+[data-theme="light"] .course-block--4, body.light .course-block--4 { background: #fef3c7; border-color: #fcd34d; color: #78350f; }
+[data-theme="light"] .course-block--5, body.light .course-block--5 { background: #fee2e2; border-color: #fca5a5; color: #7f1d1d; }
+[data-theme="light"] .course-block--6, body.light .course-block--6 { background: #fce7f3; border-color: #f9a8d4; color: #831843; }
+
+/* Interactive Tooltip / Popover */
+.popover-card {
+  position: fixed; z-index: 1000; min-width: 280px; max-width: 360px;
+  background: var(--bg-popover); border: 1px solid var(--border-secondary);
+  border-radius: var(--radius-md); padding: 14px; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+  pointer-events: auto; backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  animation: popoverFadeIn 0.18s cubic-bezier(0, 0, 0.2, 1);
+}
+@keyframes popoverFadeIn {
+  from { opacity: 0; transform: translateY(6px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.popover-card__header {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  border-bottom: 1px solid var(--border-primary); padding-bottom: 8px; margin-bottom: 10px;
+}
+.popover-card__code { font-size: 0.95rem; font-weight: 800; color: var(--accent-primary-light); }
+.popover-card__name { font-size: 0.76rem; color: var(--text-secondary); margin-top: 2px; }
+.popover-card__close {
+  background: none; border: none; color: var(--text-tertiary); font-size: 1.1rem;
+  cursor: pointer; line-height: 1; padding: 2px;
+}
+.popover-card__val { color: var(--text-primary); font-weight: 600; white-space: normal; word-break: break-word; }
+.popover-card__close:hover { color: var(--text-primary); }
+.popover-card__row { display: flex; align-items: center; gap: 8px; font-size: 0.75rem; margin-bottom: 6px; }
+.popover-card__icon { width: 18px; text-align: center; color: var(--accent-primary-light); font-size: 0.85rem; }
+.popover-card__label { color: var(--text-tertiary); font-size: 0.72rem; min-width: 65px; }
+.popover-card__val { color: var(--text-primary); font-weight: 600; }
+.popover-card__alt-box {
+  margin-top: 10px; padding: 10px; border-radius: var(--radius-sm);
+  background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.25);
+}
+.popover-card__alt-title {
+  font-size: 0.72rem; font-weight: 700; color: #fbbf24; display: flex; align-items: center; gap: 6px;
+  margin-bottom: 6px;
+}
+.popover-card__alt-item {
+  font-size: 0.7rem; color: var(--text-secondary); margin-top: 4px; padding-left: 12px; position: relative;
+}
+.popover-card__alt-item::before { content: '•'; position: absolute; left: 2px; color: #fbbf24; }
+
+/* Empty State */
+.empty-state { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 48px; text-align: center; }
+.empty-state__icon { font-size: 3rem; margin-bottom: 16px; opacity: 0.35; }
+.empty-state__title { font-size: 1.15rem; font-weight: 700; color: var(--text-secondary); margin-bottom: 8px; }
+.empty-state__text { font-size: 0.82rem; color: var(--text-tertiary); max-width: 380px; }
+
+/* Compact label */
+.compact-label {
+  display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px;
+  border-radius: var(--radius-full); font-size: 0.68rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.5px;
+}
+.compact-label--excellent { background: rgba(16, 185, 129, 0.18); color: var(--accent-success); border: 1px solid rgba(16, 185, 129, 0.3); }
+.compact-label--good { background: rgba(16, 185, 129, 0.18); color: var(--accent-success); border: 1px solid rgba(16, 185, 129, 0.3); }
+.compact-label--fair { background: rgba(245, 158, 11, 0.18); color: var(--accent-warning); border: 1px solid rgba(245, 158, 11, 0.3); }
+.compact-label--poor { background: rgba(239, 68, 68, 0.18); color: var(--accent-danger); border: 1px solid rgba(239, 68, 68, 0.3); }
+
+/* Selection Tags */
+.sel-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.sel-tag {
+  padding: 3px 9px; border-radius: var(--radius-full); background: var(--bg-glass);
+  border: 1px solid var(--border-primary); font-size: 0.68rem; color: var(--text-secondary);
+}
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+.fade-in { animation: fadeIn 0.25s ease-out forwards; }
+
+/* ============================================
+   ENHANCED HEADER (3-BLOCK FLEXBOX LAYOUT)
+   ============================================ */
+.header-enhanced {
+  padding: 16px 24px 20px;
+  position: relative;
+}
+.header-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  width: 100%;
+  gap: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border-primary);
+  margin-bottom: 20px;
+}
+
+/* Sol Alan: 1. Yarıyıl + Mock Dropdown */
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1 1 0%;
+  justify-content: flex-start;
+  min-width: 0;
+}
+.header-semester-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  border-radius: var(--radius-full);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--accent-success);
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+.header-dev-dropdown {
+  position: relative;
+  display: inline-flex;
+}
+.btn-dev-dropdown {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: var(--radius-full);
+  border: 1px dashed var(--border-secondary);
+  background: var(--bg-glass);
+  color: var(--text-tertiary);
+  font-family: var(--font-family);
+  font-size: 0.7rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  user-select: none;
+  white-space: nowrap;
+}
+.btn-dev-dropdown:hover {
+  border-color: var(--accent-warning);
+  color: var(--accent-warning);
+  background: rgba(245, 158, 11, 0.08);
+}
+
+/* Merkez Alan: GAZİ ÜNİVERSİTESİ */
+.header-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  pointer-events: auto;
+  white-space: nowrap;
+  padding: 0 12px;
+}
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  user-select: none;
+}
+.header-gazi-logo {
+  width: 68px;
+  height: 68px;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 16px rgba(99, 102, 241, 0.35));
+  flex-shrink: 0;
+  transition: transform var(--transition-fast);
+}
+.header-gazi-logo:hover {
+  transform: scale(1.04);
+}
+.header-brand-titles {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  text-align: left;
+}
+.header-brand-name {
+  font-size: 1.38rem;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-transform: uppercase;
+  line-height: 1.15;
+}
+.header-brand-dept {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-style: italic;
+  letter-spacing: 0.6px;
+  color: var(--accent-primary-light);
+  line-height: 1.25;
+  margin-top: 3px;
+}
+
+/* Sağ Alan: Tarih + Tema Değiştirme (flex-row, items-center, gap-4/16px) */
+.header-right {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
+  flex: 1 1 0%;
+  justify-content: flex-end;
+  min-width: 0;
+}
+
+/* ============================================
+   FEEDBACK & EMOJI REACTIONS
+   ============================================ */
+.feedback-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 18px;
+  background: var(--bg-glass);
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-md);
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+.feedback-bar__label {
+  font-size: 0.72rem;
+  color: var(--text-tertiary);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.emoji-reactions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.emoji-reaction-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+.emoji-reaction-btn {
+  position: relative;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: var(--radius-full);
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.34,1.56,0.64,1), background 0.18s, border-color 0.18s;
+  user-select: none;
+}
+.emoji-reaction-btn:hover {
+  transform: scale(1.2) translateY(-2px);
+  background: var(--bg-glass-hover);
+  border-color: var(--border-secondary);
+}
+.emoji-reaction-btn:active {
+  transform: scale(0.95);
+}
+.emoji-reaction-btn--active {
+  background: rgba(99,102,241,0.18);
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 12px rgba(99,102,241,0.3);
+}
+.emoji-reaction-count {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-tertiary);
+  line-height: 1;
+  transition: all var(--transition-fast);
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+}
+.emoji-reaction-count--active {
+  color: var(--accent-primary-light);
+  font-weight: 800;
+  transform: scale(1.1);
+}
+.emoji-reaction-btn .emoji-tooltip {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  background: var(--bg-popover);
+  border: 1px solid var(--border-secondary);
+  color: var(--text-primary);
+  font-size: 0.65rem;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.18s, transform 0.18s;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+  z-index: 100;
+}
+.emoji-reaction-btn:hover .emoji-tooltip {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+.btn-feedback {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-accent);
+  background: rgba(99,102,241,0.12);
+  color: var(--accent-primary-light);
+  font-family: var(--font-family);
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+  user-select: none;
+}
+.btn-feedback:hover {
+  background: rgba(99,102,241,0.24);
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 12px rgba(99,102,241,0.25);
+}
+/* Feedback Modal */
+.feedback-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.65);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 5000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: modalFadeIn 0.2s ease-out;
+}
+.feedback-modal-dialog {
+  background: var(--bg-card-solid);
+  border: 1px solid var(--border-secondary);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 24px 64px rgba(0,0,0,0.55);
+  width: 100%;
+  max-width: 460px;
+  padding: 28px;
+  animation: modalSlideUp 0.22s cubic-bezier(0.16,1,0.3,1);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.feedback-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.feedback-modal-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.feedback-modal-close {
+  background: none;
+  border: none;
+  color: var(--text-tertiary);
+  font-size: 1.3rem;
+  cursor: pointer;
+  line-height: 1;
+  transition: color var(--transition-fast);
+}
+.feedback-modal-close:hover { color: var(--text-primary); }
+.feedback-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.feedback-label {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+.feedback-input, .feedback-textarea {
+  background: var(--input-bg);
+  border: 1px solid var(--border-secondary);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  font-family: var(--font-family);
+  font-size: 0.82rem;
+  padding: 10px 14px;
+  outline: none;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  width: 100%;
+  box-sizing: border-box;
+}
+.feedback-input:focus, .feedback-textarea:focus {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px rgba(99,102,241,0.15);
+}
+.feedback-textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+.btn-feedback-submit {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--gradient-primary);
+  color: white;
+  font-family: var(--font-family);
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  box-shadow: 0 4px 16px rgba(99,102,241,0.35);
+}
+.btn-feedback-submit:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 24px rgba(99,102,241,0.5);
+}
+.btn-feedback-submit:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Tarih Rozeti */
+.header-date-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  background: var(--bg-glass);
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-full);
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Hero Başlık ve Alt Başlık */
+.header-hero {
+  text-align: center;
+  margin-top: 4px;
+}
+
+@media (max-width: 1050px) {
+  .header-brand-badge { display: none; }
+  .header-countdown-label { display: none; }
+  .header-right { gap: 10px; }
+}
+@media (max-width: 820px) {
+  .header-top-bar {
+    flex-direction: column;
+    gap: 12px;
+    align-items: center;
+  }
+  .header-center {
+    position: static;
+    transform: none;
+    order: -1;
+    margin-bottom: 4px;
+  }
+  .header-left, .header-right {
+    justify-content: center;
+    flex-wrap: wrap;
+    width: 100%;
+  }
+}
+
+/* ============================================
+   TOAST NOTIFICATION
+   ============================================ */
+.toast-container {
+  position: fixed; top: 24px; right: 24px; z-index: 9999; pointer-events: none;
+}
+.toast {
+  pointer-events: auto; display: flex; align-items: center; gap: 10px;
+  padding: 12px 20px; border-radius: var(--radius-md);
+  background: var(--bg-popover); border: 1px solid var(--border-secondary);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35); backdrop-filter: blur(20px);
+  color: var(--text-primary); font-size: 0.82rem; font-weight: 600;
+  animation: toastSlideIn 0.3s ease-out forwards;
+  min-width: 280px;
+}
+.toast--warning {
+  border-color: rgba(245, 158, 11, 0.4);
+  background: linear-gradient(135deg, var(--bg-popover) 0%, rgba(245, 158, 11, 0.06) 100%);
+}
+.toast__icon { font-size: 1.2rem; flex-shrink: 0; }
+.toast__text { flex: 1; }
+.toast__close {
+  background: none; border: none; color: var(--text-tertiary); font-size: 1rem;
+  cursor: pointer; padding: 2px 4px; opacity: 0.7; transition: opacity var(--transition-fast);
+}
+.toast__close:hover { opacity: 1; }
+@keyframes toastSlideIn {
+  from { opacity: 0; transform: translateX(40px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes toastSlideOut {
+  from { opacity: 1; transform: translateX(0); }
+  to { opacity: 0; transform: translateX(40px); }
+}
+.toast--exiting { animation: toastSlideOut 0.25s ease-in forwards; }
+
+/* ============================================
+   SMART FILTERS PANEL
+   ============================================ */
+.smart-filters-list {
+  display: flex; flex-direction: column; gap: 8px;
+}
+.smart-filter-item {
+  display: flex; align-items: center; gap: 10px; padding: 9px 12px;
+  background: var(--gradient-card); border: 1px solid var(--border-primary);
+  border-radius: var(--radius-md); transition: border-color var(--transition-fast);
+}
+.smart-filter-item:hover { border-color: var(--border-secondary); }
+.smart-filter-item__icon { font-size: 1.1rem; flex-shrink: 0; }
+.smart-filter-item__info { flex: 1; min-width: 0; }
+.smart-filter-item__name {
+  font-size: 0.76rem; font-weight: 600; color: var(--text-primary); line-height: 1.3;
+  display: flex; align-items: center; flex-wrap: wrap; gap: 4px;
+}
+.smart-filter-item__tag {
+  display: inline-flex; align-items: center;
+  font-size: 0.62rem; font-weight: 600; color: var(--accent-warning);
+  background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.3);
+  border-radius: var(--radius-full); padding: 1px 7px;
+  letter-spacing: 0.2px; line-height: 1.4;
+}
+.smart-filter-item__desc {
+  font-size: 0.62rem; color: var(--text-tertiary); margin-top: 1px; line-height: 1.3;
+}
+.smart-filter-item--active {
+  border-color: rgba(99, 102, 241, 0.35);
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.08) 0%, rgba(139, 92, 246, 0.04) 100%);
+}
+
+/* Global Reset Button */
+.global-reset-wrapper {
+  margin-bottom: 12px;
+}
+.btn-global-reset {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 14px;
+  border-radius: var(--radius-md);
+  border: 1px dashed rgba(99, 102, 241, 0.38);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  font-family: var(--font-family);
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  user-select: none;
+}
+.btn-global-reset:hover {
+  border-color: var(--accent-primary);
+  border-style: solid;
+  background: var(--bg-glass-hover);
+  box-shadow: 0 0 14px rgba(99, 102, 241, 0.25);
+  transform: translateY(-1px);
+}
+.btn-global-reset:active {
+  transform: translateY(0);
+}
+.btn-global-reset__left {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.btn-global-reset__icon {
+  font-size: 0.95rem;
+  display: inline-block;
+  transition: transform var(--transition-fast);
+}
+.btn-global-reset:hover .btn-global-reset__icon {
+  transform: rotate(-180deg);
+}
+.btn-global-reset__badge {
+  font-size: 0.62rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  background: rgba(99, 102, 241, 0.15);
+  border: 1px solid rgba(99, 102, 241, 0.3);
+  color: var(--accent-primary-light);
+  letter-spacing: 0.3px;
+}
+
+/* ============================================
+   BOOKMARK BUTTON & SAVED SCHEDULES
+   ============================================ */
+.btn-bookmark {
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px;
+  border-radius: var(--radius-md); border: 1px solid var(--border-secondary);
+  background: var(--bg-glass); color: var(--text-secondary); font-family: var(--font-family);
+  font-size: 0.75rem; font-weight: 600; cursor: pointer; transition: all var(--transition-fast);
+  user-select: none;
+}
+.btn-bookmark:hover {
+  border-color: var(--accent-warning); color: var(--accent-warning);
+  background: rgba(245, 158, 11, 0.08);
+}
+.btn-bookmark--saved {
+  border-color: rgba(245, 158, 11, 0.5); color: #fbbf24;
+  background: rgba(245, 158, 11, 0.12);
+}
+.btn-bookmark--saved:hover {
+  background: rgba(245, 158, 11, 0.18);
+}
+
+.saved-panel { margin-top: 20px; }
+.saved-panel__header-row {
+  display: flex; align-items: center; justify-content: space-between; cursor: pointer;
+  padding: 0 4px; user-select: none;
+}
+.saved-panel__toggle-icon {
+  font-size: 0.75rem; color: var(--text-tertiary); transition: transform var(--transition-fast);
+}
+.saved-panel__toggle-icon--open { transform: rotate(180deg); }
+.saved-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px;
+  margin-top: 12px; animation: fadeIn 0.2s ease-out;
+}
+.saved-card {
+  padding: 10px 12px; border-radius: var(--radius-md); border: 1px solid var(--border-primary);
+  background: var(--gradient-card); cursor: pointer; transition: all var(--transition-fast);
+  position: relative;
+}
+.saved-card:hover {
+  border-color: var(--accent-primary); transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(99, 102, 241, 0.15);
+}
+.saved-card__title {
+  font-size: 0.78rem; font-weight: 700; color: var(--accent-primary-light); margin-bottom: 4px;
+}
+.saved-card__stats {
+  font-size: 0.65rem; color: var(--text-tertiary); display: flex; gap: 8px; flex-wrap: wrap;
+}
+.saved-card__remove {
+  position: absolute; top: 6px; right: 6px; background: none; border: none;
+  color: var(--text-muted); font-size: 0.85rem; cursor: pointer; padding: 2px 4px;
+  border-radius: 4px; transition: all var(--transition-fast); line-height: 1;
+}
+.saved-card__remove:hover { color: var(--accent-danger); background: rgba(239, 68, 68, 0.12); }
+.saved-empty {
+  text-align: center; padding: 20px; color: var(--text-muted); font-size: 0.75rem;
+  font-style: italic;
+}
+
+/* ============================================
+   FOOTER SIGNATURE
+   ============================================ */
+.footer-signature {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 28px 16px 36px;
+  margin-top: 36px;
+  border-top: 1px solid var(--border-primary);
+  gap: 5px;
+}
+.footer-signature__brand {
+  font-size: 0.98rem;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.footer-signature__author {
+  font-size: 0.74rem;
+  color: var(--text-secondary);
+  opacity: 0.5;
+  letter-spacing: 0.8px;
+  font-weight: 400;
+}
+
+/* ============================================
+   UPLOAD AREA
+   ============================================ */
+.upload-area {
+  border: 2px dashed var(--border-secondary); border-radius: var(--radius-md);
+  padding: 28px 16px; text-align: center; cursor: pointer;
+  transition: all var(--transition-fast); position: relative;
+}
+.upload-area.dragover { border-color: var(--accent-primary); background: rgba(99, 102, 241, 0.08); }
+.upload-area__icon { font-size: 2rem; margin-bottom: 8px; opacity: 0.5; }
+.upload-area__text { font-size: 0.8rem; color: var(--text-secondary); }
+.upload-area input[type="file"] {
+  position: absolute; inset: 0; opacity: 0; cursor: pointer;
+}
+
+/* ============================================
+   SELECTION TAGS & INTERACTIVE TRIGGERS
+   ============================================ */
+.sel-tags-wrapper {
+  margin-top: 16px;
+  padding: 12px 14px;
+  background: var(--bg-glass);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-primary);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.sel-tags-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.sel-tags-header__left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.sel-tags-header__title {
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+  font-weight: 700;
+}
+.sel-tags-header__hint {
+  font-size: 0.68rem;
+  color: var(--text-tertiary);
+}
+.btn-open-section-modal {
+  background: rgba(99, 102, 241, 0.12);
+  border: 1px solid rgba(99, 102, 241, 0.35);
+  color: var(--accent-primary-light);
+  padding: 5px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: all var(--transition-fast);
+}
+.btn-open-section-modal:hover {
+  background: var(--accent-primary);
+  color: white;
+  box-shadow: 0 2px 10px rgba(99, 102, 241, 0.35);
+}
+.sel-tag--clickable {
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  border: 1px solid rgba(99, 102, 241, 0.25);
+  background: rgba(99, 102, 241, 0.08);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: var(--radius-full);
+  font-family: inherit;
+  font-size: 0.71rem;
+  color: var(--text-secondary);
+}
+.sel-tag--clickable:hover {
+  border-color: var(--accent-primary);
+  background: rgba(99, 102, 241, 0.2);
+  color: var(--text-primary);
+  transform: translateY(-1px);
+}
+.sel-tag__action {
+  font-size: 0.75rem;
+  color: var(--accent-primary-light);
+  font-weight: bold;
+}
+.course-block__alt-badge {
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+.course-block__alt-badge:hover {
+  transform: scale(1.04);
+  background: rgba(245, 158, 11, 0.35);
+  border-color: rgba(245, 158, 11, 0.6);
+}
+.popover-card__btn-manage-sections {
+  width: 100%;
+  margin-top: 10px;
+  padding: 7px 12px;
+  background: var(--gradient-primary);
+  border: none;
+  border-radius: var(--radius-sm);
+  color: white;
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all var(--transition-fast);
+}
+.popover-card__btn-manage-sections:hover {
+  opacity: 0.92;
+  transform: translateY(-1px);
+}
+
+/* ============================================
+   MANUEL ŞUBE SEÇİM MODALI (KONTENJAN YÖNETİMİ)
+   ============================================ */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: modalFadeIn 0.2s ease-out;
+}
+@keyframes modalFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.modal-dialog {
+  background: var(--bg-card-solid);
+  border: 1px solid var(--border-secondary);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  width: 100%;
+  max-width: 680px;
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: modalSlideUp 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes modalSlideUp {
+  from { opacity: 0; transform: translateY(18px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.modal-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border-primary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--bg-glass);
+}
+.modal-header__title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.modal-header__title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.modal-header__subtitle {
+  font-size: 0.74rem;
+  color: var(--accent-primary-light);
+  font-weight: 500;
+}
+.modal-close-btn {
+  background: none;
+  border: none;
+  color: var(--text-tertiary);
+  font-size: 1.4rem;
+  cursor: pointer;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  transition: all var(--transition-fast);
+}
+.modal-close-btn:hover {
+  color: var(--text-primary);
+  background: var(--bg-glass-hover);
+}
+.modal-course-tabs {
+  display: flex;
+  gap: 6px;
+  padding: 10px 18px;
+  background: rgba(0, 0, 0, 0.18);
+  border-bottom: 1px solid var(--border-primary);
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.modal-course-tab {
+  background: var(--bg-glass);
+  border: 1px solid var(--border-primary);
+  color: var(--text-secondary);
+  padding: 5px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all var(--transition-fast);
+}
+.modal-course-tab:hover {
+  background: var(--bg-glass-hover);
+  color: var(--text-primary);
+}
+.modal-course-tab--active {
+  background: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: white;
+  box-shadow: 0 2px 8px rgba(99, 102, 241, 0.35);
+}
+.modal-comp-tabs {
+  display: flex;
+  gap: 8px;
+  padding: 8px 18px;
+  background: rgba(0, 0, 0, 0.1);
+  border-bottom: 1px solid var(--border-primary);
+}
+.modal-comp-tab {
+  background: none;
+  border: 1px solid transparent;
+  color: var(--text-tertiary);
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+.modal-comp-tab--active {
+  color: var(--accent-primary-light);
+  border-color: rgba(99, 102, 241, 0.35);
+  background: rgba(99, 102, 241, 0.1);
+}
+.modal-body {
+  padding: 16px 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 520px;
+}
+.modal-conflict-banner {
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  background: rgba(239, 68, 68, 0.14);
+  border: 1px solid rgba(239, 68, 68, 0.45);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  animation: modalFadeIn 0.2s ease-out;
+}
+.modal-conflict-banner__text {
+  font-size: 0.78rem;
+  color: #fecaca;
+  line-height: 1.45;
+  font-weight: 500;
+}
+.modal-conflict-banner__actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+.btn-conflict-confirm {
+  background: var(--accent-danger);
+  color: white;
+  border: none;
+  padding: 6px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+.btn-conflict-confirm:hover {
+  background: #dc2626;
+  box-shadow: 0 2px 10px rgba(220, 38, 38, 0.4);
+}
+.btn-conflict-cancel {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-primary);
+  border: none;
+  padding: 6px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+.btn-conflict-cancel:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+.section-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-md);
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  transition: all var(--transition-fast);
+}
+.section-card:hover {
+  border-color: var(--border-secondary);
+  background: var(--bg-glass-hover);
+}
+.section-card--current {
+  border-color: rgba(99, 102, 241, 0.5);
+  background: rgba(99, 102, 241, 0.08);
+}
+.section-card--conflict {
+  border-color: rgba(239, 68, 68, 0.35);
+}
+.section-card__info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.section-card__top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.section-card__num {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+.section-badge {
+  font-size: 0.65rem;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  font-weight: 600;
+}
+.section-badge--current {
+  background: rgba(99, 102, 241, 0.2);
+  color: var(--accent-primary-light);
+  border: 1px solid rgba(99, 102, 241, 0.4);
+}
+.section-badge--available {
+  background: rgba(16, 185, 129, 0.15);
+  color: var(--accent-success);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+}
+.section-badge--conflict {
+  background: rgba(239, 68, 68, 0.18);
+  color: #fca5a5;
+  border: 1px solid rgba(239, 68, 68, 0.4);
+}
+.section-card__meta {
+  font-size: 0.74rem;
+  color: var(--text-secondary);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.section-card__slots {
+  font-size: 0.71rem;
+  color: var(--text-tertiary);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.btn-select-section {
+  padding: 8px 15px;
+  border-radius: var(--radius-sm);
+  border: none;
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all var(--transition-fast);
+  background: var(--accent-primary);
+  color: white;
+}
+.btn-select-section:hover {
+  background: var(--accent-primary-light);
+  transform: translateY(-1px);
+  box-shadow: 0 3px 12px rgba(99, 102, 241, 0.4);
+}
+.btn-select-section--current {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-tertiary);
+  cursor: default;
+  transform: none !important;
+  box-shadow: none !important;
+}
+.btn-select-section--conflict {
+  background: rgba(239, 68, 68, 0.22);
+  border: 1px solid rgba(239, 68, 68, 0.55);
+  color: #fca5a5;
+  font-weight: 700;
+}
+.btn-select-section--conflict:hover {
+  background: var(--accent-danger);
+  color: white;
+  border-color: var(--accent-danger);
+  box-shadow: 0 3px 14px rgba(239, 68, 68, 0.45);
+  transform: translateY(-1px);
+}
+
+/* ============================================
+   SECOND CONFIRMATION MODAL (ÇAKIŞMA ONAYI)
+   ============================================ */
+.confirm-modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.78);
+  backdrop-filter: blur(5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  animation: modalFadeIn 0.18s ease-out;
+}
+.confirm-modal-dialog {
+  background: var(--bg-card-solid);
+  border: 1px solid rgba(239, 68, 68, 0.45);
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.05);
+  border-radius: var(--radius-lg);
+  width: 92%;
+  max-width: 460px;
+  padding: 24px;
+  animation: modalSlideUp 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.confirm-modal-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.confirm-modal-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(239, 68, 68, 0.16);
+  border: 1px solid rgba(239, 68, 68, 0.38);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  flex-shrink: 0;
+}
+.confirm-modal-title {
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.3;
+}
+.confirm-modal-desc {
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+.confirm-modal-info-box {
+  background: rgba(239, 68, 68, 0.08);
+  border: 1px dashed rgba(239, 68, 68, 0.35);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  font-size: 0.76rem;
+  color: #fca5a5;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.confirm-modal-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 6px;
+}
+.btn-confirm-cancel {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--border-primary);
+  color: var(--text-primary);
+  padding: 8px 18px;
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+.btn-confirm-cancel:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: var(--border-secondary);
+}
+.btn-confirm-proceed {
+  background: var(--accent-danger);
+  border: none;
+  color: white;
+  padding: 8px 20px;
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(239, 68, 68, 0.35);
+  transition: all var(--transition-fast);
+}
+.btn-confirm-proceed:hover {
+  background: #dc2626;
+  box-shadow: 0 6px 20px rgba(220, 38, 38, 0.5);
+  transform: translateY(-1px);
+}
+
+
+/* Custom Schedule Indicator Banner */
+.custom-schedule-banner {
+  padding: 10px 16px;
+  border-radius: var(--radius-md);
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.custom-schedule-banner__text {
+  font-size: 0.76rem;
+  color: #fde68a;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.btn-reset-custom {
+  background: rgba(245, 158, 11, 0.2);
+  border: 1px solid rgba(245, 158, 11, 0.4);
+  color: #fef08a;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  font-size: 0.7rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+.btn-reset-custom:hover {
+  background: var(--accent-warning);
+  color: #111;
+}
+
+/* ============================================
+   UYGULAMA İÇİ ASİSTAN / CHATBOT WIDGET
+   ============================================ */
+.chat-fab-container {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 1500;
+}
+.chat-fab-btn {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  border: none;
+  background: var(--gradient-primary);
+  color: white;
+  font-size: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 8px 30px rgba(99, 102, 241, 0.5);
+  transition: all var(--transition-base);
+  position: relative;
+}
+.chat-fab-btn:hover {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 12px 38px rgba(99, 102, 241, 0.65);
+}
+.chat-fab-pulse {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid var(--accent-primary);
+  opacity: 0;
+  animation: fabPulse 2.5s infinite;
+  pointer-events: none;
+}
+@keyframes fabPulse {
+  0% { transform: scale(0.95); opacity: 0.8; }
+  100% { transform: scale(1.3); opacity: 0; }
+}
+.chat-window {
+  position: fixed;
+  bottom: 94px;
+  right: 24px;
+  width: 390px;
+  max-width: calc(100vw - 32px);
+  height: 550px;
+  max-height: calc(100vh - 120px);
+  background: var(--bg-card-solid);
+  border: 1px solid var(--border-secondary);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 1500;
+  animation: chatWindowPop 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes chatWindowPop {
+  from { opacity: 0; transform: translateY(20px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.chat-header {
+  padding: 12px 16px;
+  background: var(--bg-popover);
+  border-bottom: 1px solid var(--border-primary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.chat-header__info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.chat-header__avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--gradient-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  box-shadow: 0 2px 8px rgba(99, 102, 241, 0.35);
+}
+.chat-header__title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.chat-header__status {
+  font-size: 0.65rem;
+  color: var(--accent-success);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.chat-header__status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-success);
+  display: inline-block;
+}
+.chat-header__actions {
+  display: flex;
+  gap: 4px;
+}
+.chat-header__btn {
+  background: none;
+  border: none;
+  color: var(--text-tertiary);
+  font-size: 0.85rem;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-fast);
+}
+.chat-header__btn:hover {
+  color: var(--text-primary);
+  background: var(--bg-glass-hover);
+}
+.chat-suggestions {
+  padding: 8px 12px;
+  background: rgba(0, 0, 0, 0.2);
+  border-bottom: 1px solid var(--border-primary);
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.chat-suggestions::-webkit-scrollbar { display: none; }
+.chat-chip {
+  background: var(--bg-glass);
+  border: 1px solid var(--border-primary);
+  color: var(--text-secondary);
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  font-size: 0.66rem;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+.chat-chip:hover {
+  background: rgba(99, 102, 241, 0.15);
+  border-color: var(--accent-primary);
+  color: var(--accent-primary-light);
+  transform: translateY(-1px);
+}
+.chat-messages {
+  flex: 1;
+  padding: 14px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  scrollbar-width: thin;
+}
+.chat-message {
+  display: flex;
+  flex-direction: column;
+  max-width: 86%;
+  animation: modalFadeIn 0.2s ease-out;
+}
+.chat-message--bot {
+  align-self: flex-start;
+}
+.chat-message--user {
+  align-self: flex-end;
+}
+.chat-bubble {
+  padding: 10px 14px;
+  border-radius: 14px;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.chat-message--bot .chat-bubble {
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-primary);
+  border-bottom-left-radius: 4px;
+}
+.chat-message--user .chat-bubble {
+  background: var(--gradient-primary);
+  color: white;
+  border-bottom-right-radius: 4px;
+  box-shadow: 0 2px 10px rgba(99, 102, 241, 0.3);
+}
+.chat-time {
+  font-size: 0.6rem;
+  color: var(--text-tertiary);
+  margin-top: 3px;
+  align-self: flex-end;
+}
+.chat-input-area {
+  padding: 10px 14px;
+  border-top: 1px solid var(--border-primary);
+  background: var(--bg-glass);
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.chat-input {
+  flex: 1;
+  background: var(--input-bg);
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-full);
+  padding: 9px 16px;
+  font-size: 0.78rem;
+  color: var(--text-primary);
+  font-family: inherit;
+  outline: none;
+  transition: border-color var(--transition-fast);
+}
+.chat-input:focus {
+  border-color: var(--accent-primary);
+}
+.chat-send-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: var(--accent-primary);
+  color: white;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  transition: all var(--transition-fast);
+  flex-shrink: 0;
+}
+.chat-send-btn:hover {
+  background: var(--accent-primary-light);
+  transform: scale(1.05);
+}
+.chat-send-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Print Styles */
+@media print {
+  body { background: white !important; color: black !important; }
+  body::before, .header, .header-enhanced, .sidebar, .pagination-bar, .stats-grid, .score-bar, .popover-card, .btn-export-main, .toast-container, .footer-signature, .saved-panel { display: none !important; }
+  .app { max-width: 100% !important; padding: 0 !important; }
+  .panel { border: none !important; box-shadow: none !important; background: white !important; }
+  .schedule-container { border: 1px solid #ccc !important; }
+  .schedule-table th { background: #f0f0f0 !important; color: #333 !important; }
+  .course-block { border: 1px solid #999 !important; color: #111 !important; background: #eee !important; box-shadow: none !important; }
+}
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script>
+// ============================================================
+// ENGINE & DATA
+// ============================================================
+const DAYS = ['Pazartesi','Salı','Çarşamba','Perşembe','Cuma'];
+const DAY_SHORT = {Pazartesi:'Pzt',Salı:'Sal',Çarşamba:'Çar',Perşembe:'Per',Cuma:'Cum'};
+const TIME_SLOTS = ['08:30','09:30','10:30','11:30','12:30','13:30','14:30','15:30','16:30','17:30','18:30','19:30'];
+const SLOT_LABELS = ['08:30-09:20','09:30-10:20','10:30-11:20','11:30-12:20','12:30-13:20','13:30-14:20','14:30-15:20','15:30-16:20','16:30-17:20','17:30-18:20','18:30-19:20','19:30-20:20'];
+
+function timeToMinutes(t){ const [h,m] = t.split(':').map(Number); return h*60+m; }
+function getSlotIndex(t){ return TIME_SLOTS.indexOf(t); }
+function getSlotSpan(s,e){ return Math.ceil((timeToMinutes(e) - timeToMinutes(s))/60); }
+function doTimesOverlap(a,b){
+  if(a.day !== b.day) return false;
+  const s1 = timeToMinutes(a.start), e1 = timeToMinutes(a.end);
+  const s2 = timeToMinutes(b.start), e2 = timeToMinutes(b.end);
+  return !(e1 <= s2 || e2 <= s1);
+}
+function hasConflict(existing, newSlots){
+  for(const e of existing) {
+    for(const n of newSlots) {
+      if(doTimesOverlap(e, n)) return true;
+    }
+  }
+  return false;
+}
+
+function getSlotSignature(slots) {
+  return slots.map(s => `${s.day}:${s.start}-${s.end}`).sort().join('|');
+}
+
+function buildDecisionUnits(courses, instructorFilters = {}, lockedSections = {}) {
+  const units = [];
+  for (const c of courses) {
+    const allowedInstructors = instructorFilters[c.code] || null;
+
+    if (c.type === 'common') {
+      const lockedSec = lockedSections[c.code];
+      const sectionMap = {};
+      for (const comp of c.components) {
+        for (const sec of comp.sections) {
+          if (lockedSec !== undefined && sec.section !== lockedSec) continue;
+          if (lockedSec === undefined && allowedInstructors && !allowedInstructors.includes(sec.instructor)) continue;
+          if (!sectionMap[sec.section]) {
+            sectionMap[sec.section] = {
+              section: sec.section,
+              instructor: sec.instructor || '',
+              room: sec.room || '',
+              slots: []
+            };
+          }
+          sectionMap[sec.section].slots.push(...sec.slots.map(s => ({
+            ...s,
+            courseCode: c.code,
+            courseName: c.name,
+            component: comp.component,
+            sectionNum: sec.section,
+            instructor: sec.instructor || '',
+            room: sec.room || ''
+          })));
+        }
+      }
+
+      const signatureMap = {};
+      for (const sec of Object.values(sectionMap)) {
+        const sig = getSlotSignature(sec.slots);
+        if (!signatureMap[sig]) {
+          signatureMap[sig] = { section: sec.section, sections: [sec], slots: sec.slots };
+        } else {
+          signatureMap[sig].sections.push(sec);
+        }
+      }
+
+      const options = Object.values(signatureMap).map(grp => {
+        const altSections = grp.sections.map(s => ({ section: s.section, instructor: s.instructor, room: s.room }));
+        const enhancedSlots = grp.slots.map(sl => ({
+          ...sl,
+          hasAlternative: grp.sections.length > 1,
+          allSections: altSections,
+          primarySection: grp.section
+        }));
+        return { section: grp.section, hasAlternative: grp.sections.length > 1, allSections: altSections, slots: enhancedSlots };
+      });
+
+      if (options.length > 0) {
+        units.push({ id: c.code, courseCode: c.code, courseName: c.name, type: 'common', options });
+      }
+    } else {
+      for (const comp of c.components) {
+        const unitId = `${c.code}_${comp.component}`;
+        const lockedSec = lockedSections[unitId];
+
+        const filteredSections = comp.sections.filter(sec => {
+          if (lockedSec !== undefined) return sec.section === lockedSec;
+          if (allowedInstructors && !allowedInstructors.includes(sec.instructor)) return false;
+          return true;
+        });
+
+        const signatureMap = {};
+        for (const sec of filteredSections) {
+          const sig = getSlotSignature(sec.slots);
+          if (!signatureMap[sig]) {
+            signatureMap[sig] = { section: sec.section, sections: [sec], slots: sec.slots };
+          } else {
+            signatureMap[sig].sections.push(sec);
+          }
+        }
+
+        const options = Object.values(signatureMap).map(grp => {
+          const altSections = grp.sections.map(s => ({ section: s.section, instructor: s.instructor, room: s.room }));
+          const enhancedSlots = grp.slots.map(s => ({
+            ...s,
+            courseCode: c.code,
+            courseName: c.name,
+            component: comp.component,
+            sectionNum: grp.section,
+            instructor: grp.sections[0].instructor || '',
+            room: grp.sections[0].room || '',
+            hasAlternative: grp.sections.length > 1,
+            allSections: altSections,
+            primarySection: grp.section
+          }));
+          return { section: grp.section, hasAlternative: grp.sections.length > 1, allSections: altSections, slots: enhancedSlots };
+        });
+
+        if (options.length > 0) {
+          units.push({
+            id: unitId,
+            courseCode: c.code,
+            courseName: c.name,
+            type: 'departmental',
+            component: comp.component,
+            options
+          });
+        }
+      }
+    }
+  }
+  return units;
+}
+
+function generateSchedules(courses, freeDays = [], instructorFilters = {}, maxResults = 500, lockedSections = {}, previousSelections = []) {
+  const units = buildDecisionUnits(courses, instructorFilters, lockedSections);
+  const totalExpectedUnits = courses.reduce((acc, c) => acc + (c.type === 'common' ? 1 : c.components.length), 0);
+  if (units.length < totalExpectedUnits) return [];
+
+  const results = [];
+  function bt(ui, currentSlots, currentSelections) {
+    if (results.length >= maxResults) return;
+    if (ui === units.length) {
+      results.push({
+        selections: [...currentSelections],
+        slots: [...currentSlots],
+        score: calcScore(currentSlots)
+      });
+      return;
+    }
+    const u = units[ui];
+    for (const opt of u.options) {
+      if (freeDays.length > 0 && opt.slots.some(s => freeDays.includes(s.day))) continue;
+      if (hasConflict(currentSlots, opt.slots)) continue;
+
+      currentSelections.push({
+        unitId: u.id,
+        courseCode: u.courseCode,
+        courseName: u.courseName,
+        component: u.component || 'all',
+        section: opt.section,
+        hasAlternative: opt.hasAlternative,
+        allSections: opt.allSections,
+        slots: opt.slots
+      });
+      currentSlots.push(...opt.slots);
+
+      bt(ui + 1, currentSlots, currentSelections);
+
+      currentSelections.pop();
+      currentSlots.splice(currentSlots.length - opt.slots.length, opt.slots.length);
+    }
+  }
+
+  bt(0, [], []);
+
+  // Sort: prioritize keeping previous selections when possible, then compactness score
+  results.sort((a, b) => {
+    if (previousSelections && previousSelections.length > 0) {
+      let aMatches = 0;
+      let bMatches = 0;
+      for (const p of previousSelections) {
+        if (a.selections.some(s => s.courseCode === p.courseCode && s.component === p.component && s.section === p.section)) {
+          aMatches++;
+        }
+        if (b.selections.some(s => s.courseCode === p.courseCode && s.component === p.component && s.section === p.section)) {
+          bMatches++;
+        }
+      }
+      if (bMatches !== aMatches) {
+        return bMatches - aMatches;
+      }
+    }
+    return a.score.totalGap - b.score.totalGap;
+  });
+
+  return results;
+}
+
+function calcScore(slots) {
+  const isOnlineSlot = (s) => s.courseCode === 'TAR101' || s.isOnline || s.room === 'UZAKTAN' || s.room === 'ONLINE';
+  const ds = {};
+  for (const s of slots) { if (!ds[s.day]) ds[s.day] = []; ds[s.day].push(s); }
+  let tg = 0, ad = 0, th = 0, mg = 0, maxBlockGap = 0;
+  for (const d of DAYS) {
+    const sl = ds[d]; if (!sl || !sl.length) continue;
+    // Ders yükü hesaplaması tüm ders saatlerini kapsar
+    for (const s of sl) th += (timeToMinutes(s.end) - timeToMinutes(s.start)) / 60;
+
+    // Hariç Tutulacak Kural: Asenkron/uzaktan yürütülen TAR101 (veya online etiketli) dersleri gün içi boşluk hesaplamasına kesinlikle dahil edilmesin.
+    const f2fSlots = sl.filter(s => !isOnlineSlot(s));
+    if (!f2fSlots.length) continue;
+
+    ad++;
+    const sorted = [...f2fSlots].sort((a, b) => timeToMinutes(a.start) - timeToMinutes(b.start));
+    let dg = 0;
+    for (let i = 1; i < sorted.length; i++) {
+      const g = timeToMinutes(sorted[i].start) - timeToMinutes(sorted[i-1].end);
+      if (g > 0) {
+        dg += g;
+        // Yüz Yüze Blok İnceleme:
+        // <= 20 dk: bitişik bloklar (0 blok ara)
+        // 21-85 dk: en fazla 1 ders bloğu boşluk (~50-70 dk)
+        // 86-135 dk: 2 ders bloğu boşluk (yaklaşık 2 saat / 100-120 dk)
+        // > 135 dk: 2 ders bloğundan fazla (3 blok veya daha uzun)
+        let blocks = 0;
+        if (g > 20 && g <= 85) blocks = 1;
+        else if (g > 85 && g <= 135) blocks = 2;
+        else if (g > 135) blocks = 3;
+        if (blocks > maxBlockGap) {
+          maxBlockGap = blocks;
+        }
+      }
+    }
+    tg += dg;
+    mg = Math.max(mg, dg);
+  }
+
+  // Rozet skorlama mantığı revizyonu:
+  // - 2 ders bloğundan fazla (3 blok veya daha uzun) boşluk: "Kötü" (kırmızı ton)
+  // - 2 ders bloğu (~100-120 dk) boşluk: "Orta" (sarı ton)
+  // - Bitişik veya en fazla 1 ders bloğu boşluk: "İyi" (yeşil ton)
+  let badge = 'İyi';
+  let badgeClass = 'good';
+  if (maxBlockGap > 2) {
+    badge = 'Kötü';
+    badgeClass = 'poor';
+  } else if (maxBlockGap === 2) {
+    badge = 'Orta';
+    badgeClass = 'fair';
+  } else {
+    badge = 'İyi';
+    badgeClass = 'good';
+  }
+
+  return {
+    totalGap: tg,
+    activeDays: ad,
+    totalHours: Math.round(th * 10) / 10,
+    maxDailyGap: mg,
+    avgGapPerDay: ad > 0 ? Math.round(tg / ad) : 0,
+    maxBlockGap,
+    compactnessBadge: badge,
+    compactnessClass: badgeClass
+  };
+}
+
+function extractInstructorsByCourse(courses) {
+  const map = {};
+  for (const c of courses) {
+    const instSet = new Set();
+    const instSections = {};
+    for (const comp of c.components) {
+      for (const sec of comp.sections) {
+        if (sec.instructor) {
+          instSet.add(sec.instructor);
+          if (!instSections[sec.instructor]) instSections[sec.instructor] = [];
+          const label = `${comp.component === 'lab' ? 'Lab ' : ''}Ş.${sec.section}`;
+          if (!instSections[sec.instructor].includes(label)) instSections[sec.instructor].push(label);
+        }
+      }
+    }
+    map[c.code] = Array.from(instSet).map(name => ({ name, sections: instSections[name] || [] }));
+  }
+  return map;
+}
+
+const DEFAULT_DATA = { courses: [
+{ code:"BM101", name:"Bilgisayar Programlama", type:"departmental", components:[
+  { component:"theory", sections:[
+    { section:1, instructor:"Dr. Öğr. Üyesi Hüseyin Temuçin", room:"MÜH-BİL-402", slots:[{day:"Perşembe",start:"14:30",end:"16:20"}] },
+    { section:2, instructor:"Dr. Öğr. Üyesi Hüseyin Temuçin", room:"MÜH-BİL-416", slots:[{day:"Perşembe",start:"12:30",end:"14:20"}] }
+  ]},
+  { component:"lab", sections:[
+    { section:1, instructor:"Arş. Gör. Kevser Özdem Karaca", room:"MÜH-BİL-400", slots:[{day:"Pazartesi",start:"10:30",end:"12:20"}] },
+    { section:2, instructor:"Arş. Gör. Kevser Özdem Karaca", room:"MÜH-BİL-400", slots:[{day:"Pazartesi",start:"13:30",end:"15:20"}] }
+  ]}
+]},
+{ code:"BM103", name:"Bilg. Müh. Temelleri", type:"departmental", components:[
+  { component:"theory", sections:[
+    { section:1, instructor:"Doç. Dr. Feyza Yıldırım Okay", room:"402", slots:[{day:"Çarşamba",start:"10:30",end:"13:20"}] }
+  ]}
+]},
+{ code:"MAT199", name:"Lineer Cebir", type:"common", components:[
+  { component:"theory", sections:[
+    { section:1, instructor:"Prof. Dr. Şerife Büyükköse", room:"418", slots:[{day:"Salı",start:"09:30",end:"12:20"}] },
+    { section:2, instructor:"Prof. Dr. Şerife Büyükköse", room:"418", slots:[{day:"Salı",start:"13:30",end:"16:20"}] }
+  ]}
+]},
+{ code:"FIZ103", name:"Fizik I", type:"common", components:[
+  { component:"theory", sections:[
+    { section:1, instructor:"Doç. Dr. Esra Erbilen Tanrıkulu", room:"119", slots:[{day:"Pazartesi",start:"13:30",end:"15:20"},{day:"Çarşamba",start:"08:30",end:"10:20"}] },
+    { section:2, instructor:"Doç. Dr. Hilal Küçük", room:"117", slots:[{day:"Pazartesi",start:"13:30",end:"15:20"},{day:"Çarşamba",start:"08:30",end:"10:20"}] },
+    { section:3, instructor:"Doç. Dr. Esra Erbilen Tanrıkulu", room:"119", slots:[{day:"Pazartesi",start:"15:30",end:"17:20"},{day:"Çarşamba",start:"10:30",end:"12:20"}] },
+    { section:4, instructor:"Doç. Dr. Hilal Küçük", room:"117", slots:[{day:"Pazartesi",start:"15:30",end:"17:20"},{day:"Çarşamba",start:"10:30",end:"12:20"}] },
+    { section:5, instructor:"Prof. Dr. Yunus Özen", room:"119", slots:[{day:"Salı",start:"08:30",end:"10:20"},{day:"Perşembe",start:"13:30",end:"15:20"}] },
+    { section:6, instructor:"Dr. Öğr. Üyesi Kıvanç Uyanık", room:"117", slots:[{day:"Salı",start:"08:30",end:"10:20"},{day:"Perşembe",start:"13:30",end:"15:20"}] },
+    { section:7, instructor:"Prof. Dr. Yunus Özen", room:"119", slots:[{day:"Salı",start:"10:30",end:"12:20"},{day:"Perşembe",start:"15:30",end:"17:20"}] },
+    { section:8, instructor:"Dr. Öğr. Üyesi Kıvanç Uyanık", room:"117", slots:[{day:"Salı",start:"10:30",end:"12:20"},{day:"Perşembe",start:"15:30",end:"17:20"}] },
+    { section:9, instructor:"Doç. Dr. Ali Emre Genç", room:"117", slots:[{day:"Çarşamba",start:"13:30",end:"15:20"},{day:"Cuma",start:"08:30",end:"10:20"}] },
+    { section:10, instructor:"Doç. Dr. Aycan Özkan", room:"119", slots:[{day:"Salı",start:"13:30",end:"15:20"},{day:"Perşembe",start:"08:30",end:"10:20"}] },
+    { section:11, instructor:"Doç. Dr. Ali Emre Genç", room:"117", slots:[{day:"Çarşamba",start:"15:30",end:"17:20"},{day:"Cuma",start:"10:30",end:"12:20"}] },
+    { section:12, instructor:"Doç. Dr. Aycan Özkan", room:"119", slots:[{day:"Salı",start:"15:30",end:"17:20"},{day:"Perşembe",start:"10:30",end:"12:20"}] },
+    { section:13, instructor:"Doç. Dr. Aycan Özkan", room:"224", slots:[{day:"Çarşamba",start:"08:30",end:"10:20"},{day:"Cuma",start:"13:30",end:"15:20"}] },
+    { section:14, instructor:"Doç. Dr. Aycan Özkan", room:"224", slots:[{day:"Çarşamba",start:"10:30",end:"12:20"},{day:"Cuma",start:"15:30",end:"17:20"}] },
+    { section:15, instructor:"Dr. Öğr. Üyesi Mahmut Bucurgat", room:"119", slots:[{day:"Çarşamba",start:"13:30",end:"15:20"},{day:"Cuma",start:"08:30",end:"10:20"}] },
+    { section:16, instructor:"Dr. Öğr. Üyesi Mahmut Bucurgat", room:"119", slots:[{day:"Çarşamba",start:"15:30",end:"17:20"},{day:"Cuma",start:"10:30",end:"12:20"}] }
+  ]}
+]},
+{ code:"MATH101", name:"Mathematics I", type:"common", components:[
+  { component:"theory", sections:[
+    { section:1, instructor:"Arş. Gör. Dr. Rümeysa Sacide Altınkaya", room:"122", slots:[{day:"Pazartesi",start:"10:30",end:"12:20"},{day:"Çarşamba",start:"10:30",end:"12:20"}] },
+    { section:2, instructor:"Doç. Dr. Anıl Altınkaya", room:"410", slots:[{day:"Pazartesi",start:"10:30",end:"12:20"},{day:"Çarşamba",start:"13:30",end:"15:20"}] },
+    { section:3, instructor:"Arş. Gör. Dr. Rümeysa Sacide Altınkaya", room:"122", slots:[{day:"Pazartesi",start:"13:30",end:"15:20"},{day:"Çarşamba",start:"15:30",end:"17:20"}] },
+    { section:4, instructor:"Doç. Dr. Anıl Altınkaya", room:"410", slots:[{day:"Pazartesi",start:"13:30",end:"15:20"},{day:"Çarşamba",start:"15:30",end:"17:20"}] },
+    { section:5, instructor:"Arş. Gör. Dr. Rümeysa Sacide Altınkaya", room:"122", slots:[{day:"Pazartesi",start:"15:30",end:"17:20"},{day:"Çarşamba",start:"13:30",end:"15:20"}] },
+    { section:6, instructor:"Dr. Öğr. Üyesi Çetin Cemal Özeken", room:"122", slots:[{day:"Salı",start:"08:30",end:"10:20"},{day:"Perşembe",start:"13:30",end:"15:20"}] },
+    { section:7, instructor:"Dr. Öğr. Üyesi Sezin Çit", room:"410", slots:[{day:"Salı",start:"08:30",end:"10:20"},{day:"Perşembe",start:"13:30",end:"15:20"}] },
+    { section:8, instructor:"Dr. Öğr. Üyesi Çetin Cemal Özeken", room:"122", slots:[{day:"Salı",start:"10:30",end:"12:20"},{day:"Perşembe",start:"10:30",end:"12:20"}] },
+    { section:9, instructor:"Dr. Öğr. Üyesi Sezin Çit", room:"410", slots:[{day:"Salı",start:"10:30",end:"12:20"},{day:"Perşembe",start:"15:30",end:"17:20"}] },
+    { section:10, instructor:"Dr. Öğr. Üyesi Çetin Cemal Özeken", room:"122", slots:[{day:"Salı",start:"13:30",end:"15:20"},{day:"Perşembe",start:"08:30",end:"10:20"}] },
+    { section:11, instructor:"Doç. Mustafa Aslantaş", room:"410", slots:[{day:"Salı",start:"13:30",end:"15:20"},{day:"Perşembe",start:"08:30",end:"10:20"}] },
+    { section:12, instructor:"Arş. Gör. Dr. Bilge Zehra Sergi Yılmaz", room:"115", slots:[{day:"Salı",start:"13:30",end:"15:20"},{day:"Cuma",start:"13:30",end:"15:20"}] },
+    { section:13, instructor:"Doç. Mustafa Aslantaş", room:"410", slots:[{day:"Salı",start:"15:30",end:"17:20"},{day:"Perşembe",start:"10:30",end:"12:20"}] },
+    { section:14, instructor:"Dr. Öğr. Üyesi Emre Sevgi", room:"410", slots:[{day:"Çarşamba",start:"10:30",end:"12:20"},{day:"Cuma",start:"13:30",end:"15:20"}] },
+    { section:15, instructor:"Dr. Öğr. Üyesi Emre Sevgi", room:"209", slots:[{day:"Çarşamba",start:"13:30",end:"15:20"},{day:"Cuma",start:"10:30",end:"12:20"}] }
+  ]}
+]},
+{ code:"ENG103", name:"English I", type:"common", components:[
+  { component:"theory", sections:[
+    { section:1, instructor:"Öğr. Gör. Aslı Islıkaye", room:"117", slots:[{day:"Pazartesi",start:"09:30",end:"12:20"}] },
+    { section:2, instructor:"Öğr. Gör. Mehmet Değirmenci", room:"210", slots:[{day:"Pazartesi",start:"09:30",end:"12:20"}] },
+    { section:3, instructor:"Öğr. Gör. Aslı Islıkaye", room:"211", slots:[{day:"Pazartesi",start:"13:30",end:"16:20"}] },
+    { section:4, instructor:"Öğr. Gör. Mehmet Değirmenci", room:"210", slots:[{day:"Pazartesi",start:"13:30",end:"16:20"}] },
+    { section:5, instructor:"Öğr. Gör. Aslı Islıkaye", room:"224", slots:[{day:"Salı",start:"09:30",end:"12:20"}] },
+    { section:6, instructor:"Öğr. Gör. Mehmet Değirmenci", room:"210", slots:[{day:"Salı",start:"09:30",end:"12:20"}] },
+    { section:7, instructor:"Öğr. Gör. Aslı Islıkaye", room:"224", slots:[{day:"Salı",start:"13:30",end:"16:20"}] },
+    { section:8, instructor:"Öğr. Gör. Mehmet Değirmenci", room:"210", slots:[{day:"Salı",start:"13:30",end:"16:20"}] },
+    { section:9, instructor:"Öğr. Gör. Aslı Islıkaye", room:"224", slots:[{day:"Çarşamba",start:"13:30",end:"16:20"}] },
+    { section:10, instructor:"Öğr. Gör. Mehmet Değirmenci", room:"210", slots:[{day:"Çarşamba",start:"13:30",end:"16:20"}] },
+    { section:11, instructor:"Öğr. Gör. Aslı Islıkaye", room:"224", slots:[{day:"Perşembe",start:"09:30",end:"12:20"}] },
+    { section:12, instructor:"Öğr. Gör. Aslı Islıkaye", room:"224", slots:[{day:"Perşembe",start:"13:30",end:"16:20"}] },
+    { section:13, instructor:"Öğr. Gör. Mehmet Değirmenci", room:"115", slots:[{day:"Cuma",start:"09:30",end:"12:20"}] },
+    { section:14, instructor:"Öğr. Gör. Mehmet Değirmenci", room:"115", slots:[{day:"Cuma",start:"14:30",end:"17:20"}] }
+  ]}
+]},
+{ code:"TAR101", name:"Atatürk İlk. ve İnk. Tarihi I", type:"common", components:[
+  { component:"theory", sections:[
+    { section:3, instructor:"Dr. Serpil Asar", room:"UZAKTAN", slots:[{day:"Çarşamba",start:"17:30",end:"19:20"}] },
+    { section:4, instructor:"Dr. Serpil Asar", room:"UZAKTAN", slots:[{day:"Çarşamba",start:"19:30",end:"21:20"}] },
+    { section:5, instructor:"Dr. Serpil Asar", room:"UZAKTAN", slots:[{day:"Perşembe",start:"17:30",end:"19:20"}] },
+    { section:6, instructor:"Öğr. Gör. Mehmet Akif Bal", room:"UZAKTAN", slots:[{day:"Perşembe",start:"17:30",end:"19:20"}] },
+    { section:7, instructor:"Öğr. Gör. Mehmet Akif Bal", room:"UZAKTAN", slots:[{day:"Perşembe",start:"19:30",end:"21:20"}] },
+    { section:8, instructor:"Öğr. Gör. Mehmet Akif Bal", room:"UZAKTAN", slots:[{day:"Cuma",start:"17:30",end:"19:20"}] }
+  ]}
+]}
+]};
+
+// ============================================================
+// REACT COMPONENTS & RUNTIME
+// ============================================================
+const { useState, useEffect, useCallback, useMemo, useRef } = React;
+const h = React.createElement;
+
+// 1. Theme Toggle
+const ThemeToggle = React.memo(function ThemeToggle({ theme, onToggle }) {
+  return h('button', {
+    type: 'button',
+    className: 'theme-toggle-btn',
+    title: theme === 'dark' ? 'Açık Temaya Geç' : 'Koyu Temaya Geç',
+    onClick: (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      onToggle();
+    }
+  },
+    h('span', { className: 'theme-toggle-icon' }, theme === 'dark' ? '☀️' : '🌙'),
+    h('span', null, theme === 'dark' ? 'Açık Tema' : 'Koyu Tema')
+  );
+});
+
+// 2. Toast Notification with Hover to Pause
+const ToastNotification = React.memo(function ToastNotification({ toast, onDismiss }) {
+  const [isHovered, setIsHovered] = useState(false);
+  const timerRef = useRef(null);
+
+  useEffect(() => {
+    if (!toast || toast.exiting) return;
+
+    if (isHovered) {
+      if (timerRef.current) {
+        clearTimeout(timerRef.current);
+        timerRef.current = null;
+      }
+      return;
+    }
+
+    timerRef.current = setTimeout(() => {
+      onDismiss();
+    }, 3000);
+
+    return () => {
+      if (timerRef.current) {
+        clearTimeout(timerRef.current);
+        timerRef.current = null;
+      }
+    };
+  }, [toast, isHovered, onDismiss]);
+
+  if (!toast) return null;
+
+  return h('div', {
+    className: 'toast-container',
+    onMouseEnter: () => setIsHovered(true),
+    onMouseLeave: () => setIsHovered(false)
+  },
+    h('div', { className: `toast toast--${toast.type || 'warning'}${toast.exiting ? ' toast--exiting' : ''}` },
+      h('span', { className: 'toast__icon' }, toast.icon || '🚧'),
+      h('span', { className: 'toast__text' }, toast.message),
+      h('button', {
+        type: 'button',
+        className: 'toast__close',
+        onClick: (e) => { e.preventDefault(); e.stopPropagation(); onDismiss(); }
+      }, '×')
+    )
+  );
+});
+
+// 3. Enhanced Header with Logo, Semester (Countdown removed)
+const HeaderEnhanced = React.memo(function HeaderEnhanced({ theme, onToggleTheme, onShowDevToast }) {
+  const [now, setNow] = useState(() => new Date());
+
+  useEffect(() => {
+    const id = setInterval(() => setNow(new Date()), 60000);
+    return () => clearInterval(id);
+  }, []);
+
+  const dateStr = useMemo(() => {
+    const d = now;
+    return `${String(d.getDate()).padStart(2, '0')}.${String(d.getMonth() + 1).padStart(2, '0')}.${d.getFullYear()}`;
+  }, [now]);
+
+  return h('header', { className: 'header-enhanced' },
+    // Top Bar (3 blocks: Sol, Merkez, Sağ)
+    h('div', { className: 'header-top-bar' },
+      // 1. SOL ALAN (Left): 1. Yarıyıl + Mock Dropdown
+      h('div', { className: 'header-left' },
+        h('span', { className: 'header-semester-badge' }, '📅 1. Yarıyıl (1. Sınıf 1. Dönem)'),
+        h('div', { className: 'header-dev-dropdown' },
+          h('button', {
+            type: 'button',
+            className: 'btn-dev-dropdown',
+            onClick: (e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              onShowDevToast();
+            }
+          }, 'Diğer Bölümler ▾')
+        )
+      ),
+      // 2. MERKEZ ALAN (Center): GAZİ ÜNİVERSİTESİ & BİLGİSAYAR MÜHENDİSLİĞİ
+      h('div', { className: 'header-center' },
+        h('div', { className: 'header-brand' },
+          h('img', {
+            src: 'Gazi_Üniversitesi_logo.png',
+            alt: 'Gazi Üniversitesi Logosu',
+            className: 'header-gazi-logo'
+          }),
+          h('div', { className: 'header-brand-titles' },
+            h('div', { className: 'header-brand-name' }, 'Gazi Üniversitesi'),
+            h('div', { className: 'header-brand-dept' }, 'Bilgisayar Mühendisliği')
+          )
+        )
+      ),
+      // 3. SAĞ ALAN (Right): Tarih + Tema Değiştirme
+      h('div', { className: 'header-right' },
+        // Tarih
+        h('div', { className: 'header-date-badge' },
+          h('span', null, '📆'),
+          h('span', null, dateStr)
+        ),
+        // Tema Değiştirme (Dark / Light)
+        h(ThemeToggle, { theme, onToggle: onToggleTheme })
+      )
+    ),
+    // Hero Title
+    h('div', { className: 'header-hero' },
+      h('h1', { className: 'header__title' }, 'Kendi Ders Programını Tasarla')
+    )
+  );
+});
+
+// 4. Smart Filters Panel (Öğle Molası, Uykucu, Tarihi Yolda)
+const SmartFiltersPanel = React.memo(function SmartFiltersPanel({
+  lunchBreak, onLunchBreakToggle,
+  sleepy, onSleepyToggle,
+  historyNoGap, onHistoryNoGapToggle,
+  hasTAR101
+}) {
+  return h('div', { className: 'panel' },
+    h('div', { className: 'panel__header' },
+      h('div', { className: 'panel__icon' }, '🧠'),
+      h('h2', { className: 'panel__title' }, 'Akıllı Filtreler'),
+      h('span', { className: 'panel__badge' },
+        `${[lunchBreak, sleepy, historyNoGap].filter(Boolean).length} Aktif`
+      )
+    ),
+    h('div', { className: 'panel__body' },
+      h('div', { className: 'smart-filters-list' },
+        // Lunch Break
+        h('div', { className: `smart-filter-item${lunchBreak ? ' smart-filter-item--active' : ''}` },
+          h('span', { className: 'smart-filter-item__icon' }, '🍽️'),
+          h('div', { className: 'smart-filter-item__info' },
+            h('div', { className: 'smart-filter-item__name' }, 'Öğle Molası Bırak'),
+            h('div', { className: 'smart-filter-item__desc' }, '12:30 - 13:20 arası (en fazla 1 gün toleranslı)')
+          ),
+          h('label', { className: 'toggle-switch', onClick: (e) => e.stopPropagation() },
+            h('input', {
+              type: 'checkbox',
+              checked: lunchBreak,
+              onChange: (e) => { e.stopPropagation(); onLunchBreakToggle(); }
+            }),
+            h('span', { className: 'toggle-switch__slider' })
+          )
+        ),
+        // Sleepy
+        h('div', { className: `smart-filter-item${sleepy ? ' smart-filter-item--active' : ''}` },
+          h('span', { className: 'smart-filter-item__icon' }, '😴'),
+          h('div', { className: 'smart-filter-item__info' },
+            h('div', { className: 'smart-filter-item__name' },
+              'Uykucu Musun?',
+              h('span', {
+                className: 'smart-filter-item__tag',
+                title: "8.30'da gelmene gerek yok :)"
+              }, "8.30'da gelmene gerek yok :)")
+            ),
+            h('div', { className: 'smart-filter-item__desc' }, 'En fazla 1 gün 10:00 öncesi ders içeren esnek programlar')
+          ),
+          h('label', { className: 'toggle-switch', onClick: (e) => e.stopPropagation() },
+            h('input', {
+              type: 'checkbox',
+              checked: sleepy,
+              onChange: (e) => { e.stopPropagation(); onSleepyToggle(); }
+            }),
+            h('span', { className: 'toggle-switch__slider' })
+          )
+        ),
+        // History No Gap (TAR101)
+        hasTAR101 ? h('div', { className: `smart-filter-item${historyNoGap ? ' smart-filter-item--active' : ''}` },
+          h('span', { className: 'smart-filter-item__icon' }, '🎧'),
+          h('div', { className: 'smart-filter-item__info' },
+            h('div', { className: 'smart-filter-item__name' }, 'Tarihi Yolda Dinlerim'),
+            h('div', { className: 'smart-filter-item__desc' }, 'TAR101 ile diğer dersler arasında sıfır boşluk')
+          ),
+          h('label', { className: 'toggle-switch', onClick: (e) => e.stopPropagation() },
+            h('input', {
+              type: 'checkbox',
+              checked: historyNoGap,
+              onChange: (e) => { e.stopPropagation(); onHistoryNoGapToggle(); }
+            }),
+            h('span', { className: 'toggle-switch__slider' })
+          )
+        ) : null
+      )
+    )
+  );
+});
+
+// 5. Bookmark Button
+const BookmarkButton = React.memo(function BookmarkButton({ isSaved, onToggle }) {
+  return h('button', {
+    type: 'button',
+    className: `btn-bookmark${isSaved ? ' btn-bookmark--saved' : ''}`,
+    onClick: (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      onToggle();
+    },
+    title: isSaved ? 'Favorilerden Kaldır' : 'Favorilere Kaydet'
+  }, isSaved ? '★ Kaydedildi' : '☆ Kaydet');
+});
+
+// 6. Saved Schedules Panel (Alternatiflerim)
+const SavedSchedulesPanel = React.memo(function SavedSchedulesPanel({ savedSchedules, onLoadSchedule, onRemove }) {
+  const [isOpen, setIsOpen] = useState(true);
+
+  if (!savedSchedules || savedSchedules.length === 0) return null;
+
+  return h('div', { className: 'saved-panel' },
+    h('div', { className: 'panel' },
+      h('div', { className: 'panel__header', onClick: (e) => { e.preventDefault(); setIsOpen(p => !p); }, style: { cursor: 'pointer' } },
+        h('div', { className: 'panel__icon' }, '⭐'),
+        h('h2', { className: 'panel__title' }, 'Alternatiflerim'),
+        h('span', { className: 'panel__badge' }, `${savedSchedules.length} Kayıtlı`),
+        h('span', {
+          className: `saved-panel__toggle-icon${isOpen ? ' saved-panel__toggle-icon--open' : ''}`,
+          style: { marginLeft: 'auto' }
+        }, '▼')
+      ),
+      isOpen ? h('div', { className: 'panel__body' },
+        h('div', { className: 'saved-grid' },
+          savedSchedules.map((saved, idx) =>
+            h('div', {
+              key: idx,
+              className: 'saved-card',
+              onClick: (e) => { e.preventDefault(); e.stopPropagation(); onLoadSchedule(saved); }
+            },
+              h('div', { className: 'saved-card__title' }, `Program #${saved.originalIndex + 1}`),
+              h('div', { className: 'saved-card__stats' },
+                h('span', null, `📅 ${saved.score.activeDays} Gün`),
+                h('span', null, `⏱️ ${saved.score.totalGap} dk boşluk`),
+                h('span', null, `📚 ${saved.score.totalHours} sa`)
+              ),
+              h('button', {
+                type: 'button',
+                className: 'saved-card__remove',
+                onClick: (e) => { e.preventDefault(); e.stopPropagation(); onRemove(idx); },
+                title: 'Favorilerden Kaldır'
+              }, '✕')
+            )
+          )
+        )
+      ) : null
+    )
+  );
+});
+
+// 7. Footer Signature
+const FooterSignature = React.memo(function FooterSignature() {
+  return h('footer', { className: 'footer-signature' },
+    h('div', { className: 'footer-signature__brand' }, 'SeHa Design'),
+    h('div', { className: 'footer-signature__author' }, 'Selim Hadi Aytekin')
+  );
+});
+
+// Global Reset Button
+const GlobalResetButton = React.memo(function GlobalResetButton({ onReset }) {
+  return h('div', { className: 'global-reset-wrapper' },
+    h('button', {
+      type: 'button',
+      className: 'btn-global-reset',
+      onClick: (e) => { e.preventDefault(); e.stopPropagation(); onReset(); },
+      title: 'Tüm filtreleri ve kısıtları varsayılan durumuna sıfırla'
+    },
+      h('div', { className: 'btn-global-reset__left' },
+        h('span', { className: 'btn-global-reset__icon' }, '🔄'),
+        h('span', null, 'Tüm Filtreleri Sıfırla')
+      ),
+      h('span', { className: 'btn-global-reset__badge' }, 'Varsayılan')
+    )
+  );
+});
+
+// 3. Course List (Sidebar)
+const CourseInput = React.memo(function CourseInput({ courseData }) {
+  return h('div', { className: 'panel' },
+    h('div', { className: 'panel__header' },
+      h('div', { className: 'panel__icon' }, '📚'),
+      h('h2', { className: 'panel__title' }, 'Ders Listesi'),
+      h('span', { className: 'panel__badge' }, `${courseData ? courseData.courses.length : 0} Ders`)
+    ),
+    h('div', { className: 'panel__body' },
+      h('div', { className: 'course-tags fade-in' },
+        courseData && courseData.courses.map(c =>
+          h('span', { key: c.code, className: 'course-tag course-tag--loaded' }, `✓ ${c.code}`)
+        )
+      )
+    )
+  );
+});
+
+// 4. Day Constraints (Sidebar)
+const ConstraintPanel = React.memo(function ConstraintPanel({ freeDays, onDayToggle, onFridayToggle }) {
+  return h('div', { className: 'panel' },
+    h('div', { className: 'panel__header' },
+      h('div', { className: 'panel__icon' }, '⚙️'),
+      h('h2', { className: 'panel__title' }, 'Gün Kısıtları'),
+      h('span', { className: 'panel__badge' }, `${freeDays.length} Seçili`)
+    ),
+    h('div', { className: 'panel__body' },
+      h('div', { className: 'constraint-group__label' },
+        h('span', null, 'Boş Bırakılacak Günler')
+      ),
+      h('div', { className: 'day-checkboxes' },
+        DAYS.map(day => {
+          const isChecked = freeDays.includes(day);
+          return h('div', { key: day, className: 'day-cb' },
+            h('input', {
+              type: 'checkbox',
+              id: `cb-day-${day}`,
+              checked: isChecked,
+              onChange: (e) => {
+                e.stopPropagation();
+                onDayToggle(day);
+              }
+            }),
+            h('label', { htmlFor: `cb-day-${day}` }, DAY_SHORT[day])
+          );
+        })
+      ),
+      h('div', { className: 'friday-toggle' },
+        h('span', { className: 'friday-toggle__label' }, '🎯 Cuma gününü tamamen boş bırak'),
+        h('label', { className: 'toggle-switch' },
+          h('input', {
+            type: 'checkbox',
+            checked: freeDays.includes('Cuma'),
+            onChange: (e) => {
+              e.stopPropagation();
+              onFridayToggle();
+            }
+          }),
+          h('span', { className: 'toggle-switch__slider' })
+        )
+      )
+    )
+  );
+});
+
+// 5. Instructor Filters Panel (Sidebar, Preserves Scroll Position)
+const InstructorFiltersPanel = React.memo(function InstructorFiltersPanel({
+  instructorsByCourse,
+  instructorFilters,
+  onInstructorToggle,
+  onSelectAll,
+  onClearAll
+}) {
+  return h('div', { className: 'panel' },
+    h('div', { className: 'panel__header' },
+      h('div', { className: 'panel__icon' }, '👨‍🏫'),
+      h('h2', { className: 'panel__title' }, 'Öğretim Üyesi Filtresi'),
+      h('span', { className: 'panel__badge' }, 'Anlık Tepki')
+    ),
+    h('div', { className: 'panel__body' },
+      h('div', { className: 'instructor-filters-wrapper' },
+        Object.entries(instructorsByCourse).map(([courseCode, instList]) => {
+          if (!instList || instList.length <= 1) return null;
+          const allowed = instructorFilters[courseCode] || [];
+          const isAllChecked = instList.every(i => allowed.includes(i.name));
+
+          return h('div', { key: courseCode, className: 'course-filter-card' },
+            h('div', { className: 'course-filter-card__header' },
+              h('div', { className: 'course-filter-card__title' },
+                courseCode,
+                h('span', { className: 'course-filter-card__sub' }, `(${allowed.length}/${instList.length})`)
+              ),
+              h('div', { className: 'course-filter-card__actions' },
+                h('button', {
+                  type: 'button',
+                  className: 'btn-text-action',
+                  onClick: (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    if (isAllChecked) onClearAll(courseCode);
+                    else onSelectAll(courseCode);
+                  }
+                }, isAllChecked ? 'Temizle' : 'Tümü')
+              )
+            ),
+            h('div', { className: 'instructor-list' },
+              instList.map(inst => {
+                const isChecked = allowed.includes(inst.name);
+                return h('label', {
+                  key: inst.name,
+                  className: 'instructor-item',
+                  onClick: (e) => e.stopPropagation()
+                },
+                  h('input', {
+                    type: 'checkbox',
+                    checked: isChecked,
+                    onChange: (e) => {
+                      e.stopPropagation();
+                      onInstructorToggle(courseCode, inst.name);
+                    }
+                  }),
+                  h('span', { className: 'instructor-item__name', title: inst.name }, inst.name),
+                  h('span', { className: 'instructor-item__sections' }, inst.sections.join(', '))
+                );
+              })
+            )
+          );
+        })
+      )
+    )
+  );
+});
+
+// 6. Stats Grid
+const StatsGrid = React.memo(function StatsGrid({ total, score }) {
+  return h('div', { className: 'stats-grid' },
+    h('div', { className: 'stat-card' },
+      h('div', { className: 'stat-card__value' }, String(total)),
+      h('div', { className: 'stat-card__label' }, 'Tekil Alternatif')
+    ),
+    h('div', { className: 'stat-card' },
+      h('div', { className: 'stat-card__value' }, String(score.activeDays)),
+      h('div', { className: 'stat-card__label' }, 'Aktif Gün')
+    ),
+    h('div', { className: 'stat-card' },
+      h('div', { className: 'stat-card__value' }, `${score.totalGap} dk`),
+      h('div', { className: 'stat-card__label' }, 'Toplam Gün İçi Boşluk')
+    ),
+    h('div', { className: 'stat-card' },
+      h('div', { className: 'stat-card__value' }, `${score.totalHours} sa`),
+      h('div', { className: 'stat-card__label' }, 'Ders Yükü')
+    )
+  );
+});
+
+// 7. Advanced Pagination (<<, <, [X] / Y, >, >>) with Strict Boundary Checks
+const AdvancedPagination = React.memo(function AdvancedPagination({
+  currentIndex,
+  total,
+  onIndexChange
+}) {
+  const [inputValue, setInputValue] = useState(() => (total > 0 ? String(currentIndex + 1) : ''));
+
+  useEffect(() => {
+    setInputValue(total > 0 ? String(currentIndex + 1) : '');
+  }, [currentIndex, total]);
+
+  const isFirstDisabled = currentIndex <= 0;
+  const isLastDisabled = currentIndex >= total - 1;
+
+  const handleFirst = useCallback((e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (currentIndex > 0) onIndexChange(0);
+  }, [currentIndex, onIndexChange]);
+
+  const handlePrev = useCallback((e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (currentIndex > 0) onIndexChange(Math.max(0, currentIndex - 1));
+  }, [currentIndex, onIndexChange]);
+
+  const handleNext = useCallback((e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (currentIndex < total - 1) onIndexChange(Math.min(total - 1, currentIndex + 1));
+  }, [currentIndex, total, onIndexChange]);
+
+  const handleLast = useCallback((e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (currentIndex < total - 1) onIndexChange(total - 1);
+  }, [currentIndex, total, onIndexChange]);
+
+  const handleInputChange = useCallback((e) => {
+    const rawVal = e.target.value;
+    const cleanVal = rawVal.replace(/[^0-9]/g, '');
+
+    // Harf veya sembol yazılmaya çalışıldığında state'e hiçbir şekilde işlenmesin
+    // Girdi boş bırakıldığında ("") aktif görsel tablo bozulmasın
+    if (cleanVal === '') {
+      setInputValue('');
+      return;
+    }
+
+    let num = parseInt(cleanVal, 10);
+    if (isNaN(num)) {
+      setInputValue('');
+      return;
+    }
+
+    // Maksimum program sayısını aşan değer girildiğinde otomatik olarak üst sınıra yuvarlansın
+    if (total > 0 && num > total) {
+      num = total;
+    }
+    if (num < 1) {
+      num = 1;
+    }
+
+    setInputValue(String(num));
+    onIndexChange(num - 1);
+  }, [total, onIndexChange]);
+
+  const handleInputBlur = useCallback(() => {
+    if (inputValue.trim() === '') {
+      setInputValue(total > 0 ? String(currentIndex + 1) : '');
+      return;
+    }
+    let num = parseInt(inputValue, 10);
+    if (isNaN(num) || num < 1) {
+      num = 1;
+    } else if (total > 0 && num > total) {
+      num = total;
+    }
+    setInputValue(String(num));
+    onIndexChange(num - 1);
+  }, [inputValue, currentIndex, total, onIndexChange]);
+
+  const handleKeyDown = useCallback((e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      if (inputValue.trim() === '') {
+        setInputValue(total > 0 ? String(currentIndex + 1) : '');
+        return;
+      }
+      let num = parseInt(inputValue, 10);
+      if (isNaN(num) || num < 1) {
+        num = 1;
+      } else if (total > 0 && num > total) {
+        num = total;
+      }
+      setInputValue(String(num));
+      onIndexChange(num - 1);
+    }
+  }, [inputValue, total, currentIndex, onIndexChange]);
+
+  return h('div', { className: 'pagination-bar' },
+    h('div', { className: 'pagination-controls' },
+      h('button', {
+        type: 'button',
+        className: 'btn-nav-page',
+        disabled: isFirstDisabled,
+        onClick: handleFirst,
+        title: 'En Başa Git (İlk Program)'
+      }, '<<'),
+      h('button', {
+        type: 'button',
+        className: 'btn-nav-page',
+        disabled: isFirstDisabled,
+        onClick: handlePrev,
+        title: 'Önceki Program (Sol Ok)'
+      }, '◀')
+    ),
+    h('div', { className: 'page-jump-wrapper' },
+      h('span', null, 'Program'),
+      h('input', {
+        type: 'text',
+        inputMode: 'numeric',
+        className: 'page-input',
+        value: inputValue,
+        onChange: handleInputChange,
+        onBlur: handleInputBlur,
+        onKeyDown: handleKeyDown,
+        title: 'İstediğiniz program numarasını yazın'
+      }),
+      h('span', { className: 'page-total' }, `/ ${total}`)
+    ),
+    h('div', { className: 'pagination-controls' },
+      h('button', {
+        type: 'button',
+        className: 'btn-nav-page',
+        disabled: isLastDisabled,
+        onClick: handleNext,
+        title: 'Sonraki Program (Sağ Ok)'
+      }, '▶'),
+      h('button', {
+        type: 'button',
+        className: 'btn-nav-page',
+        disabled: isLastDisabled,
+        onClick: handleLast,
+        title: 'En Sona Git (Son Program)'
+      }, '>>')
+    )
+  );
+});
+
+// 8. Schedule Table Component
+const ScheduleTable = React.memo(function ScheduleTable({ schedule, allCourseCodes, onBlockClick, onOpenSectionModal }) {
+  const { blocks, occCells, activeDays, minS, maxS } = useMemo(() => {
+    const slots = schedule.slots;
+    const bList = [];
+    const occ = {};
+
+    for (const slot of slots) {
+      const si = getSlotIndex(slot.start);
+      const span = getSlotSpan(slot.start, slot.end);
+      if (si === -1) continue;
+      bList.push({
+        ...slot,
+        startIdx: si,
+        span,
+        colorIdx: allCourseCodes.indexOf(slot.courseCode) % 7
+      });
+      for (let i = 0; i < span; i++) occ[`${slot.day}-${si + i}`] = true;
+    }
+
+    const aDays = DAYS.filter(d => slots.some(s => s.day === d));
+    let mi = 11, ma = 0;
+    bList.forEach(b => {
+      mi = Math.min(mi, b.startIdx);
+      ma = Math.max(ma, b.startIdx + b.span - 1);
+    });
+    if (mi > ma) { mi = 0; ma = 8; }
+    return { blocks: bList, occCells: occ, activeDays: aDays, minS: mi, maxS: ma };
+  }, [schedule, allCourseCodes]);
+
+  return h('div', { className: 'schedule-container', id: 'schedule-capture-area' },
+    h('table', { className: 'schedule-table' },
+      h('thead', null,
+        h('tr', null,
+          h('th', null, 'Saat'),
+          activeDays.map(d => h('th', { key: d }, d))
+        )
+      ),
+      h('tbody', null,
+        Array.from({ length: maxS - minS + 1 }, (_, i) => minS + i).map(si =>
+          h('tr', { key: si },
+            h('td', null, SLOT_LABELS[si]),
+            activeDays.map(day => {
+              const block = blocks.find(b => b.day === day && b.startIdx === si);
+              if (block) {
+                return h('td', { key: day, rowSpan: block.span },
+                  h('div', {
+                    className: `course-block course-block--${block.colorIdx}`,
+                    onClick: (e) => {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      const rect = e.currentTarget.getBoundingClientRect();
+                      onBlockClick(block, rect);
+                    }
+                  },
+                    h('div', { className: 'course-block__code' },
+                      h('span', null, block.courseCode),
+                      block.room ? h('span', { style: { fontSize: '0.62rem', opacity: 0.8 } }, block.room) : null
+                    ),
+                    h('div', { className: 'course-block__section' },
+                      `${block.component === 'lab' ? 'Lab' : 'Teori'} · Ş.${block.sectionNum}`
+                    ),
+                    block.instructor ? h('div', { className: 'course-block__instructor', title: block.instructor },
+                      `👨‍🏫 ${block.instructor}`
+                    ) : null,
+                    block.hasAlternative && block.allSections && block.allSections.length > 1 ? (
+                      h('div', {
+                        className: 'course-block__alt-badge',
+                        title: 'Alternatif şubeleri görüntüle ve manuel değiştir',
+                        onClick: (e) => {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          if (onOpenSectionModal) {
+                            onOpenSectionModal({
+                              courseCode: block.courseCode,
+                              component: block.component || 'all',
+                              currentSection: block.sectionNum
+                            });
+                          }
+                        }
+                      }, '⚡ Alternatif Şubeler')
+                    ) : null,
+                    h('div', { className: 'course-block__time' }, `${block.start}–${block.end}`)
+                  )
+                );
+              } else if (!occCells[`${day}-${si}`]) {
+                return h('td', { key: day });
+              }
+              return null;
+            })
+          )
+        )
+      )
+    )
+  );
+});
+
+// 9. Export Dropdown Component (JSON removed)
+const ExportDropdown = React.memo(function ExportDropdown({ isOpen, onToggle, onExport }) {
+  return h('div', { className: 'export-dropdown-wrapper' },
+    h('button', {
+      type: 'button',
+      className: 'btn-export-main',
+      onClick: (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        onToggle();
+      }
+    },
+      '📥 Dışa Aktar',
+      h('span', { style: { fontSize: '0.65rem', marginLeft: '2px' } }, '▼')
+    ),
+    h('div', {
+      className: `export-menu ${isOpen ? 'show' : ''}`,
+      onClick: (e) => e.stopPropagation()
+    },
+      h('button', {
+        type: 'button',
+        className: 'export-item',
+        onClick: (e) => { e.preventDefault(); onExport('pdf'); }
+      },
+        h('span', { className: 'export-item__icon' }, '📄'),
+        h('div', null,
+          h('div', null, 'PDF İndir'),
+          h('div', { className: 'export-item__desc' }, 'A4 Yazdırılabilir')
+        )
+      ),
+      h('button', {
+        type: 'button',
+        className: 'export-item',
+        onClick: (e) => { e.preventDefault(); onExport('excel'); }
+      },
+        h('span', { className: 'export-item__icon' }, '📊'),
+        h('div', null,
+          h('div', null, 'Excel (.xlsx) İndir'),
+          h('div', { className: 'export-item__desc' }, 'Renkli Tablo')
+        )
+      ),
+      h('button', {
+        type: 'button',
+        className: 'export-item',
+        onClick: (e) => { e.preventDefault(); onExport('png'); }
+      },
+        h('span', { className: 'export-item__icon' }, '🖼️'),
+        h('div', null,
+          h('div', null, 'PNG Resmi İndir'),
+          h('div', { className: 'export-item__desc' }, 'Yüksek Kalite')
+        )
+      ),
+      h('button', {
+        type: 'button',
+        className: 'export-item',
+        onClick: (e) => { e.preventDefault(); onExport('jpeg'); }
+      },
+        h('span', { className: 'export-item__icon' }, '🌄'),
+        h('div', null,
+          h('div', null, 'JPEG Resmi İndir'),
+          h('div', { className: 'export-item__desc' }, 'Sıkıştırılmış')
+        )
+      )
+    )
+  );
+});
+
+// 9b. Emoji Reactions + Feedback Button Bar
+const STORAGE_KEY_REACTION = 'ders_programi_reaction';
+const STORAGE_KEY_COUNTS = 'ders_programi_reaction_counts';
+
+const FeedbackBar = React.memo(function FeedbackBar({ onOpenFeedback }) {
+  // LS'den aktif emoji oku
+  const [activeEmoji, setActiveEmoji] = useState(() => {
+    try { return localStorage.getItem(STORAGE_KEY_REACTION) || null; } catch { return null; }
+  });
+
+  // LS'den sayaçları oku
+  const [counts, setCounts] = useState(() => {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY_COUNTS);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        return {
+          like: Math.max(0, Number(parsed.like) || 0),
+          useful: Math.max(0, Number(parsed.useful) || 0),
+          dislike: Math.max(0, Number(parsed.dislike) || 0)
+        };
+      }
+    } catch {}
+    const initialActive = (() => {
+      try { return localStorage.getItem(STORAGE_KEY_REACTION) || null; } catch { return null; }
+    })();
+    return {
+      like: initialActive === 'like' ? 1 : 0,
+      useful: initialActive === 'useful' ? 1 : 0,
+      dislike: initialActive === 'dislike' ? 1 : 0
+    };
+  });
+
+  // Çoklu sekme senkronizasyonu
+  useEffect(() => {
+    const handleStorage = (e) => {
+      if (e.key === STORAGE_KEY_COUNTS && e.newValue) {
+        try {
+          const parsed = JSON.parse(e.newValue);
+          setCounts({
+            like: Math.max(0, Number(parsed.like) || 0),
+            useful: Math.max(0, Number(parsed.useful) || 0),
+            dislike: Math.max(0, Number(parsed.dislike) || 0)
+          });
+        } catch {}
+      }
+      if (e.key === STORAGE_KEY_REACTION) {
+        setActiveEmoji(e.newValue || null);
+      }
+    };
+    window.addEventListener('storage', handleStorage);
+    return () => window.removeEventListener('storage', handleStorage);
+  }, []);
+
+  const emojis = [
+    { key: 'like', icon: '👍', label: 'Beğendim' },
+    { key: 'useful', icon: '💡', label: 'Faydalı' },
+    { key: 'dislike', icon: '👎', label: 'Beğenmedim' }
+  ];
+
+  const handleEmojiClick = (key) => {
+    const nextEmoji = activeEmoji === key ? null : key;
+    const nextCounts = { ...counts };
+
+    if (activeEmoji === key) {
+      // Seçimi geri al: Tıklanan emojinin sayısını 1 düşür
+      nextCounts[key] = Math.max(0, (nextCounts[key] || 0) - 1);
+    } else {
+      // Önceki aktif emoji varsa onun sayısını 1 düşür
+      if (activeEmoji && (nextCounts[activeEmoji] || 0) > 0) {
+        nextCounts[activeEmoji] = Math.max(0, nextCounts[activeEmoji] - 1);
+      }
+      // Yeni seçilen emojinin sayısını 1 artır
+      nextCounts[key] = (nextCounts[key] || 0) + 1;
+    }
+
+    setActiveEmoji(nextEmoji);
+    setCounts(nextCounts);
+
+    try {
+      if (nextEmoji) {
+        localStorage.setItem(STORAGE_KEY_REACTION, nextEmoji);
+      } else {
+        localStorage.removeItem(STORAGE_KEY_REACTION);
+      }
+      localStorage.setItem(STORAGE_KEY_COUNTS, JSON.stringify(nextCounts));
+    } catch {}
+  };
+
+  return h('div', { className: 'feedback-bar' },
+    h('span', { className: 'feedback-bar__label' }, 'Bu araç nasıldı?'),
+    h('div', { className: 'emoji-reactions' },
+      emojis.map(em =>
+        h('div', { key: em.key, className: 'emoji-reaction-item' },
+          h('button', {
+            type: 'button',
+            className: `emoji-reaction-btn${activeEmoji === em.key ? ' emoji-reaction-btn--active' : ''}`,
+            onClick: () => handleEmojiClick(em.key),
+            'aria-label': `${em.label} (${counts[em.key] || 0})`
+          },
+            em.icon,
+            h('span', { className: 'emoji-tooltip' }, em.label)
+          ),
+          h('span', {
+            className: `emoji-reaction-count${activeEmoji === em.key ? ' emoji-reaction-count--active' : ''}`
+          }, counts[em.key] || 0)
+        )
+      )
+    ),
+    h('button', {
+      type: 'button',
+      className: 'btn-feedback',
+      onClick: (e) => { e.preventDefault(); e.stopPropagation(); onOpenFeedback(); }
+    }, '✉️ Geri Bildirim Gönder')
+  );
+});
+
+// 9c. Google Forms Headless Feedback Modal
+// ─────────────────────────────────────────────────────────────────────
+// GOOGLE FORMS BAĞLANTISI:
+//   1. Google Forms'da bir form oluşturun.
+//   2. Formun gönderim URL'sini (formResponse endpoint) GOOGLE_FORM_ACTION_URL'a yazın.
+//      Örn: 'https://docs.google.com/forms/d/e/XXXXXXXX/formResponse'
+//   3. 'E-posta' alanının entry ID'sini ENTRY_EMAIL_ID'ye yazın.
+//      Örn: 'entry.123456789'
+//   4. 'Mesajınız' alanının entry ID'sini ENTRY_MESSAGE_ID'ye yazın.
+//      Örn: 'entry.987654321'
+//   Entry ID'leri: Formu tarayıcıda açıp, ilgili input'un name özniteliğine bakın.
+// ─────────────────────────────────────────────────────────────────────
+const GOOGLE_FORM_ACTION_URL = 'https://docs.google.com/forms/d/e/BURAYA_FORM_ID_YAZIN/formResponse';
+const ENTRY_EMAIL_ID = 'entry.BURAYA_EMAIL_ENTRY_ID';
+const ENTRY_MESSAGE_ID = 'entry.BURAYA_MESAJ_ENTRY_ID';
+
+const FeedbackModal = React.memo(function FeedbackModal({ isOpen, onClose, onSuccess }) {
+  const [email, setEmail] = useState('');
+  const [message, setMessage] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+  const [errors, setErrors] = useState({});
+
+  if (!isOpen) return null;
+
+  const validate = () => {
+    const errs = {};
+    if (!email.trim() || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.trim())) {
+      errs.email = 'Geçerli bir e-posta adresi girin.';
+    }
+    if (!message.trim()) {
+      errs.message = 'Mesaj alanı boş bırakılamaz.';
+    }
+    return errs;
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    const errs = validate();
+    if (Object.keys(errs).length > 0) { setErrors(errs); return; }
+    setErrors({});
+    setSubmitting(true);
+
+    try {
+      // Arka planda headless POST — kullanıcıyı Google'a yönlendirmez
+      const body = new URLSearchParams();
+      body.append(ENTRY_EMAIL_ID, email.trim());
+      body.append(ENTRY_MESSAGE_ID, message.trim());
+      await fetch(GOOGLE_FORM_ACTION_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: body.toString()
+      });
+    } catch (_) {
+      // no-cors modda hata bekleniyor, yoksay
+    }
+
+    setSubmitting(false);
+    setEmail('');
+    setMessage('');
+    onClose();
+    onSuccess();
+  };
+
+  return h('div', {
+    className: 'feedback-modal-backdrop',
+    onClick: onClose
+  },
+    h('div', {
+      className: 'feedback-modal-dialog',
+      onClick: (e) => e.stopPropagation()
+    },
+      h('div', { className: 'feedback-modal-header' },
+        h('div', { className: 'feedback-modal-title' },
+          h('span', null, '✉️'),
+          'Geri Bildirim Gönder'
+        ),
+        h('button', {
+          type: 'button',
+          className: 'feedback-modal-close',
+          onClick: onClose
+        }, '×')
+      ),
+      h('form', { onSubmit: handleSubmit },
+        h('div', { className: 'feedback-field', style: { marginBottom: '14px' } },
+          h('label', { className: 'feedback-label' }, 'E-posta *'),
+          h('input', {
+            type: 'email',
+            className: 'feedback-input',
+            placeholder: 'ornek@mail.com',
+            value: email,
+            onChange: (e) => { setEmail(e.target.value); setErrors(prev => ({ ...prev, email: null })); },
+            required: true,
+            id: 'feedback-email-input'
+          }),
+          errors.email ? h('span', { style: { fontSize: '0.72rem', color: 'var(--accent-danger)', marginTop: '3px' } }, errors.email) : null
+        ),
+        h('div', { className: 'feedback-field', style: { marginBottom: '18px' } },
+          h('label', { className: 'feedback-label' }, 'Mesajınız *'),
+          h('textarea', {
+            className: 'feedback-textarea',
+            placeholder: 'Önerilerinizi, hatalarınızı veya görüşlerinizi yazın...',
+            value: message,
+            onChange: (e) => { setMessage(e.target.value); setErrors(prev => ({ ...prev, message: null })); },
+            required: true,
+            id: 'feedback-message-input'
+          }),
+          errors.message ? h('span', { style: { fontSize: '0.72rem', color: 'var(--accent-danger)', marginTop: '3px' } }, errors.message) : null
+        ),
+        h('button', {
+          type: 'submit',
+          className: 'btn-feedback-submit',
+          disabled: submitting,
+          id: 'feedback-submit-btn'
+        }, submitting ? '⏳ Gönderiliyor...' : '📨 Geri Bildirimi İlet')
+      )
+    )
+  );
+});
+
+// 10. Popover Card Component
+const PopoverCard = React.memo(function PopoverCard({ popoverData, onClose, onOpenSectionModal }) {
+  if (!popoverData) return null;
+  const { block, x, y } = popoverData;
+
+  return h('div', {
+    className: 'popover-card',
+    style: { left: `${Math.max(16, x)}px`, top: `${Math.max(16, y)}px` },
+    onClick: (e) => e.stopPropagation()
+  },
+    h('div', { className: 'popover-card__header' },
+      h('div', null,
+        h('div', { className: 'popover-card__code' }, `${block.courseCode} (${block.component === 'lab' ? 'Laboratuvar' : 'Teori'})`),
+        h('div', { className: 'popover-card__name' }, block.courseName)
+      ),
+      h('button', {
+        type: 'button',
+        className: 'popover-card__close',
+        onClick: (e) => {
+          e.preventDefault();
+          onClose();
+        }
+      }, '×')
+    ),
+    h('div', { className: 'popover-card__row' },
+      h('span', { className: 'popover-card__icon' }, '👨‍🏫'),
+      h('span', { className: 'popover-card__label' }, 'Öğretim Üyesi'),
+      h('span', { className: 'popover-card__val' }, block.instructor || 'Belirtilmedi')
+    ),
+    h('div', { className: 'popover-card__row' },
+      h('span', { className: 'popover-card__icon' }, '🏷️'),
+      h('span', { className: 'popover-card__label' }, 'Şube No'),
+      h('span', { className: 'popover-card__val' }, `Şube ${block.sectionNum}`)
+    ),
+    h('div', { className: 'popover-card__row' },
+      h('span', { className: 'popover-card__icon' }, '📍'),
+      h('span', { className: 'popover-card__label' }, 'Derslik / Oda'),
+      h('span', { className: 'popover-card__val' }, block.room || 'Belirtilmedi')
+    ),
+    h('div', { className: 'popover-card__row' },
+      h('span', { className: 'popover-card__icon' }, '⏰'),
+      h('span', { className: 'popover-card__label' }, 'Saat Dilimi'),
+      h('span', { className: 'popover-card__val' }, `${block.day} ${block.start} – ${block.end}`)
+    ),
+    block.hasAlternative && block.allSections && block.allSections.length > 1 ? (
+      h('div', { className: 'popover-card__alt-box' },
+        h('div', { className: 'popover-card__alt-title' }, '⚡ Aynı saatte alternatif şubeler mevcut:'),
+        block.allSections.map((s, idx) =>
+          h('div', { key: idx, className: 'popover-card__alt-item' },
+            `Şube ${s.section}: ${s.instructor || 'Öğretim Üyesi'} ${s.room ? `(${s.room})` : ''}`
+          )
+        )
+      )
+    ) : null,
+    h('button', {
+      type: 'button',
+      className: 'popover-card__btn-manage-sections',
+      onClick: (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        onClose();
+        if (onOpenSectionModal) {
+          onOpenSectionModal({
+            courseCode: block.courseCode,
+            component: block.component || 'all',
+            currentSection: block.sectionNum
+          });
+        }
+      }
+    }, '⚡ Tüm Şubeleri Gör & Şube Değiştir')
+  );
+});
+
+// Helper for Turkish NLP text normalization
+function normalizeTurkish(s) {
+  if (!s) return '';
+  return s
+    .toLocaleLowerCase('tr-TR')
+    .replace(/ı/g, 'i')
+    .replace(/ğ/g, 'g')
+    .replace(/ü/g, 'u')
+    .replace(/ş/g, 's')
+    .replace(/ö/g, 'o')
+    .replace(/ç/g, 'c')
+    .replace(/[^a-z0-9\s]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+// 11. Section Select Modal (Manuel Şube Seçimi & Kontenjan Yönetimi)
+const SectionSelectModal = React.memo(function SectionSelectModal({
+  isOpen,
+  modalData,
+  courseData,
+  currentSchedule,
+  onClose,
+  onApplySection
+}) {
+  if (!isOpen || !currentSchedule) return null;
+
+  const courses = courseData ? courseData.courses : DEFAULT_DATA.courses;
+  const initialCourse = modalData?.courseCode || courses[0]?.code;
+  const [activeCourseCode, setActiveCourseCode] = useState(initialCourse);
+  const [confirmModalData, setConfirmModalData] = useState(null);
+
+  useEffect(() => {
+    if (modalData?.courseCode) {
+      setActiveCourseCode(modalData.courseCode);
+    }
+    setConfirmModalData(null);
+  }, [modalData]);
+
+  const selectedCourse = courses.find(c => c.code === activeCourseCode) || courses[0];
+  const isDept = selectedCourse.type === 'departmental';
+  const availableComps = isDept ? selectedCourse.components.map(c => c.component) : ['all'];
+  const [activeComp, setActiveComp] = useState(() => modalData?.component || availableComps[0] || 'all');
+
+  useEffect(() => {
+    if (modalData?.component && availableComps.includes(modalData.component)) {
+      setActiveComp(modalData.component);
+    } else {
+      setActiveComp(availableComps[0] || 'all');
+    }
+    setConfirmModalData(null);
+  }, [activeCourseCode]);
+
+  const sections = useMemo(() => {
+    if (!selectedCourse) return [];
+    if (isDept) {
+      const compObj = selectedCourse.components.find(c => c.component === activeComp);
+      return compObj ? compObj.sections : [];
+    } else {
+      return selectedCourse.components[0]?.sections || [];
+    }
+  }, [selectedCourse, isDept, activeComp]);
+
+  const activeSelection = useMemo(() => {
+    if (!currentSchedule || !currentSchedule.selections) return null;
+    return currentSchedule.selections.find(s =>
+      s.courseCode === activeCourseCode && (activeComp === 'all' || s.component === activeComp)
+    );
+  }, [currentSchedule, activeCourseCode, activeComp]);
+
+  const checkSectionConflict = useCallback((sec) => {
+    const isCurrent = activeSelection && activeSelection.section === sec.section;
+    const otherSlots = currentSchedule.slots.filter(s =>
+      !(s.courseCode === activeCourseCode && (activeComp === 'all' || s.component === activeComp))
+    );
+    const conflicts = otherSlots.filter(os =>
+      sec.slots.some(ss => doTimesOverlap(os, ss))
+    );
+    const conflictingCourseNames = Array.from(
+      new Set(conflicts.map(c => `${c.courseCode} (${c.courseName})`))
+    ).join(', ');
+
+    return {
+      isCurrent,
+      hasConflict: conflicts.length > 0,
+      conflicts,
+      conflictingCourseNames
+    };
+  }, [activeSelection, currentSchedule, activeCourseCode, activeComp]);
+
+  return h('div', {
+    className: 'modal-backdrop',
+    onClick: onClose
+  },
+    h('div', {
+      className: 'modal-dialog',
+      onClick: (e) => e.stopPropagation()
+    },
+      // Header
+      h('div', { className: 'modal-header' },
+        h('div', { className: 'modal-header__title-group' },
+          h('div', { className: 'modal-header__title' },
+            h('span', null, '⚡'),
+            'Manuel Şube Seçimi & Kontenjan Yönetimi'
+          ),
+          h('div', { className: 'modal-header__subtitle' },
+            `${selectedCourse.code} — ${selectedCourse.name} ${activeComp !== 'all' ? (activeComp === 'lab' ? '· Laboratuvar' : '· Teori') : ''}`
+          )
+        ),
+        h('button', {
+          type: 'button',
+          className: 'modal-close-btn',
+          onClick: onClose
+        }, '×')
+      ),
+
+      // Course Navigation Tabs
+      h('div', { className: 'modal-course-tabs' },
+        courses.map(c =>
+          h('button', {
+            key: c.code,
+            type: 'button',
+            className: `modal-course-tab${c.code === activeCourseCode ? ' modal-course-tab--active' : ''}`,
+            onClick: () => {
+              setActiveCourseCode(c.code);
+              setConfirmModalData(null);
+            }
+          }, c.code)
+        )
+      ),
+
+      // Component Sub-Tabs if departmental
+      isDept && availableComps.length > 1 ? (
+        h('div', { className: 'modal-comp-tabs' },
+          availableComps.map(comp =>
+            h('button', {
+              key: comp,
+              type: 'button',
+              className: `modal-comp-tab${comp === activeComp ? ' modal-comp-tab--active' : ''}`,
+              onClick: () => {
+                setActiveComp(comp);
+                setConfirmModalData(null);
+              }
+            }, comp === 'lab' ? '🧪 Laboratuvar Şubeleri' : '📖 Teori Şubeleri')
+          )
+        )
+      ) : null,
+
+      // Body & Section List
+      h('div', { className: 'modal-body' },
+        // Section Cards
+        sections.map(sec => {
+          const { isCurrent, hasConflict, conflictingCourseNames } = checkSectionConflict(sec);
+          return h('div', {
+            key: sec.section,
+            className: `section-card${isCurrent ? ' section-card--current' : ''}${hasConflict && !isCurrent ? ' section-card--conflict' : ''}`
+          },
+            h('div', { className: 'section-card__info' },
+              h('div', { className: 'section-card__top' },
+                h('span', { className: 'section-card__num' }, `Şube ${sec.section}`),
+                isCurrent ? (
+                  h('span', { className: 'section-badge section-badge--current' }, '✓ Aktif Şube')
+                ) : hasConflict ? (
+                  h('span', { className: 'section-badge section-badge--conflict' }, `⚠️ ${conflictingCourseNames} ile Çakışıyor`)
+                ) : (
+                  h('span', { className: 'section-badge section-badge--available' }, '✓ Çakışmasız (Uygun)')
+                )
+              ),
+              h('div', { className: 'section-card__meta' },
+                h('span', null, `👨‍🏫 ${sec.instructor || 'Öğretim Üyesi Belirtilmedi'}`),
+                sec.room ? h('span', null, `📍 Derslik ${sec.room}`) : null
+              ),
+              h('div', { className: 'section-card__slots' },
+                '⏰ ',
+                sec.slots.map(s => `${s.day} ${s.start}–${s.end}`).join(', ')
+              )
+            ),
+            h('div', null,
+              isCurrent ? (
+                h('button', {
+                  type: 'button',
+                  className: 'btn-select-section btn-select-section--current',
+                  disabled: true
+                }, '✓ Seçili')
+              ) : (
+                h('button', {
+                  type: 'button',
+                  className: `btn-select-section${hasConflict ? ' btn-select-section--conflict' : ''}`,
+                  onClick: () => {
+                    if (hasConflict) {
+                      setConfirmModalData({
+                        courseCode: activeCourseCode,
+                        component: activeComp,
+                        section: sec,
+                        conflictingCourseNames
+                      });
+                    } else {
+                      onApplySection(activeCourseCode, activeComp, sec, false);
+                      onClose();
+                    }
+                  }
+                }, hasConflict ? 'Çakışıyor' : 'Bu Şubeyi Seç')
+              )
+            )
+          );
+        })
+      )
+    ),
+
+    // Second Confirmation Modal (Çakışma Onayı)
+    confirmModalData ? (
+      h('div', {
+        className: 'confirm-modal-backdrop',
+        onClick: (e) => {
+          e.stopPropagation();
+          setConfirmModalData(null);
+        }
+      },
+        h('div', {
+          className: 'confirm-modal-dialog',
+          onClick: (e) => e.stopPropagation()
+        },
+          h('div', { className: 'confirm-modal-header' },
+            h('div', { className: 'confirm-modal-icon' }, '⚠️'),
+            h('div', null,
+              h('div', { className: 'confirm-modal-title' }, 'Yine de seçmek istiyor musunuz?'),
+              h('div', { className: 'confirm-modal-desc', style: { marginTop: '4px' } },
+                'Bu seçim diğer derslerin şube seçimlerini değiştirebilir.'
+              )
+            )
+          ),
+          h('div', { className: 'confirm-modal-info-box' },
+            h('strong', null, `${confirmModalData.courseCode} Şube ${confirmModalData.section.section} kilitlenecektir.`),
+            h('span', null, `Çakışan dersler serbest bırakılarak sıfır çakışmalı yeni bir program listesi hesaplanacaktır. (${confirmModalData.conflictingCourseNames})`)
+          ),
+          h('div', { className: 'confirm-modal-actions' },
+            h('button', {
+              type: 'button',
+              className: 'btn-confirm-cancel',
+              onClick: (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                setConfirmModalData(null);
+              }
+            }, 'Vazgeç'),
+            h('button', {
+              type: 'button',
+              className: 'btn-confirm-proceed',
+              onClick: (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                const target = confirmModalData;
+                setConfirmModalData(null);
+                onClose();
+                onApplySection(target.courseCode, target.component, target.section, true);
+              }
+            }, 'Yine de Değiştir')
+          )
+        )
+      )
+    ) : null
+  );
+});
+
+// 12. Chatbot Widget (Uygulama İçi Doğal Dil Asistanı)
+const ChatbotWidget = React.memo(function ChatbotWidget({
+  isOpen,
+  onToggle,
+  onExecuteCommand
+}) {
+  const [messages, setMessages] = useState(() => [
+    {
+      id: 'welcome',
+      sender: 'bot',
+      text: 'Merhaba! Ben Ders Programı Asistanınız 🤖.\n\nHoca tercihlerinizi ("Esra Hoca", "Kevser Hoca", "Feyza Yıldırım"), saat isteklerinizi ("sabah olmasın", "öğleden sonra", "10\'dan sonra") veya şube atamalarınızı ("BM101 Şube 2 olsun") bana yazabilirsiniz!',
+      time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+    }
+  ]);
+  const [inputValue, setInputValue] = useState('');
+  const [isProcessing, setIsProcessing] = useState(false);
+  const messagesEndRef = useRef(null);
+  const suggestionsRef = useRef(null);
+
+  useEffect(() => {
+    if (isOpen) {
+      messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    }
+  }, [messages, isOpen]);
+
+  useEffect(() => {
+    const el = suggestionsRef.current;
+    if (!el || !isOpen) return;
+
+    const onWheel = (e) => {
+      if (e.deltaY !== 0 || e.deltaX !== 0) {
+        e.preventDefault();
+        const delta = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+        el.scrollLeft += delta;
+      }
+    };
+
+    el.addEventListener('wheel', onWheel, { passive: false });
+    return () => el.removeEventListener('wheel', onWheel);
+  }, [isOpen]);
+
+  const handleSendMessage = useCallback((textToSend) => {
+    const text = (textToSend || inputValue || '').trim();
+    if (!text || isProcessing) return;
+
+    const userMsg = {
+      id: `user-${Date.now()}`,
+      sender: 'user',
+      text,
+      time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+    };
+
+    setMessages(prev => [...prev, userMsg]);
+    setInputValue('');
+    setIsProcessing(true);
+
+    setTimeout(() => {
+      const result = onExecuteCommand(text);
+      const botMsg = {
+        id: `bot-${Date.now()}`,
+        sender: 'bot',
+        text: result.message,
+        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+      };
+      setMessages(prev => [...prev, botMsg]);
+      setIsProcessing(false);
+    }, 150);
+  }, [inputValue, isProcessing, onExecuteCommand]);
+
+  const handleKeyDown = (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      handleSendMessage();
+    }
+  };
+
+  const handleClearChat = useCallback(() => {
+    setMessages([
+      {
+        id: `welcome-${Date.now()}`,
+        sender: 'bot',
+        text: 'Sohbet temizlendi. Size nasıl yardımcı olabilirim?',
+        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+      }
+    ]);
+  }, []);
+
+  const quickSuggestions = [
+    'Esra Hoca ve sabah olmasın',
+    'Feyza Yıldırım seç',
+    'Kevser Hoca seç',
+    'BM101 Şube 2 olsun',
+    'Cuma boş olsun',
+    'Öğle molası ver',
+    'Tüm filtreleri sıfırla'
+  ];
+
+  return h('div', { className: 'chat-fab-container' },
+    // Floating Action Button
+    h('button', {
+      type: 'button',
+      className: 'chat-fab-btn',
+      onClick: onToggle,
+      title: isOpen ? 'Asistanı Kapat' : 'Ders Programı Asistanı',
+      'aria-label': 'Chatbot Asistanı'
+    },
+      h('div', { className: 'chat-fab-pulse' }),
+      isOpen ? '✕' : '💬'
+    ),
+
+    // Chat Window
+    isOpen ? (
+      h('div', { className: 'chat-window', onClick: (e) => e.stopPropagation() },
+        // Header
+        h('div', { className: 'chat-header' },
+          h('div', { className: 'chat-header__info' },
+            h('div', { className: 'chat-header__avatar' }, '🤖'),
+            h('div', null,
+              h('div', { className: 'chat-header__title' }, 'Program Asistanı'),
+              h('div', { className: 'chat-header__status' },
+                h('span', { className: 'chat-header__status-dot' }),
+                'Çevrimiçi · Doğal Dil ile Filtrele'
+              )
+            )
+          ),
+          h('div', { className: 'chat-header__actions' },
+            h('button', {
+              type: 'button',
+              className: 'chat-header__btn',
+              title: 'Sohbeti Temizle',
+              onClick: handleClearChat
+            }, '🗑️'),
+            h('button', {
+              type: 'button',
+              className: 'chat-header__btn',
+              title: 'Kapat',
+              onClick: onToggle
+            }, '✕')
+          )
+        ),
+
+        // Quick Suggestions
+        h('div', { className: 'chat-suggestions', ref: suggestionsRef },
+          quickSuggestions.map((sug, idx) =>
+            h('button', {
+              key: idx,
+              type: 'button',
+              className: 'chat-chip',
+              onClick: () => handleSendMessage(sug)
+            }, `💬 ${sug}`)
+          )
+        ),
+
+        // Messages List
+        h('div', { className: 'chat-messages' },
+          messages.map(msg =>
+            h('div', {
+              key: msg.id,
+              className: `chat-message chat-message--${msg.sender}`
+            },
+              h('div', { className: 'chat-bubble' }, msg.text),
+              h('span', { className: 'chat-time' }, msg.time)
+            )
+          ),
+          h('div', { ref: messagesEndRef })
+        ),
+
+        // Input Area
+        h('div', { className: 'chat-input-area' },
+          h('input', {
+            type: 'text',
+            className: 'chat-input',
+            placeholder: 'Örn: Esra Hoca olsun ve sabah olmasın...',
+            value: inputValue,
+            onChange: (e) => setInputValue(e.target.value),
+            onKeyDown: handleKeyDown
+          }),
+          h('button', {
+            type: 'button',
+            className: 'chat-send-btn',
+            disabled: !inputValue.trim() || isProcessing,
+            onClick: () => handleSendMessage()
+          }, '➤')
+        )
+      )
+    ) : null
+  );
+});
+
+// ============================================================
+// MAIN APPLICATION COMPONENT
+// ============================================================
+function App() {
+  // Theme state with localStorage persistence
+  const [theme, setTheme] = useState(() => {
+    return localStorage.getItem('ders_programi_theme') || 'dark';
+  });
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    if (theme === 'light') {
+      document.body.classList.add('light');
+      document.body.classList.remove('dark');
+    } else {
+      document.body.classList.add('dark');
+      document.body.classList.remove('light');
+    }
+    localStorage.setItem('ders_programi_theme', theme);
+  }, [theme]);
+
+  const handleToggleTheme = useCallback(() => {
+    setTheme(prev => (prev === 'dark' ? 'light' : 'dark'));
+  }, []);
+
+  // Course & Schedule State
+  const [courseData, setCourseData] = useState(() => DEFAULT_DATA);
+  const [freeDays, setFreeDays] = useState(['Cuma']);
+  const [instructorFilters, setInstructorFilters] = useState(() => {
+    const map = extractInstructorsByCourse(DEFAULT_DATA.courses);
+    const filters = {};
+    for (const [code, insts] of Object.entries(map)) {
+      filters[code] = insts.map(i => i.name);
+    }
+    return filters;
+  });
+
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const pendingTargetScheduleRef = useRef(null);
+  const [activePopover, setActivePopover] = useState(null);
+  const [isExportMenuOpen, setIsExportMenuOpen] = useState(false);
+  const [isFeedbackOpen, setIsFeedbackOpen] = useState(false);
+
+  // ── FAZ 2: New State ──
+  const [lunchBreakFilter, setLunchBreakFilter] = useState(false);
+  const [sleepyFilter, setSleepyFilter] = useState(false);
+  const [historyNoGapFilter, setHistoryNoGapFilter] = useState(false);
+  const [toastData, setToastData] = useState(null);
+  const [savedSchedules, setSavedSchedules] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem('saved_schedules') || '[]');
+    } catch { return []; }
+  });
+
+  // ── FAZ 4: Manuel Şube Seçimi & Chatbot State ──
+  const [customSchedule, setCustomSchedule] = useState(null);
+  const [sectionModalData, setSectionModalData] = useState(null);
+  const [lockedSections, setLockedSections] = useState({});
+  const [isChatOpen, setIsChatOpen] = useState(false);
+
+  // Persist saved schedules to localStorage
+  useEffect(() => {
+    localStorage.setItem('saved_schedules', JSON.stringify(savedSchedules));
+  }, [savedSchedules]);
+
+  // Toast auto-dismiss is handled with hover-to-pause within ToastNotification component
+
+  // Check if TAR101 exists in course data
+  const hasTAR101 = useMemo(() => {
+    if (!courseData) return false;
+    return courseData.courses.some(c => c.code === 'TAR101');
+  }, [courseData]);
+
+  const instructorsByCourse = useMemo(() => {
+    if (!courseData) return {};
+    return extractInstructorsByCourse(courseData.courses);
+  }, [courseData]);
+
+  const allCourseCodes = useMemo(() => {
+    if (!courseData) return [];
+    return courseData.courses.map(c => c.code);
+  }, [courseData]);
+
+  // Memoized schedules generation
+  const schedules = useMemo(() => {
+    if (!courseData) return null;
+    return generateSchedules(courseData.courses, freeDays, instructorFilters, 500, lockedSections);
+  }, [courseData, freeDays, instructorFilters, lockedSections]);
+
+  // ── FAZ 2: Post-filter with smart filters (AND logic) ──
+  const filteredSchedules = useMemo(() => {
+    if (!schedules) return null;
+    if (!lunchBreakFilter && !sleepyFilter && !historyNoGapFilter) return schedules;
+
+    return schedules.filter(sch => {
+      // 1. Lunch Break Filter (12:30 - 13:20) ile N-1 Toleransı:
+      // Programdaki aktif ders günlerini say. 12:30-13:20 aralığında ders çakışması olan gün sayısını hesapla.
+      // Çakışma sayısı en fazla 1 (<= 1) olan programları da filtreyi geçmiş kabul et.
+      if (lunchBreakFilter) {
+        const LUNCH_START = 750; // 12:30 = 750 dk
+        const LUNCH_END = 800;   // 13:20 = 800 dk
+        const daysWithLunchConflict = new Set();
+        for (const slot of sch.slots) {
+          const sStart = timeToMinutes(slot.start);
+          const sEnd = timeToMinutes(slot.end);
+          // Katı < ve > sınır kontrolü: 13:30'da başlayan ders (810 dk) < 800 olmadığı için çakışmaz
+          if (sStart < LUNCH_END && sEnd > LUNCH_START) {
+            daysWithLunchConflict.add(slot.day);
+          }
+        }
+        if (daysWithLunchConflict.size > 1) return false;
+      }
+
+      // 2. Sleepy Filter (Toleranslı Algoritma — N-1 Kuralı):
+      // Programdaki günlerin en fazla 1 tanesinde 10:00'dan önce başlayan ders bulunmasına izin ver.
+      // Geri kalan tüm aktif günlerde dersler 10:00 veya sonrasında başlamalıdır.
+      if (sleepyFilter) {
+        const daysWithEarlySlot = new Set();
+        for (const slot of sch.slots) {
+          if (timeToMinutes(slot.start) < 600) { // 10:00 öncesi (08:30, 09:30)
+            daysWithEarlySlot.add(slot.day);
+          }
+        }
+        if (daysWithEarlySlot.size > 1) return false;
+      }
+
+      // 3. History No Gap (TAR101): TAR101 must be back-to-back with another course on same day
+      if (historyNoGapFilter && hasTAR101) {
+        const tar101Slots = sch.slots.filter(s => s.courseCode === 'TAR101');
+        if (tar101Slots.length > 0) {
+          const hasBackToBack = tar101Slots.every(tarSlot => {
+            const tarStart = timeToMinutes(tarSlot.start);
+            const tarEnd = timeToMinutes(tarSlot.end);
+            const sameDayOtherSlots = sch.slots.filter(s =>
+              s.day === tarSlot.day && s.courseCode !== 'TAR101'
+            );
+            if (sameDayOtherSlots.length === 0) return true; // TAR101 alone on that day is fine
+            // Check if any other course ends right when TAR101 starts or starts right when TAR101 ends
+            return sameDayOtherSlots.some(other => {
+              const otherEnd = timeToMinutes(other.end);
+              const otherStart = timeToMinutes(other.start);
+              // Allow 10 min gap tolerance (e.g., 17:20 end -> 17:30 start)
+              return Math.abs(otherEnd - tarStart) <= 10 || Math.abs(tarEnd - otherStart) <= 10;
+            });
+          });
+          if (!hasBackToBack) return false;
+        }
+      }
+
+      return true;
+    });
+  }, [schedules, lunchBreakFilter, sleepyFilter, historyNoGapFilter, hasTAR101]);
+
+  // Reset index when filtered schedules change, or jump to pending target schedule
+  useEffect(() => {
+    if (!filteredSchedules || filteredSchedules.length === 0) {
+      setCurrentIndex(0);
+      pendingTargetScheduleRef.current = null;
+      return;
+    }
+    if (pendingTargetScheduleRef.current) {
+      const targetKey = pendingTargetScheduleRef.current;
+      const foundIdx = filteredSchedules.findIndex(s => JSON.stringify(s.selections) === targetKey);
+      if (foundIdx >= 0) {
+        setCurrentIndex(foundIdx);
+      } else {
+        setCurrentIndex(0);
+      }
+      pendingTargetScheduleRef.current = null;
+    } else {
+      setCurrentIndex(0);
+    }
+  }, [filteredSchedules]);
+
+  // Handlers
+  const handleDayToggle = useCallback((day) => {
+    setFreeDays(prev => prev.includes(day) ? prev.filter(d => d !== day) : [...prev, day]);
+  }, []);
+
+  const handleFridayToggle = useCallback(() => {
+    setFreeDays(prev => prev.includes('Cuma') ? prev.filter(d => d !== 'Cuma') : [...prev, 'Cuma']);
+  }, []);
+
+  const handleInstructorToggle = useCallback((courseCode, instName) => {
+    setInstructorFilters(prev => {
+      const cur = prev[courseCode] ? [...prev[courseCode]] : [];
+      const updated = cur.includes(instName) ? cur.filter(x => x !== instName) : [...cur, instName];
+      return { ...prev, [courseCode]: updated };
+    });
+  }, []);
+
+  const handleSelectAll = useCallback((courseCode) => {
+    const list = instructorsByCourse[courseCode] || [];
+    setInstructorFilters(prev => ({ ...prev, [courseCode]: list.map(i => i.name) }));
+  }, [instructorsByCourse]);
+
+  const handleClearAll = useCallback((courseCode) => {
+    setInstructorFilters(prev => ({ ...prev, [courseCode]: [] }));
+  }, []);
+
+  const handleBlockClick = useCallback((block, rect) => {
+    setActivePopover({
+      block,
+      x: Math.min(rect.right + 10, window.innerWidth - 370),
+      y: Math.min(rect.top, window.innerHeight - 320)
+    });
+  }, []);
+
+  const handleClosePopover = useCallback(() => {
+    setActivePopover(null);
+  }, []);
+
+  const handleToggleExportMenu = useCallback(() => {
+    setIsExportMenuOpen(prev => !prev);
+  }, []);
+
+  // ── FAZ 2: Smart filter toggles ──
+  const handleLunchBreakToggle = useCallback(() => {
+    setLunchBreakFilter(prev => !prev);
+  }, []);
+
+  const handleSleepyToggle = useCallback(() => {
+    setSleepyFilter(prev => !prev);
+  }, []);
+
+  const handleHistoryNoGapToggle = useCallback(() => {
+    setHistoryNoGapFilter(prev => !prev);
+  }, []);
+
+  // ── FAZ 2: Dev toast ──
+  const handleShowDevToast = useCallback(() => {
+    setToastData({
+      icon: '🚧',
+      message: 'Henüz geliştirme aşamasında! Diğer bölümler yakında eklenecek.',
+      type: 'warning'
+    });
+  }, []);
+
+  const handleDismissToast = useCallback(() => {
+    setToastData(prev => prev ? { ...prev, exiting: true } : null);
+    setTimeout(() => setToastData(null), 250);
+  }, []);
+
+  // ── FAZ 2: Bookmark handlers ──
+  const isCurrentSaved = useMemo(() => {
+    const current = customSchedule || (filteredSchedules && filteredSchedules[currentIndex]) || null;
+    if (!current) return false;
+    return savedSchedules.some(s =>
+      JSON.stringify(s.selections) === JSON.stringify(current.selections)
+    );
+  }, [filteredSchedules, currentIndex, customSchedule, savedSchedules]);
+
+  const handleToggleBookmark = useCallback(() => {
+    const current = customSchedule || (filteredSchedules && filteredSchedules[currentIndex]) || null;
+    if (!current) return;
+
+    const selKey = JSON.stringify(current.selections);
+    const exists = savedSchedules.findIndex(s => JSON.stringify(s.selections) === selKey);
+
+    if (exists >= 0) {
+      setSavedSchedules(prev => prev.filter((_, i) => i !== exists));
+      setToastData({ icon: '🗑️', message: 'Program favorilerden kaldırıldı.', type: 'warning' });
+    } else {
+      // Tam kopya (deep snapshot) olarak kaydet
+      const snapshotSelections = JSON.parse(JSON.stringify(current.selections));
+      const snapshotSlots = JSON.parse(JSON.stringify(current.slots));
+      const snapshotScore = JSON.parse(JSON.stringify(current.score));
+
+      setSavedSchedules(prev => [...prev, {
+        originalIndex: customSchedule ? (customSchedule.originalIndex ?? 0) : currentIndex,
+        selections: snapshotSelections,
+        slots: snapshotSlots,
+        score: snapshotScore,
+        savedAt: new Date().toISOString()
+      }]);
+      setToastData({ icon: '⭐', message: 'Program favorilere kaydedildi!', type: 'warning' });
+    }
+  }, [filteredSchedules, currentIndex, customSchedule, savedSchedules]);
+
+  const handleRemoveSaved = useCallback((idx) => {
+    setSavedSchedules(prev => prev.filter((_, i) => i !== idx));
+    setToastData({ icon: '🗑️', message: 'Favori kaldırıldı.', type: 'warning' });
+  }, []);
+
+  // ── FAZ 3: Global Reset ──
+  const handleGlobalReset = useCallback(() => {
+    const map = extractInstructorsByCourse(courseData ? courseData.courses : DEFAULT_DATA.courses);
+    const resetFilters = {};
+    for (const [code, insts] of Object.entries(map)) {
+      resetFilters[code] = insts.map(i => i.name);
+    }
+    setInstructorFilters(resetFilters);
+    setLockedSections({});
+    setFreeDays([]);
+    setLunchBreakFilter(false);
+    setSleepyFilter(false);
+    setHistoryNoGapFilter(false);
+    setCustomSchedule(null);
+    setCurrentIndex(0);
+    setToastData({ icon: '🔄', message: 'Tüm filtreler ve kısıtlar varsayılan durumuna sıfırlandı.', type: 'warning' });
+  }, [courseData]);
+
+  // ── FAZ 4: Manuel Şube Seçimi & Chatbot Handlers ──
+  const handleOpenSectionModal = useCallback((unitData) => {
+    if (unitData) {
+      setSectionModalData({
+        courseCode: unitData.courseCode,
+        component: unitData.component || 'all',
+        currentSection: unitData.section || unitData.currentSection || 1
+      });
+    } else {
+      const firstCourse = courseData ? courseData.courses[0]?.code : DEFAULT_DATA.courses[0]?.code;
+      setSectionModalData({
+        courseCode: firstCourse || 'BM101',
+        component: 'all',
+        currentSection: 1
+      });
+    }
+  }, [courseData]);
+
+  const handleApplyManualSection = useCallback((courseCode, component, targetSection, isForcedConflict) => {
+    const baseSchedule = customSchedule || (filteredSchedules && filteredSchedules[currentIndex]) || null;
+    const courses = courseData ? courseData.courses : DEFAULT_DATA.courses;
+    const targetCourse = courses.find(c => c.code === courseCode);
+    if (!targetCourse) return;
+
+    const compType = component || 'all';
+    const targetUnitId = targetCourse.type === 'common' ? courseCode : `${courseCode}_${compType}`;
+
+    // 1. Yeni seçilen şube kuralı hazırlanır
+    const nextLocked = { ...lockedSections, [targetUnitId]: targetSection.section };
+
+    // Hedef dersin hocası filtrelenmişse aç
+    let nextInstructorFilters = { ...instructorFilters };
+    if (targetSection.instructor) {
+      const curInsts = nextInstructorFilters[courseCode] || [];
+      if (!curInsts.includes(targetSection.instructor)) {
+        nextInstructorFilters[courseCode] = [...curInsts, targetSection.instructor];
+      }
+    }
+
+    // Seçilen şubenin ders günleri freeDays içindeyse o günleri serbest bırak
+    let updatedFreeDays = [...freeDays];
+    const targetDays = new Set(targetSection.slots.map(s => s.day));
+    if (updatedFreeDays.some(d => targetDays.has(d))) {
+      updatedFreeDays = updatedFreeDays.filter(d => !targetDays.has(d));
+    }
+
+    // 2. Mevcut programda bu şube ile çakışan diğer derslerin şubeleri serbest bırakılsın
+    if (baseSchedule) {
+      baseSchedule.selections.forEach(sel => {
+        if (sel.courseCode === courseCode && (compType === 'all' || sel.component === compType)) return;
+        const hasTimeConflict = sel.slots.some(s =>
+          targetSection.slots.some(ts => doTimesOverlap(s, ts))
+        );
+        if (hasTimeConflict) {
+          // Çakışan ders serbest bırakılıyor: kilitlerden kaldır
+          const confUnitId = sel.unitId || (sel.component === 'all' ? sel.courseCode : `${sel.courseCode}_${sel.component}`);
+          delete nextLocked[confUnitId];
+          // Çakışan ders için tüm hocaları açarak sıfır çakışmalı alternatif bulma alanını genişlet
+          const allInstsForCourse = (instructorsByCourse[sel.courseCode] || []).map(i => i.name);
+          if (allInstsForCourse.length > 0) {
+            nextInstructorFilters[sel.courseCode] = allInstsForCourse;
+          }
+        }
+      });
+    }
+
+    // 3. AŞAMALI ÇÖZÜMLEME MOTORU (Tüm olasılıkları dene ve uygun sonuçları bul)
+    // Aşama 1: Serbest bırakılan çakışan derslerle mevcut kısıtlar altında dene
+    let calculatedSchedules = generateSchedules(courses, updatedFreeDays, nextInstructorFilters, 500, nextLocked, baseSchedule ? baseSchedule.selections : []);
+
+    // Aşama 2: Sonuç yoksa boş gün kısıtlarını (freeDays) tamamen kaldırıp dene
+    if (calculatedSchedules.length === 0 && updatedFreeDays.length > 0) {
+      updatedFreeDays = [];
+      calculatedSchedules = generateSchedules(courses, [], nextInstructorFilters, 500, nextLocked, baseSchedule ? baseSchedule.selections : []);
+    }
+
+    // Aşama 3: Sonuç yoksa diğer tüm derslerin hoca kısıtlarını serbest bırak (üniversite müfredatındaki tüm şubeleri tara)
+    if (calculatedSchedules.length === 0) {
+      for (const c of courses) {
+        if (c.code !== courseCode) {
+          const allInsts = (instructorsByCourse[c.code] || []).map(i => i.name);
+          if (allInsts.length > 0) {
+            nextInstructorFilters[c.code] = allInsts;
+          }
+        }
+      }
+      calculatedSchedules = generateSchedules(courses, updatedFreeDays, nextInstructorFilters, 500, nextLocked, baseSchedule ? baseSchedule.selections : []);
+    }
+
+    // Aşama 4: Sonuç yoksa daha önceki diğer ders kilitlerini serbest bırak, YALNIZCA bu seçilen şubeyi kilitle
+    if (calculatedSchedules.length === 0 && Object.keys(nextLocked).length > 1) {
+      const singleLock = { [targetUnitId]: targetSection.section };
+      calculatedSchedules = generateSchedules(courses, updatedFreeDays, nextInstructorFilters, 500, singleLock, baseSchedule ? baseSchedule.selections : []);
+      if (calculatedSchedules.length > 0) {
+        Object.keys(nextLocked).forEach(k => { if (k !== targetUnitId) delete nextLocked[k]; });
+      }
+    }
+
+    // 4. EĞER HİÇBİR ŞEKİLDE UYGUN ÇAKIŞMASIZ PROGRAM BULUNAMIYORSA:
+    // (Örn. FIZ103 Şube 3 veya MATH101 Şube 1, tek şubeli zorunlu BM103 ile aynı saatte çakışıyorsa matematiksel olarak sıfır çakışmalı program imkansızdır)
+    if (calculatedSchedules.length === 0) {
+      // KULLANICININ İSTEDİĞİ GİBİ:
+      // Sayfayı boş ekrana düşürme; son varsayılan/aktif program ekranda kalsın, kullanıcıya bilgi ver!
+      setSectionModalData(null);
+      setToastData({
+        icon: '⚠️',
+        message: `${courseCode} Şube ${targetSection.section} tek şubeli zorunlu derslerle (BM103 vb.) doğrudan çakıştığı için uygun program bulunamadı. Son geçerli programınız korundu.`,
+        type: 'warning'
+      });
+      return;
+    }
+
+    // 5. UYGUN SONUÇLAR BULUNDU:
+    // Akıllı filtreler bu yeni sonuçları sıfıra düşürmesin diye esnet
+    setLunchBreakFilter(false);
+    setSleepyFilter(false);
+    setHistoryNoGapFilter(false);
+
+    setLockedSections(nextLocked);
+    setInstructorFilters(nextInstructorFilters);
+    if (updatedFreeDays.length !== freeDays.length) {
+      setFreeDays(updatedFreeDays);
+    }
+    setCustomSchedule(null);
+    setCurrentIndex(0);
+    setSectionModalData(null);
+
+    const matchCount = calculatedSchedules.length;
+    setToastData({
+      icon: '✨',
+      message: `${courseCode} Şube ${targetSection.section} kilitlendi. Sıfır çakışmalı ${matchCount} uygun program bulundu! 🎉`,
+      type: 'success'
+    });
+  }, [lockedSections, instructorFilters, freeDays, customSchedule, filteredSchedules, currentIndex, courseData, instructorsByCourse]);
+
+  const handleChatbotCommand = useCallback((rawQuery) => {
+    const norm = normalizeTurkish(rawQuery);
+    const courses = courseData ? courseData.courses : DEFAULT_DATA.courses;
+    const actions = [];
+
+    // 1. Reset check
+    if (/(?:sifirla|reset|temizle|varsayilan|tum filtreleri kaldir|basa don)/i.test(norm)) {
+      const map = extractInstructorsByCourse(courses);
+      const resetFilters = {};
+      for (const [code, insts] of Object.entries(map)) {
+        resetFilters[code] = insts.map(i => i.name);
+      }
+      setInstructorFilters(resetFilters);
+      setLockedSections({});
+      setFreeDays([]);
+      setLunchBreakFilter(false);
+      setSleepyFilter(false);
+      setHistoryNoGapFilter(false);
+      setCustomSchedule(null);
+      setCurrentIndex(0);
+      return {
+        success: true,
+        count: 0,
+        message: 'Tüm filtreler ve kısıtlar varsayılan durumuna sıfırlandı. Tüm şube ve programlar yeniden aktif!'
+      };
+    }
+
+    let nextInstructorFilters = { ...instructorFilters };
+    let nextFreeDays = [...freeDays];
+    let nextLunch = lunchBreakFilter;
+    let nextSleepy = sleepyFilter;
+    let nextHistory = historyNoGapFilter;
+    let manualAssignment = null;
+
+    // 2. Instructor check
+    const allInstsWithCourse = [];
+    courses.forEach(c => {
+      const instList = instructorsByCourse[c.code] || [];
+      instList.forEach(inst => {
+        allInstsWithCourse.push({
+          courseCode: c.code,
+          courseName: c.name,
+          name: inst.name,
+          normName: normalizeTurkish(inst.name)
+        });
+      });
+    });
+
+    allInstsWithCourse.forEach(item => {
+      const parts = item.normName.split(' ').filter(p => !['doc', 'dr', 'prof', 'ogr', 'gor', 'uyesi', 'ars'].includes(p) && p.length > 2);
+      const isMentioned = parts.some(part => norm.includes(part));
+      if (isMentioned) {
+        const isNegated = new RegExp(`(?:${parts.join('|')})(?:\\s+(?:hoca|hocam|ogretim|uyesi))*\\s*(?:olmasin|istemiyorum|haric|harici|cikar|olmasa)`, 'i').test(norm);
+        if (isNegated) {
+          nextInstructorFilters[item.courseCode] = (nextInstructorFilters[item.courseCode] || []).filter(x => x !== item.name);
+          actions.push(`${item.name.split(' ').slice(-1)[0]} Hoca (${item.courseCode}) filtresi kaldırıldı`);
+        } else {
+          nextInstructorFilters[item.courseCode] = [item.name];
+          const shortName = item.name.includes('Esra') ? 'Esra Hoca'
+            : item.name.includes('Feyza') ? 'Feyza Yıldırım'
+            : item.name.includes('Hüseyin') ? 'Hüseyin Hoca'
+            : item.name.includes('Kevser') ? 'Kevser Hoca'
+            : item.name.includes('Şerife') ? 'Şerife Hoca'
+            : item.name.includes('Yunus') ? 'Yunus Hoca'
+            : item.name.includes('Kıvanç') ? 'Kıvanç Hoca'
+            : item.name.split(' ').slice(-1)[0] + ' Hoca';
+          actions.push(`${shortName} seçildi`);
+        }
+      }
+    });
+
+    // 3. Time / Sleepy check
+    if (/(?:sabah\s*olmasin|sabah\s*ders\s*istemiyorum|erken\s*olmasin|uykucu|gec\s*baslasin|10\s*dan\s*sonra|10\s*00\s*dan\s*sonra|10\s*dan\s*sonraya|ogleden\s*sonra)/i.test(norm)) {
+      nextSleepy = true;
+      actions.push('dersler 10:00 sonrasına ayarlandı');
+    } else if (/(?:sabah\s*olsun|uykucu\s*kapat|erken\s*olabilir)/i.test(norm)) {
+      nextSleepy = false;
+      actions.push('erken saat kısıtlaması kaldırıldı');
+    }
+
+    // 4. Lunch break check
+    if (/(?:ogle\s*molasi|ogle\s*arasi|yemek\s*arasi|12\s*30\s*bos|ogle\s*yemegi)/i.test(norm)) {
+      if (/(?:olmasin|kapat|istemiyorum)/i.test(norm)) {
+        nextLunch = false;
+        actions.push('öğle molası filtresi kapatıldı');
+      } else {
+        nextLunch = true;
+        actions.push('öğle molası bırakıldı');
+      }
+    }
+
+    // 5. Free Day check
+    if (/(?:cuma\s*bos|cuma\s*tatil|cuma\s*olmasin|cuma\s*ders\s*istemiyorum|cumayi\s*bos)/i.test(norm)) {
+      if (!nextFreeDays.includes('Cuma')) nextFreeDays.push('Cuma');
+      actions.push('Cuma tatil yapıldı');
+    } else if (/(?:cuma\s*ac|cuma\s*ders\s*olsun|cumaya\s*ders)/i.test(norm)) {
+      nextFreeDays = nextFreeDays.filter(d => d !== 'Cuma');
+      actions.push('Cuma derslere açıldı');
+    }
+
+    ['pazartesi', 'sali', 'carsamba', 'persembe'].forEach(dName => {
+      const dayCap = dName === 'pazartesi' ? 'Pazartesi' : dName === 'sali' ? 'Salı' : dName === 'carsamba' ? 'Çarşamba' : 'Perşembe';
+      if (new RegExp(`${dName}\\s*(?:bos|tatil|olmasin)`, 'i').test(norm)) {
+        if (!nextFreeDays.includes(dayCap)) nextFreeDays.push(dayCap);
+        actions.push(`${dayCap} tatil yapıldı`);
+      }
+    });
+
+    // 6. Section assignment (e.g., "BM101 Şube 2 olsun", "fizik 3. şube")
+    const secMatch = norm.match(/(bm101|bm103|mat199|fiz103|math101|eng103|tar101|fizik|matematik|programlama)\s*(?:dersi)?\s*(?:sube|subesi|s\.|ş\.|s|ş)?\s*(\d+)/i);
+    if (secMatch) {
+      let rawCode = secMatch[1].toUpperCase();
+      if (rawCode === 'FIZIK') rawCode = 'FIZ103';
+      if (rawCode === 'MATEMATIK') rawCode = 'MATH101';
+      if (rawCode === 'PROGRAMLAMA') rawCode = 'BM101';
+      const targetSecNum = parseInt(secMatch[2], 10);
+      const targetCourse = courses.find(c => c.code === rawCode);
+      if (targetCourse) {
+        manualAssignment = { course: targetCourse, sectionNum: targetSecNum };
+        actions.push(`${targetCourse.code} Şube ${targetSecNum} olarak ayarlandı`);
+      }
+    }
+
+    // 7. History gapless check
+    if (/(?:tarih\s*bosluksuz|tarihi\s*yolda|tar101\s*araliksiz)/i.test(norm)) {
+      nextHistory = true;
+      actions.push('tarih dersi boşluksuz ayarlandı');
+    }
+
+    if (actions.length === 0) {
+      return {
+        success: false,
+        count: 0,
+        message: 'Anlayamadım. Örneğin şunları yazabilirsiniz:\n• "Esra Hoca ve sabah olmasın"\n• "Feyza Yıldırım seç"\n• "BM101 Şube 2 olsun"\n• "Cuma boş olsun"\n• "Öğle molası ver"\n• "Tüm filtreleri sıfırla"'
+      };
+    }
+
+    // Simulate result count
+    const simSchedules = generateSchedules(courses, nextFreeDays, nextInstructorFilters, 500);
+    const simFiltered = simSchedules.filter(sch => {
+      if (nextLunch) {
+        const LUNCH_START = 750, LUNCH_END = 800;
+        const daysWithLunch = new Set();
+        for (const slot of sch.slots) {
+          if (timeToMinutes(slot.start) < LUNCH_END && timeToMinutes(slot.end) > LUNCH_START) {
+            daysWithLunch.add(slot.day);
+          }
+        }
+        if (daysWithLunch.size > 1) return false;
+      }
+      if (nextSleepy) {
+        const daysWithEarly = new Set();
+        for (const slot of sch.slots) {
+          if (timeToMinutes(slot.start) < 600) daysWithEarly.add(slot.day);
+        }
+        if (daysWithEarly.size > 1) return false;
+      }
+      if (nextHistory && hasTAR101) {
+        const tarSlots = sch.slots.filter(s => s.courseCode === 'TAR101');
+        if (tarSlots.length > 0) {
+          const hasBackToBack = tarSlots.every(tarSlot => {
+            const tarStart = timeToMinutes(tarSlot.start);
+            const tarEnd = timeToMinutes(tarSlot.end);
+            const sameDayOthers = sch.slots.filter(s => s.day === tarSlot.day && s.courseCode !== 'TAR101');
+            if (sameDayOthers.length === 0) return true;
+            return sameDayOthers.some(other => {
+              const oEnd = timeToMinutes(other.end);
+              const oStart = timeToMinutes(other.start);
+              return Math.abs(oEnd - tarStart) <= 10 || Math.abs(tarEnd - oStart) <= 10;
+            });
+          });
+          if (!hasBackToBack) return false;
+        }
+      }
+      return true;
+    });
+
+    // Apply all filter state updates simultaneously
+    setInstructorFilters(nextInstructorFilters);
+    setFreeDays(nextFreeDays);
+    setSleepyFilter(nextSleepy);
+    setLunchBreakFilter(nextLunch);
+    setHistoryNoGapFilter(nextHistory);
+    setCustomSchedule(null);
+    setCurrentIndex(0);
+
+    if (manualAssignment) {
+      const { course, sectionNum } = manualAssignment;
+      const comp = course.type === 'departmental' ? 'theory' : 'all';
+      const compObj = course.type === 'departmental' ? course.components.find(c => c.component === comp) : course.components[0];
+      const targetSec = compObj?.sections.find(s => s.section === sectionNum);
+      if (targetSec) {
+        handleApplyManualSection(course.code, comp, targetSec, false);
+      }
+    }
+
+    const matchingCount = simFiltered.length;
+    const actionText = actions.join(' ve ');
+    const capitalized = actionText.charAt(0).toUpperCase() + actionText.slice(1);
+
+    const finalMsg = matchingCount > 0
+      ? `${capitalized}. Uygun ${matchingCount} program bulundu! 🎉`
+      : `${capitalized}, ancak bu kriterlere uygun çakışmasız program bulunamadı. Filtreleri esnetmeyi veya 'sıfırla' demeyi deneyebilirsiniz.`;
+
+    return {
+      success: true,
+      count: matchingCount,
+      message: finalMsg
+    };
+  }, [courseData, instructorFilters, freeDays, lunchBreakFilter, sleepyFilter, historyNoGapFilter, instructorsByCourse, hasTAR101, handleApplyManualSection]);
+
+  // ── FAZ 3: State Snapshot Hydration (Kayıtlı Programı Doğrudan Geri Yükleme) ──
+  const handleLoadSavedSchedule = useCallback((saved) => {
+    if (!saved || !saved.slots || !saved.selections) return;
+
+    // 1. Kaydedilen programdaki ders ve hocaları analiz et
+    const newFilters = {};
+    for (const code of allCourseCodes) {
+      newFilters[code] = [];
+    }
+    saved.slots.forEach(slot => {
+      if (slot.courseCode && slot.instructor) {
+        if (!newFilters[slot.courseCode]) {
+          newFilters[slot.courseCode] = [];
+        }
+        if (!newFilters[slot.courseCode].includes(slot.instructor)) {
+          newFilters[slot.courseCode].push(slot.instructor);
+        }
+      }
+    });
+    // Hoca bilgisi belirtilmemiş dersler için tüm hocaları koru
+    for (const code of allCourseCodes) {
+      if (!newFilters[code] || newFilters[code].length === 0) {
+        const instList = instructorsByCourse[code] || [];
+        newFilters[code] = instList.map(i => i.name);
+      }
+    }
+
+    // 2. Kayıtlı programdaki günlerle çakışan freeDays varsa kaldır (sol panel ile senkronizasyon)
+    const daysInSaved = new Set(saved.slots.map(s => s.day));
+    setFreeDays(prev => prev.filter(d => !daysInSaved.has(d)));
+
+    // 3. Sol paneldeki hoca seçim filtrelerini kaydedilen programdaki hocalara göre senkronize et
+    setInstructorFilters(newFilters);
+
+    // 4. Doğrudan o snapshot'taki dersleri, şubeleri ve hocaları aktif tablo görünümüne enjekte et (hydrate/override)
+    const hydratedSchedule = {
+      selections: JSON.parse(JSON.stringify(saved.selections)),
+      slots: JSON.parse(JSON.stringify(saved.slots)),
+      score: JSON.parse(JSON.stringify(saved.score)),
+      isCustom: true,
+      isSavedHydrated: true,
+      originalIndex: saved.originalIndex
+    };
+    setCustomSchedule(hydratedSchedule);
+
+    // 5. Görüntüleyiciye yumuşak kaydır ve kullanıcıya bilgi ver
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setToastData({
+      icon: '⭐',
+      message: `Program #${saved.originalIndex + 1} eksiksiz geri yüklendi (Hoca filtreleri senkronize edildi).`,
+      type: 'warning'
+    });
+  }, [allCourseCodes, instructorsByCourse]);
+
+  // Global click listener to close popover / export menu
+  useEffect(() => {
+    const onGlobalClick = () => {
+      setActivePopover(null);
+      setIsExportMenuOpen(false);
+    };
+    window.addEventListener('click', onGlobalClick);
+    return () => window.removeEventListener('click', onGlobalClick);
+  }, []);
+
+  // Keyboard navigation — use filteredSchedules
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if (!filteredSchedules || filteredSchedules.length === 0) return;
+      if (e.target.tagName === 'INPUT') return;
+      const total = filteredSchedules.length;
+
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        setCurrentIndex(i => Math.max(0, i - 1));
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        setCurrentIndex(i => Math.min(total - 1, i + 1));
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        setCurrentIndex(0);
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        setCurrentIndex(total - 1);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [filteredSchedules]);
+
+  const currentSchedule = customSchedule || (filteredSchedules && filteredSchedules[currentIndex]) || null;
+
+  return h('div', { className: 'app' },
+    // Toast
+    h(ToastNotification, { toast: toastData, onDismiss: handleDismissToast }),
+
+    // Enhanced Header
+    h(HeaderEnhanced, { theme, onToggleTheme: handleToggleTheme, onShowDevToast: handleShowDevToast }),
+
+    h('div', { className: 'main-layout' },
+      h('div', { className: 'sidebar' },
+        h(CourseInput, { courseData }),
+        h(GlobalResetButton, { onReset: handleGlobalReset }),
+        h(ConstraintPanel, {
+          freeDays,
+          onDayToggle: handleDayToggle,
+          onFridayToggle: handleFridayToggle
+        }),
+        // Smart Filters Panel
+        h(SmartFiltersPanel, {
+          lunchBreak: lunchBreakFilter,
+          onLunchBreakToggle: handleLunchBreakToggle,
+          sleepy: sleepyFilter,
+          onSleepyToggle: handleSleepyToggle,
+          historyNoGap: historyNoGapFilter,
+          onHistoryNoGapToggle: handleHistoryNoGapToggle,
+          hasTAR101
+        }),
+        h(InstructorFiltersPanel, {
+          instructorsByCourse,
+          instructorFilters,
+          onInstructorToggle: handleInstructorToggle,
+          onSelectAll: handleSelectAll,
+          onClearAll: handleClearAll
+        })
+      ),
+
+      h('div', null,
+        !filteredSchedules ? (
+          h('div', { className: 'panel' },
+            h('div', { className: 'empty-state' },
+              h('div', { className: 'empty-state__icon' }, '🎓'),
+              h('div', { className: 'empty-state__title' }, 'Program Oluşturmaya Hazır')
+            )
+          )
+        ) : filteredSchedules.length === 0 && !customSchedule ? (
+          h('div', { className: 'panel' },
+            h('div', { className: 'empty-state' },
+              h('div', { className: 'empty-state__icon' }, '🔍'),
+              h('div', { className: 'empty-state__title', style: { color: 'var(--accent-warning)' } },
+                'Seçilen Kriterlere Uygun Program Bulunamadı'
+              ),
+              h('div', { className: 'empty-state__text' },
+                'Lütfen sol taraftaki hoca seçimlerini genişletin, boş gün kısıtını kaldırın veya filtreleri sıfırlayın.'
+              ),
+              h('button', {
+                type: 'button',
+                className: 'btn-conflict-confirm',
+                style: { marginTop: '16px', padding: '8px 18px', fontSize: '0.78rem' },
+                onClick: handleGlobalReset
+              }, '🔄 Tüm Filtreleri Sıfırla & Varsayılan Programı Göster')
+            )
+          )
+        ) : (
+          h('div', { className: 'panel fade-in', id: 'schedule-results-panel' },
+            h('div', { className: 'panel__header' },
+              h('div', { className: 'panel__icon' }, '📅'),
+              h('div', null,
+                h('h2', { className: 'panel__title' }, 'Ders Programı'),
+                h('div', { style: { fontSize: '0.68rem', color: 'var(--text-tertiary)' } },
+                  customSchedule
+                    ? 'Manuel şube seçimi ile özelleştirilmiş aktif program'
+                    : schedules && schedules.length !== filteredSchedules.length
+                      ? `${filteredSchedules.length} / ${schedules.length} program (filtreli)`
+                      : 'Ders bloklarına tıklayarak hoca ve alternatif şubeleri inceleyebilirsiniz'
+                )
+              ),
+              h('div', { style: { marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: '8px' } },
+                h(BookmarkButton, { isSaved: isCurrentSaved, onToggle: handleToggleBookmark }),
+                h('span', {
+                  className: `compact-label compact-label--${currentSchedule.score.compactnessClass}`
+                }, currentSchedule.score.compactnessBadge),
+                h(ExportDropdown, {
+                  isOpen: isExportMenuOpen,
+                  onToggle: handleToggleExportMenu,
+                  onExport: (format) => exportSchedule(
+                    format,
+                    customSchedule ? 0 : currentIndex,
+                    customSchedule ? [customSchedule] : filteredSchedules
+                  )
+                })
+              )
+            ),
+
+            h('div', { className: 'panel__body' },
+              // Custom Schedule Notification Banner
+              customSchedule ? (
+                h('div', { className: 'custom-schedule-banner' },
+                  h('div', { className: 'custom-schedule-banner__text' },
+                    h('span', null, customSchedule.isSavedHydrated ? '⭐' : '✏️'),
+                    customSchedule.isSavedHydrated
+                      ? `Kayıtlı Favori Program #${(customSchedule.originalIndex ?? 0) + 1} Görüntüleniyor`
+                      : 'Manuel Şube Seçimi ile Özelleştirilmiş Program Görüntüleniyor'
+                  ),
+                  h('button', {
+                    type: 'button',
+                    className: 'btn-reset-custom',
+                    onClick: () => setCustomSchedule(null)
+                  }, 'Otomatik Çözümlere Dön')
+                )
+              ) : null,
+
+              h(StatsGrid, {
+                total: customSchedule ? 1 : filteredSchedules.length,
+                score: currentSchedule.score
+              }),
+
+              !customSchedule ? (
+                h(AdvancedPagination, {
+                  currentIndex,
+                  total: filteredSchedules.length,
+                  onIndexChange: (idx) => {
+                    setCustomSchedule(null);
+                    setCurrentIndex(idx);
+                  }
+                })
+              ) : null,
+
+              h('div', { style: { marginBottom: '16px' } },
+                h('div', { style: { display: 'flex', justifyContent: 'space-between', marginBottom: '4px' } },
+                  h('span', { style: { fontSize: '0.72rem', color: 'var(--text-tertiary)', fontWeight: '600' } }, 'Zaman Kompaktlığı'),
+                  h('span', { style: { fontSize: '0.72rem', color: 'var(--text-secondary)' } },
+                    `Günlük ortalama ${currentSchedule.score.avgGapPerDay} dk ara`
+                  )
+                ),
+                h('div', { className: 'score-bar' },
+                  h('div', {
+                    className: `score-bar__fill score-bar__fill--${currentSchedule.score.compactnessClass}`,
+                    style: { width: `${Math.max(5, 100 - (currentSchedule.score.totalGap / 3))}%` }
+                  })
+                )
+              ),
+
+              h(ScheduleTable, {
+                schedule: currentSchedule,
+                allCourseCodes,
+                onBlockClick: handleBlockClick,
+                onOpenSectionModal: handleOpenSectionModal
+              }),
+
+              // Interactive Selection Tags & Branch Switcher
+              h('div', { className: 'sel-tags-wrapper' },
+                h('div', { className: 'sel-tags-header' },
+                  h('div', { className: 'sel-tags-header__left' },
+                    h('span', null, '🔀'),
+                    h('strong', { className: 'sel-tags-header__title' }, 'Seçili Şube Kombinasyonları:'),
+                    h('span', { className: 'sel-tags-header__hint' }, '(Şube değiştirmek için derse tıklayın)')
+                  ),
+                  h('button', {
+                    type: 'button',
+                    className: 'btn-open-section-modal',
+                    onClick: () => handleOpenSectionModal(null)
+                  }, '⚡ Manuel Şube Değiştir / Kontenjan')
+                ),
+                h('div', { className: 'sel-tags' },
+                  currentSchedule.selections.map((sel, idx) => {
+                    const comp = sel.component !== 'all' ? (sel.component === 'lab' ? ' Lab' : ' Teori') : '';
+                    const altText = sel.hasAlternative ? ` (Alt: ${sel.allSections.map(s => `Ş.${s.section}`).join(', ')})` : '';
+                    return h('button', {
+                      key: idx,
+                      type: 'button',
+                      className: 'sel-tag sel-tag--clickable',
+                      title: `${sel.courseCode} için şubeleri incele ve manuel değiştir`,
+                      onClick: () => handleOpenSectionModal({
+                        courseCode: sel.courseCode,
+                        component: sel.component || 'all',
+                        currentSection: sel.section
+                      })
+                    },
+                      h('span', null, `${sel.courseCode}${comp} → Ş.${sel.section}${altText}`),
+                      h('span', { className: 'sel-tag__action' }, '⇄')
+                    );
+                  })
+                )
+              )
+            )
+          )
+        ),
+
+        // Feedback Bar
+        h(FeedbackBar, { onOpenFeedback: () => setIsFeedbackOpen(true) }),
+
+        // Saved Schedules Panel (Alternatiflerim)
+        h(SavedSchedulesPanel, {
+          savedSchedules,
+          onLoadSchedule: handleLoadSavedSchedule,
+          onRemove: handleRemoveSaved
+        })
+      )
+    ),
+
+    h(PopoverCard, {
+      popoverData: activePopover,
+      onClose: handleClosePopover,
+      onOpenSectionModal: handleOpenSectionModal
+    }),
+
+    // Section Selection Modal
+    h(SectionSelectModal, {
+      isOpen: Boolean(sectionModalData),
+      modalData: sectionModalData,
+      courseData,
+      currentSchedule,
+      onClose: () => setSectionModalData(null),
+      onApplySection: handleApplyManualSection
+    }),
+
+    // Chatbot Assistant Widget
+    h(ChatbotWidget, {
+      isOpen: isChatOpen,
+      onToggle: () => setIsChatOpen(prev => !prev),
+      onExecuteCommand: handleChatbotCommand
+    }),
+
+    // Google Forms Feedback Modal
+    h(FeedbackModal, {
+      isOpen: isFeedbackOpen,
+      onClose: () => setIsFeedbackOpen(false),
+      onSuccess: () => setToastData({ icon: '✅', message: 'Geri bildiriminiz başarıyla iletildi! Teşekkür ederiz.', type: 'warning' })
+    }),
+
+    // Footer Signature
+    h(FooterSignature)
+  );
+}
+
+// ============================================================
+// EXPORT ENGINE
+// ============================================================
+async function exportSchedule(format, currentIdx, schedules) {
+  const sch = schedules[currentIdx];
+  const prefix = `ders_programi_alternatif_${currentIdx + 1}`;
+  const SEMESTER_LABEL = 'Dönem: 2026/2027';
+
+  if (format === 'excel') {
+    exportToExcel(sch, prefix, SEMESTER_LABEL);
+    return;
+  }
+
+  const captureEl = document.getElementById('schedule-capture-area');
+  if (!captureEl) return;
+
+  if (typeof html2canvas === 'function') {
+    try {
+      const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+      const canvas = await html2canvas(captureEl, {
+        scale: 2,
+        backgroundColor: isLight ? '#ffffff' : '#0a0e1a',
+        useCORS: true,
+        logging: false
+      });
+
+      if (format === 'png') {
+        canvas.toBlob((blob) => {
+          downloadBlob(blob, `${prefix}.png`);
+        }, 'image/png');
+      } else if (format === 'jpeg') {
+        canvas.toBlob((blob) => {
+          downloadBlob(blob, `${prefix}.jpg`, 0.95);
+        }, 'image/jpeg', 0.95);
+      } else if (format === 'pdf') {
+        if (window.jspdf && window.jspdf.jsPDF) {
+          const { jsPDF } = window.jspdf;
+          const pdf = new jsPDF('landscape', 'pt', 'a4');
+          const pdfWidth = pdf.internal.pageSize.getWidth();
+          const pdfHeight = pdf.internal.pageSize.getHeight();
+
+          // Temiz arka plan
+          pdf.setFillColor(isLight ? 255 : 10, isLight ? 255 : 14, isLight ? 255 : 26);
+          pdf.rect(0, 0, pdfWidth, pdfHeight, 'F');
+
+          // Üst başlık: sade "Ders Programım"
+          pdf.setFont('helvetica', 'bold');
+          pdf.setFontSize(18);
+          pdf.setTextColor(isLight ? 15 : 248, isLight ? 23 : 250, isLight ? 42 : 252);
+          pdf.text('Ders Programım', 32, 36);
+
+          // Sağ üst: Dönem etiketi
+          pdf.setFont('helvetica', 'normal');
+          pdf.setFontSize(10);
+          pdf.setTextColor(isLight ? 100 : 160, isLight ? 116 : 163, isLight ? 139 : 188);
+          pdf.text('Dönem: 2026/2027', pdfWidth - 32, 36, { align: 'right' });
+
+          // İnce ayraç çizgisi
+          pdf.setDrawColor(isLight ? 200 : 50, isLight ? 200 : 55, isLight ? 220 : 80);
+          pdf.setLineWidth(0.5);
+          pdf.line(32, 42, pdfWidth - 32, 42);
+
+          const imgData = canvas.toDataURL('image/png');
+          const topOffset = 52;
+          const availableWidth = pdfWidth - 64;
+          const availableHeight = pdfHeight - topOffset - 24;
+          const imgRatio = canvas.width / canvas.height;
+          let renderW = availableWidth;
+          let renderH = availableWidth / imgRatio;
+
+          if (renderH > availableHeight) {
+            renderH = availableHeight;
+            renderW = availableHeight * imgRatio;
+          }
+
+          // Ortala
+          const xPos = 32 + (availableWidth - renderW) / 2;
+          pdf.addImage(imgData, 'PNG', xPos, topOffset, renderW, renderH);
+          pdf.save(`${prefix}.pdf`);
+        } else {
+          window.print();
+        }
+      }
+    } catch (err) {
+      console.error('Export error:', err);
+      if (format === 'pdf') window.print();
+      else alert('Görsel oluşturulurken bir hata meydana geldi: ' + err.message);
+    }
+  } else {
+    if (format === 'pdf') window.print();
+    else alert('Yazdırma seçeneğini kullanabilirsiniz.');
+  }
+}
+
+// Ders başına pastel arka plan renkleri (Excel için)
+const EXCEL_COURSE_COLORS = [
+  { bg: 'FFE2E8FF', font: '1E1B4B' }, // indigo pastel
+  { bg: 'FFEDE9FE', font: '4C1D95' }, // violet pastel
+  { bg: 'FFCFFAFE', font: '164E63' }, // cyan pastel
+  { bg: 'FFD1FAE5', font: '064E3B' }, // green pastel
+  { bg: 'FFFEF3C7', font: '78350F' }, // amber pastel
+  { bg: 'FFFEE2E2', font: '7F1D1D' }, // red pastel
+  { bg: 'FFFCE7F3', font: '831843' }, // pink pastel
+];
+
+function exportToExcel(sch, prefix, semesterLabel) {
+  if (window.XLSX && window.XLSX.utils) {
+    const wb = window.XLSX.utils.book_new();
+    const activeDays = DAYS.filter(d => sch.slots.some(s => s.day === d));
+
+    // Ders kodu → renk indeksi haritası
+    const courseColorMap = {};
+    const allCodes = [...new Set(sch.slots.map(s => s.courseCode))];
+    allCodes.forEach((code, i) => { courseColorMap[code] = i % EXCEL_COURSE_COLORS.length; });
+
+    // ─── Haftalık Program Sayfası ───
+    // Satır 1: Başlık "Ders Programım" + sağda dönem
+    // Satır 2: Boş
+    // Satır 3: Sütun başlıkları
+    const headerRow1 = ['Ders Programım', ...activeDays.map((_, i) => i === activeDays.length - 1 ? (semesterLabel || 'Dönem: 2026/2027') : '')];
+    const headerRow2 = [''];
+    const colHeaders = ['Saat', ...activeDays];
+    const matrixData = [headerRow1, headerRow2, colHeaders];
+
+    TIME_SLOTS.forEach((slot, si) => {
+      const row = [SLOT_LABELS[si]];
+      activeDays.forEach(day => {
+        const found = sch.slots.find(s => {
+          const sIdx = getSlotIndex(s.start);
+          const span = getSlotSpan(s.start, s.end);
+          return s.day === day && si >= sIdx && si < sIdx + span;
+        });
+        if (found) {
+          row.push(`${found.courseCode}\nŞube ${found.sectionNum}\n${found.instructor || ''}`);
+        } else {
+          row.push('');
+        }
+      });
+      matrixData.push(row);
+    });
+
+    const wsMatrix = window.XLSX.utils.aoa_to_sheet(matrixData);
+
+    // Sütun genişlikleri
+    wsMatrix['!cols'] = [
+      { wch: 16 }, // Saat sütunu
+      ...activeDays.map(() => ({ wch: 28 }))
+    ];
+
+    // Satır yükseklikleri (başlık + veri satırları)
+    wsMatrix['!rows'] = [
+      { hpt: 28 }, // Başlık satırı
+      { hpt: 8 },  // Boş
+      { hpt: 22 }, // Kolon başlıkları
+      ...TIME_SLOTS.map(() => ({ hpt: 52 })) // Veri satırları
+    ];
+
+    // Hücre stilleri
+    const range = window.XLSX.utils.decode_range(wsMatrix['!ref']);
+    for (let R = range.s.r; R <= range.e.r; R++) {
+      for (let C = range.s.c; C <= range.e.c; C++) {
+        const cellAddr = window.XLSX.utils.encode_cell({ r: R, c: C });
+        if (!wsMatrix[cellAddr]) wsMatrix[cellAddr] = { v: '', t: 's' };
+        const cell = wsMatrix[cellAddr];
+
+        // Ortak kenarlık
+        const border = {
+          top: { style: 'thin', color: { rgb: 'FFD1D5DB' } },
+          bottom: { style: 'thin', color: { rgb: 'FFD1D5DB' } },
+          left: { style: 'thin', color: { rgb: 'FFD1D5DB' } },
+          right: { style: 'thin', color: { rgb: 'FFD1D5DB' } }
+        };
+
+        if (R === 0) {
+          // Ana başlık satırı
+          cell.s = {
+            font: { name: 'Calibri', bold: true, sz: 14, color: { rgb: 'FF1E1B4B' } },
+            fill: { fgColor: { rgb: 'FFE0E7FF' }, patternType: 'solid' },
+            alignment: { horizontal: C === 0 ? 'left' : 'right', vertical: 'center' },
+            border
+          };
+        } else if (R === 2) {
+          // Kolon başlıkları
+          cell.s = {
+            font: { name: 'Calibri', bold: true, sz: 10, color: { rgb: 'FF1E1B4B' } },
+            fill: { fgColor: { rgb: 'FFC7D2FE' }, patternType: 'solid' },
+            alignment: { horizontal: 'center', vertical: 'center', wrapText: true },
+            border
+          };
+        } else if (R > 2 && C === 0) {
+          // Saat sütunu
+          cell.s = {
+            font: { name: 'Calibri', bold: true, sz: 9, color: { rgb: 'FF4B5563' } },
+            fill: { fgColor: { rgb: 'FFF8FAFC' }, patternType: 'solid' },
+            alignment: { horizontal: 'center', vertical: 'center' },
+            border
+          };
+        } else if (R > 2 && C > 0 && cell.v) {
+          // Ders hücresi — ders koduna göre renk
+          const courseCode = (cell.v + '').split('\n')[0];
+          const cIdx = courseColorMap[courseCode] !== undefined ? courseColorMap[courseCode] : 0;
+          const colors = EXCEL_COURSE_COLORS[cIdx];
+          cell.s = {
+            font: { name: 'Calibri', sz: 9, color: { rgb: 'FF' + colors.font }, bold: false },
+            fill: { fgColor: { rgb: colors.bg }, patternType: 'solid' },
+            alignment: { horizontal: 'center', vertical: 'center', wrapText: true },
+            border: {
+              top: { style: 'thin', color: { rgb: 'FF' + colors.font + '44' } },
+              bottom: { style: 'thin', color: { rgb: 'FF' + colors.font + '44' } },
+              left: { style: 'thin', color: { rgb: 'FF' + colors.font + '44' } },
+              right: { style: 'thin', color: { rgb: 'FF' + colors.font + '44' } }
+            }
+          };
+        } else if (R > 2 && C > 0) {
+          // Boş ders hücresi
+          cell.s = {
+            fill: { fgColor: { rgb: 'FFFFFFFF' }, patternType: 'solid' },
+            alignment: { horizontal: 'center', vertical: 'center' },
+            border
+          };
+        }
+      }
+    }
+
+    window.XLSX.utils.book_append_sheet(wb, wsMatrix, 'Ders Programım');
+
+    // ─── Ders Detayları Sayfası ───
+    const detailRows = [
+      ['Ders Kodu', 'Ders Adı', 'Bileşen', 'Seçilen Şube', 'Öğretim Üyesi', 'Derslik', 'Gün ve Saatler', 'Alternatif Şubeler']
+    ];
+
+    sch.selections.forEach(sel => {
+      const times = sel.slots.map(s => `${s.day} ${s.start}-${s.end}`).join(', ');
+      const rooms = Array.from(new Set(sel.slots.map(s => s.room).filter(Boolean))).join(', ');
+      const instrs = Array.from(new Set(sel.slots.map(s => s.instructor).filter(Boolean))).join(', ');
+      const alts = sel.allSections && sel.allSections.length > 1
+        ? sel.allSections.map(a => `Ş.${a.section} (${a.instructor})`).join(' | ')
+        : 'Yok';
+      detailRows.push([sel.courseCode, sel.courseName, sel.component === 'lab' ? 'Laboratuvar' : 'Teori', sel.section, instrs, rooms, times, alts]);
+    });
+
+    const wsDetail = window.XLSX.utils.aoa_to_sheet(detailRows);
+    wsDetail['!cols'] = [{ wch: 12 }, { wch: 28 }, { wch: 14 }, { wch: 12 }, { wch: 36 }, { wch: 14 }, { wch: 32 }, { wch: 40 }];
+    window.XLSX.utils.book_append_sheet(wb, wsDetail, 'Ders Detayları');
+
+    window.XLSX.writeFile(wb, `${prefix}.xlsx`);
+  } else {
+    let csv = '\uFEFFSaat;' + DAYS.join(';') + '\n';
+    TIME_SLOTS.forEach((slot, si) => {
+      let line = SLOT_LABELS[si];
+      DAYS.forEach(day => {
+        const found = sch.slots.find(s => {
+          const sIdx = getSlotIndex(s.start);
+          const span = getSlotSpan(s.start, s.end);
+          return s.day === day && si >= sIdx && si < sIdx + span;
+        });
+        line += ';' + (found ? `"${found.courseCode} Ş.${found.sectionNum} (${found.instructor})"` : '""');
+      });
+      csv += line + '\n';
+    });
+    downloadBlob(new Blob([csv], { type: 'text/csv;charset=utf-8;' }), `${prefix}.csv`);
+  }
+}
+
+function downloadBlob(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+// ============================================================
+// MOUNT APP WITH REACT 18 ROOT
+// ============================================================
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(h(App));
+  </script>
+</body>
+</html>
