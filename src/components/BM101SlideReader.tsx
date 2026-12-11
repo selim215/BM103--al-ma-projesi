@@ -31,7 +31,7 @@ export const BM101WeekSlideReader: React.FC<BM101WeekSlideReaderProps> = ({
     <section className="rounded-xl border border-slate-200 bg-white p-4 sm:p-6">
       <div className="mb-4 flex flex-col items-center justify-between gap-3 border-b border-slate-200 pb-4 sm:flex-row sm:flex-wrap">
         <div className="min-w-0 text-center sm:text-left">
-          <h2 className="text-lg font-bold text-[#09251C]">
+          <h2 className="text-lg font-bold text-ink">
             {week.tag} — Görselli Slayt Okuyucu (1:1 PDF + Yan Yana Özet)
           </h2>
           <p className="text-xs text-slate-500">
@@ -43,9 +43,9 @@ export const BM101WeekSlideReader: React.FC<BM101WeekSlideReaderProps> = ({
             href={resolvePdfOpenUrl(slide.pdfFile, slide.n)}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-[#FAF6F0] px-3 py-1.5 text-xs font-bold text-[#09251C] transition-colors hover:bg-[#F8EADC] whitespace-nowrap"
+            className="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-paper px-3 py-1.5 text-xs font-bold text-ink transition-colors hover:bg-accent-50 whitespace-nowrap"
           >
-            <ExternalLink className="h-3.5 w-3.5 text-[#A55704]" />
+            <ExternalLink className="h-3.5 w-3.5 text-accent" />
             PDF&apos;i Aç
           </a>
           <button
@@ -61,7 +61,7 @@ export const BM101WeekSlideReader: React.FC<BM101WeekSlideReaderProps> = ({
             type="button"
             disabled={safeIdx >= week.slides.length - 1}
             onClick={() => onChangeSlideIdx(safeIdx + 1)}
-            className="inline-flex min-h-[38px] items-center justify-center gap-1 rounded-lg bg-[#09251C] px-3 py-1.5 text-xs font-semibold text-[#F8EADC] transition-colors hover:bg-[#0f3a2c] disabled:cursor-not-allowed disabled:opacity-40 whitespace-nowrap"
+            className="inline-flex min-h-[38px] items-center justify-center gap-1 rounded-lg bg-ink px-3 py-1.5 text-xs font-semibold text-paper transition-colors hover:bg-ink-2 disabled:cursor-not-allowed disabled:opacity-40 whitespace-nowrap"
           >
             Sonraki
             <ChevronRight className="h-3.5 w-3.5" />
@@ -78,19 +78,19 @@ export const BM101WeekSlideReader: React.FC<BM101WeekSlideReaderProps> = ({
             onClick={() => onChangeSlideIdx(idx)}
             className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 font-mono text-xs font-semibold tabular-nums transition-colors ${
               idx === safeIdx
-                ? 'border-[#09251C] bg-[#09251C] text-[#F8EADC]'
-                : 'border-slate-200 bg-[#FAF6F0] text-slate-700 hover:border-slate-300 hover:bg-[#F8EADC]'
+                ? 'border-ink bg-ink text-paper'
+                : 'border-slate-200 bg-paper text-slate-700 hover:border-slate-300 hover:bg-accent-50'
             }`}
           >
             <span
               className={`rounded px-1 text-[10px] font-bold ${
                 s.sourceKind === 'lab'
                   ? idx === safeIdx
-                    ? 'bg-[#F3D2AF] text-[#09251C]'
+                    ? 'bg-accent-100 text-ink'
                     : 'bg-sky-100 text-sky-900'
                   : idx === safeIdx
-                  ? 'bg-[#A55704] text-[#F8EADC]'
-                  : 'bg-[#F8EADC] text-[#A55704]'
+                  ? 'bg-accent text-paper'
+                  : 'bg-accent-50 text-accent'
               }`}
             >
               {s.sourceKind === 'lab' ? 'LAB' : 'DERS'}
@@ -101,17 +101,17 @@ export const BM101WeekSlideReader: React.FC<BM101WeekSlideReaderProps> = ({
       </div>
 
       {/* Frame Header */}
-      <div className="overflow-hidden rounded-xl border border-[#09251C]">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b-4 border-[#A55704] bg-[#09251C] px-5 py-3.5 text-[#F8EADC]">
+      <div className="overflow-hidden rounded-xl border border-ink">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b-4 border-accent bg-ink px-5 py-3.5 text-paper">
           <div className="min-w-0">
-            <div className="text-[11px] font-semibold text-[#F3D2AF]">
+            <div className="text-[11px] font-semibold text-mint">
               {slide.sourceKind === 'lab' ? 'Laboratuvar PDF' : 'Ders Slaytı'} · {slide.pdfLabel} · Sayfa {slide.n}
             </div>
             <strong className="block text-base font-bold [overflow-wrap:anywhere]">
               {slide.t}
             </strong>
           </div>
-          <span className="shrink-0 font-mono text-xs text-[#F3D2AF]/80">
+          <span className="shrink-0 font-mono text-xs text-mint/80">
             {safeIdx + 1} / {week.slides.length}
           </span>
         </div>
@@ -128,9 +128,9 @@ export const BM101WeekSlideReader: React.FC<BM101WeekSlideReaderProps> = ({
           </div>
 
           <div className="min-w-0 space-y-4 lg:col-span-5">
-            <div className="rounded-xl border border-slate-200 bg-[#FAF6F0] p-4">
-              <div className="mb-1.5 flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wide text-[#09251C]">
-                <FileText className="h-3.5 w-3.5 text-[#A55704]" />
+            <div className="rounded-xl border border-slate-200 bg-paper p-4">
+              <div className="mb-1.5 flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wide text-ink">
+                <FileText className="h-3.5 w-3.5 text-accent" />
                 Görsel &amp; Slayt Açıklaması
               </div>
               <p className="text-sm leading-relaxed text-slate-800 [overflow-wrap:anywhere]">
@@ -154,7 +154,7 @@ export const BM101WeekSlideReader: React.FC<BM101WeekSlideReaderProps> = ({
 
             {slide.codeSnippet && (
               <div className="rounded-xl border border-slate-800 bg-slate-900 p-4 text-slate-100">
-                <div className="mb-2 flex items-center gap-1.5 text-xs font-bold text-[#F3D2AF]">
+                <div className="mb-2 flex items-center gap-1.5 text-xs font-bold text-mint">
                   <Code2 className="h-3.5 w-3.5" />
                   Slayttaki C Kodu
                 </div>
@@ -231,7 +231,7 @@ export const BM101AllSlidesView: React.FC<BM101AllSlidesViewProps> = ({
       <div className="rounded-xl border border-slate-200 bg-white p-4 sm:p-6">
         <div className="flex flex-col items-center justify-between gap-4 sm:flex-row sm:flex-wrap">
           <div className="text-center sm:text-left">
-            <h1 className="text-xl font-extrabold text-[#09251C]">
+            <h1 className="text-xl font-extrabold text-ink">
               BM101 PDF Slayt Arşivi (10 Ders + 7 Lab PDF)
             </h1>
             <p className="text-sm text-slate-600">
@@ -244,8 +244,8 @@ export const BM101AllSlidesView: React.FC<BM101AllSlidesViewProps> = ({
               onClick={() => setRawBrowserOpen((v) => !v)}
               className={`rounded-lg border px-3.5 py-2 text-xs font-bold transition-colors ${
                 rawBrowserOpen
-                  ? 'border-[#09251C] bg-[#09251C] text-[#F8EADC]'
-                  : 'border-slate-300 bg-[#FAF6F0] text-[#09251C] hover:bg-[#F8EADC]'
+                  ? 'border-ink bg-ink text-paper'
+                  : 'border-slate-300 bg-paper text-ink hover:bg-accent-50'
               }`}
             >
               {rawBrowserOpen ? 'Açıklamalı Görünüme Dön' : `${ALL_BM101_PDFS.length} PDF’ten İstediğin Sayfayı Aç`}
@@ -267,8 +267,8 @@ export const BM101AllSlidesView: React.FC<BM101AllSlidesViewProps> = ({
                     }}
                     className={`rounded-lg px-3 py-1.5 text-xs font-bold transition-colors ${
                       w.id === activeWeek.id
-                        ? 'bg-[#09251C] text-[#F8EADC]'
-                        : 'bg-[#FAF6F0] text-slate-700 hover:bg-[#F8EADC]'
+                        ? 'bg-ink text-paper'
+                        : 'bg-paper text-slate-700 hover:bg-accent-50'
                     }`}
                   >
                     {w.tag}
@@ -282,13 +282,13 @@ export const BM101AllSlidesView: React.FC<BM101AllSlidesViewProps> = ({
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Ara (Call Stack, static, ASCII)..."
-                  className="w-full rounded-lg border border-slate-300 bg-[#FAF6F0] py-1.5 pl-9 pr-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#09251C] focus:bg-white focus:outline-none"
+                  className="w-full rounded-lg border border-slate-300 bg-paper py-1.5 pl-9 pr-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-ink focus:bg-white focus:outline-none"
                 />
               </div>
             </div>
 
             {searchQuery.trim() !== '' && (
-              <div className="mt-4 rounded-lg border border-slate-200 bg-[#FAF6F0] p-4">
+              <div className="mt-4 rounded-lg border border-slate-200 bg-paper p-4">
                 <div className="mb-2 text-xs font-bold text-slate-600">
                   Sonuçlar ({searchResults.length})
                 </div>
@@ -305,9 +305,9 @@ export const BM101AllSlidesView: React.FC<BM101AllSlidesViewProps> = ({
                           onSelectSlideIdx(res.slideIdx);
                           setSearchQuery('');
                         }}
-                        className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-left text-xs font-semibold text-[#09251C] hover:border-[#09251C]"
+                        className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-left text-xs font-semibold text-ink hover:border-ink"
                       >
-                        <span className="text-[#A55704]">{res.pdfLabel} s.{res.slideNum}:</span> {res.title}
+                        <span className="text-accent">{res.pdfLabel} s.{res.slideNum}:</span> {res.title}
                       </button>
                     ))}
                   </div>
@@ -328,7 +328,7 @@ export const BM101AllSlidesView: React.FC<BM101AllSlidesViewProps> = ({
                     setRawBrowsePdf(e.target.value);
                     setRawPageNum(1);
                   }}
-                  className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-[#09251C]"
+                  className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-ink"
                 >
                   {ALL_BM101_PDFS.map((p) => (
                     <option key={p.file} value={p.file}>
@@ -346,7 +346,7 @@ export const BM101AllSlidesView: React.FC<BM101AllSlidesViewProps> = ({
                     type="button"
                     disabled={rawPageNum <= 1}
                     onClick={() => setRawPageNum((p) => Math.max(1, p - 1))}
-                    className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-[#09251C] disabled:opacity-40"
+                    className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-ink disabled:opacity-40"
                   >
                     &lt; Önceki
                   </button>
@@ -359,13 +359,13 @@ export const BM101AllSlidesView: React.FC<BM101AllSlidesViewProps> = ({
                       const val = parseInt(e.target.value, 10) || 1;
                       setRawPageNum(Math.min(Math.max(1, val), activeRawPdfObj.pages));
                     }}
-                    className="w-24 rounded-lg border border-slate-300 px-3 py-2 text-center font-mono text-sm font-bold text-[#09251C]"
+                    className="w-24 rounded-lg border border-slate-300 px-3 py-2 text-center font-mono text-sm font-bold text-ink"
                   />
                   <button
                     type="button"
                     disabled={rawPageNum >= activeRawPdfObj.pages}
                     onClick={() => setRawPageNum((p) => Math.min(activeRawPdfObj.pages, p + 1))}
-                    className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-[#09251C] disabled:opacity-40"
+                    className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-ink disabled:opacity-40"
                   >
                     Sonraki &gt;
                   </button>
@@ -373,9 +373,9 @@ export const BM101AllSlidesView: React.FC<BM101AllSlidesViewProps> = ({
                     href={resolvePdfOpenUrl(activeRawPdfObj.url, rawPageNum)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-[#FAF6F0] px-3 py-2 text-xs font-bold text-[#09251C] hover:bg-[#F8EADC]"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-paper px-3 py-2 text-xs font-bold text-ink hover:bg-accent-50"
                   >
-                    <ExternalLink className="h-3.5 w-3.5 text-[#A55704]" />
+                    <ExternalLink className="h-3.5 w-3.5 text-accent" />
                     PDF&apos;i Aç
                   </a>
                 </div>

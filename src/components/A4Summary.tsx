@@ -23,13 +23,13 @@ export const A4Sheet: React.FC<A4SheetProps> = ({ week, sectionsSubset, pageSubt
   const sections = sectionsSubset || week.summaryA4;
   return (
     <article className="a4-sheet mx-auto w-full max-w-[min(210mm,100%)] overflow-hidden rounded-xl border border-slate-300 bg-white p-4 text-[#111827] shadow-sm sm:p-8">
-      <header className="mb-4 flex flex-wrap items-end justify-between gap-3 border-b-2 border-[#09251C] pb-2.5">
+      <header className="mb-4 flex flex-wrap items-end justify-between gap-3 border-b-2 border-ink pb-2.5">
         <div className="min-w-0">
-          <div className="text-[11px] font-bold tracking-wide text-[#A55704] [overflow-wrap:anywhere]">
+          <div className="text-[11px] font-bold tracking-wide text-accent [overflow-wrap:anywhere]">
             BM103 Bilgisayar Mühendisliğinin Temelleri · {week.tag}
             {pageSubtitle ? ` · ${pageSubtitle}` : ''}
           </div>
-          <h2 className="text-lg font-extrabold text-[#09251C] [overflow-wrap:anywhere]">
+          <h2 className="text-lg font-extrabold text-ink [overflow-wrap:anywhere]">
             {week.title} — Nokta Atışı Özet
           </h2>
         </div>
@@ -42,7 +42,7 @@ export const A4Sheet: React.FC<A4SheetProps> = ({ week, sectionsSubset, pageSubt
       <div className="a4-cols grid min-w-0 grid-cols-1 gap-4 md:grid-cols-2">
         {sections.map((sec, idx) => (
           <section key={idx} className="a4-section min-w-0">
-            <h3 className="mb-1.5 border-b border-slate-200 pb-1 text-sm font-bold text-[#A55704] [overflow-wrap:anywhere]">
+            <h3 className="mb-1.5 border-b border-slate-200 pb-1 text-sm font-bold text-accent [overflow-wrap:anywhere]">
               {sec.h}
             </h3>
             <ul className="list-disc space-y-1 pl-4 text-[13px] leading-snug text-slate-800 [overflow-wrap:anywhere]">
@@ -81,7 +81,7 @@ export const WeekA4View: React.FC<{ week: WeekModule }> = ({ week }) => {
     <div className="w-full max-w-full min-w-0 space-y-4">
       <div className="no-print flex flex-col items-center gap-3 rounded-xl border border-slate-200 bg-white p-4 text-center sm:p-5">
         <div>
-          <h3 className="text-base font-bold text-[#09251C]">
+          <h3 className="text-base font-bold text-ink">
             A4 Yazdırılabilir / PDF Özet Modu
           </h3>
           <p className="text-xs sm:text-sm text-slate-600">
@@ -94,7 +94,7 @@ export const WeekA4View: React.FC<{ week: WeekModule }> = ({ week }) => {
             trackClarityEvent('a4_ozet_indirildi');
             window.print();
           }}
-          className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-lg bg-[#A55704] px-4 py-2 text-xs sm:text-sm font-bold text-[#F8EADC] transition-colors hover:bg-[#894603] whitespace-nowrap"
+          className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-lg bg-accent px-4 py-2 text-xs sm:text-sm font-bold text-paper transition-colors hover:bg-accent-dark whitespace-nowrap"
         >
           <Printer className="h-4 w-4" />
           A4 Yazdır / PDF Kaydet
@@ -125,7 +125,7 @@ export const AllA4View: React.FC = () => {
     <div className="w-full max-w-full min-w-0 space-y-4">
       <div className="no-print flex flex-col items-center gap-3 rounded-xl border border-slate-200 bg-white p-4 text-center sm:p-6">
         <div>
-          <h1 className="text-lg sm:text-xl font-extrabold text-[#09251C]">
+          <h1 className="text-lg sm:text-xl font-extrabold text-ink">
             Tüm Haftaların Kapsamlı A4 Özet Paketi
           </h1>
           <p className="mt-1 text-xs sm:text-sm text-slate-600">
@@ -138,7 +138,7 @@ export const AllA4View: React.FC = () => {
             trackClarityEvent('a4_ozet_indirildi');
             window.print();
           }}
-          className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-lg bg-[#A55704] px-4 py-2 text-xs sm:text-sm font-bold text-[#F8EADC] transition-colors hover:bg-[#894603] whitespace-nowrap"
+          className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-lg bg-accent px-4 py-2 text-xs sm:text-sm font-bold text-paper transition-colors hover:bg-accent-dark whitespace-nowrap"
         >
           <Printer className="h-4 w-4" />
           Tümünü A4 Yazdır / PDF Kaydet

@@ -34,13 +34,13 @@ const LabM1QuadraticSign: React.FC = () => {
   }
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-[#FAF6F0] p-5">
+    <div className="rounded-xl border border-slate-200 bg-paper p-5">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2 text-sm font-extrabold text-[#09251C]">
-          <Calculator className="h-4 w-4 text-[#A55704]" />
+        <div className="flex items-center gap-2 text-sm font-extrabold text-ink">
+          <Calculator className="h-4 w-4 text-accent" />
           İnteraktif Laboratuvar · İkinci Derece İfade, Tepe Noktası &amp; İşaret Tablosu
         </div>
-        <span className="rounded bg-[#09251C] px-2 py-0.5 font-mono text-xs font-bold text-[#F8EADC]">
+        <span className="rounded bg-ink px-2 py-0.5 font-mono text-xs font-bold text-paper">
           <MathText text={`$f(x) = ${safeA}x^2 ${b >= 0 ? '+' : ''}${b}x ${c >= 0 ? '+' : ''}${c}$`} />
         </span>
       </div>
@@ -54,7 +54,7 @@ const LabM1QuadraticSign: React.FC = () => {
           <div key={ctrl.label} className="rounded-lg border border-slate-200 bg-white p-3">
             <div className="mb-1 flex items-center justify-between text-xs font-bold text-slate-600">
               <span>{ctrl.label}</span>
-              <span className="font-mono text-[#09251C]">{ctrl.val}</span>
+              <span className="font-mono text-ink">{ctrl.val}</span>
             </div>
             <input
               type="range"
@@ -63,7 +63,7 @@ const LabM1QuadraticSign: React.FC = () => {
               step={1}
               value={ctrl.val}
               onChange={(e) => ctrl.set(parseInt(e.target.value, 10))}
-              className="w-full accent-[#09251C]"
+              className="w-full accent-ink"
             />
           </div>
         ))}
@@ -72,17 +72,17 @@ const LabM1QuadraticSign: React.FC = () => {
       <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
         <div className="rounded-lg border border-slate-200 bg-white p-3 text-xs">
           <div className="font-bold text-slate-500">Diskriminant (Δ = b² - 4ac)</div>
-          <div className="mt-1 font-mono text-base font-extrabold text-[#09251C]">{delta}</div>
+          <div className="mt-1 font-mono text-base font-extrabold text-ink">{delta}</div>
         </div>
         <div className="rounded-lg border border-slate-200 bg-white p-3 text-xs">
           <div className="font-bold text-slate-500">Tepe Noktası T(h, k)</div>
-          <div className="mt-1 font-mono text-base font-extrabold text-[#09251C]">
+          <div className="mt-1 font-mono text-base font-extrabold text-ink">
             ({vx.toFixed(2)}, {vy.toFixed(2)})
           </div>
         </div>
         <div className="rounded-lg border border-slate-200 bg-white p-3 text-xs">
           <div className="font-bold text-slate-500">Parabol Yönü</div>
-          <div className="mt-1 text-sm font-extrabold text-[#A55704]">
+          <div className="mt-1 text-sm font-extrabold text-accent">
             {safeA > 0 ? 'Kollar Yukarı (∪ · Min)' : 'Kollar Aşağı (∩ · Max)'}
           </div>
         </div>
@@ -104,13 +104,13 @@ const LabM2SpecialFunctions: React.FC = () => {
   const xAbsX = xVal * Math.abs(xVal) + 1;
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-[#FAF6F0] p-5">
+    <div className="rounded-xl border border-slate-200 bg-paper p-5">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2 text-sm font-extrabold text-[#09251C]">
-          <Compass className="h-4 w-4 text-[#A55704]" />
+        <div className="flex items-center gap-2 text-sm font-extrabold text-ink">
+          <Compass className="h-4 w-4 text-accent" />
           İnteraktif Laboratuvar · Tam Değer ⌊x⌋, Kesirli Kısım {'{x}'} &amp; Signum
         </div>
-        <span className="rounded bg-[#09251C] px-2.5 py-0.5 font-mono text-xs font-bold text-[#F8EADC]">
+        <span className="rounded bg-ink px-2.5 py-0.5 font-mono text-xs font-bold text-paper">
           x = {xVal.toFixed(2)}
         </span>
       </div>
@@ -124,7 +124,7 @@ const LabM2SpecialFunctions: React.FC = () => {
                 key={preset}
                 type="button"
                 onClick={() => setXVal(preset)}
-                className="rounded border border-slate-200 bg-slate-50 px-2 py-0.5 font-mono text-[11px] font-bold text-[#09251C] hover:bg-slate-200"
+                className="rounded border border-slate-200 bg-slate-50 px-2 py-0.5 font-mono text-[11px] font-bold text-ink hover:bg-slate-200"
               >
                 {preset}
               </button>
@@ -138,14 +138,14 @@ const LabM2SpecialFunctions: React.FC = () => {
           step={0.01}
           value={xVal}
           onChange={(e) => setXVal(parseFloat(e.target.value))}
-          className="w-full accent-[#09251C]"
+          className="w-full accent-ink"
         />
       </div>
 
       <div className="mt-3 grid grid-cols-2 gap-3 lg:grid-cols-4">
         <div className="rounded-lg border border-slate-200 bg-white p-3">
           <div className="text-[11px] font-bold text-slate-500">Tam Değer ⌊x⌋</div>
-          <div className="mt-1 font-mono text-lg font-extrabold text-[#09251C]">{floorVal}</div>
+          <div className="mt-1 font-mono text-lg font-extrabold text-ink">{floorVal}</div>
           <div className="mt-0.5 text-[11px] text-slate-500">
             {floorVal} ≤ {xVal.toFixed(2)} &lt; {floorVal + 1}
           </div>
@@ -157,7 +157,7 @@ const LabM2SpecialFunctions: React.FC = () => {
         </div>
         <div className="rounded-lg border border-slate-200 bg-white p-3">
           <div className="text-[11px] font-bold text-slate-500">Signum sgn(x)</div>
-          <div className="mt-1 font-mono text-lg font-extrabold text-[#A55704]">{sgnVal}</div>
+          <div className="mt-1 font-mono text-lg font-extrabold text-accent">{sgnVal}</div>
           <div className="mt-0.5 text-[11px] text-slate-500">x=0 noktasında jump yapar</div>
         </div>
         <div className="rounded-lg border border-slate-200 bg-white p-3">
@@ -180,13 +180,13 @@ const LabM3TrigHyperbolic: React.FC = () => {
   const arcsinhVal = Math.log(xVal + Math.sqrt(xVal * xVal + 1));
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-[#FAF6F0] p-5">
+    <div className="rounded-xl border border-slate-200 bg-paper p-5">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2 text-sm font-extrabold text-[#09251C]">
-          <Sigma className="h-4 w-4 text-[#A55704]" />
+        <div className="flex items-center gap-2 text-sm font-extrabold text-ink">
+          <Sigma className="h-4 w-4 text-accent" />
           İnteraktif Laboratuvar · Ters Trig Üçgeni &amp; Hiperbolik Fonksiyonlar
         </div>
-        <span className="rounded bg-[#09251C] px-2.5 py-0.5 font-mono text-xs font-bold text-[#F8EADC]">
+        <span className="rounded bg-ink px-2.5 py-0.5 font-mono text-xs font-bold text-paper">
           x = {xVal.toFixed(2)}
         </span>
       </div>
@@ -199,7 +199,7 @@ const LabM3TrigHyperbolic: React.FC = () => {
           step={0.05}
           value={xVal}
           onChange={(e) => setXVal(parseFloat(e.target.value))}
-          className="w-full accent-[#09251C]"
+          className="w-full accent-ink"
         />
         <div className="mt-1 flex justify-between text-[11px] text-slate-500">
           <span>-0.95</span>
@@ -210,7 +210,7 @@ const LabM3TrigHyperbolic: React.FC = () => {
 
       <div className="mt-3 grid grid-cols-1 gap-3 md:grid-cols-2">
         <div className="rounded-lg border border-slate-200 bg-white p-4 text-xs">
-          <div className="font-extrabold text-[#09251C]">Dik Üçgen Özdeşliği</div>
+          <div className="font-extrabold text-ink">Dik Üçgen Özdeşliği</div>
           <div className="mt-2 space-y-1 text-slate-700">
             <MathText text={`$\\arcsin(${clampedUnit.toFixed(2)}) = ${Math.asin(clampedUnit).toFixed(3)}\\text{ rad}$`} />
             <br />
@@ -218,7 +218,7 @@ const LabM3TrigHyperbolic: React.FC = () => {
           </div>
         </div>
         <div className="rounded-lg border border-slate-200 bg-white p-4 text-xs">
-          <div className="font-extrabold text-[#09251C]">Hiperbolik Doğrulama</div>
+          <div className="font-extrabold text-ink">Hiperbolik Doğrulama</div>
           <div className="mt-2 space-y-1 text-slate-700">
             <MathText text={`$\\cosh^2 x - \\sinh^2 x = ${coshVal.toFixed(3)}^2 - (${sinhVal.toFixed(3)})^2 = ${(coshVal * coshVal - sinhVal * sinhVal).toFixed(4)}$`} />
             <br />
@@ -240,13 +240,13 @@ const LabM4Limits: React.FC = () => {
   const floorProd = Math.floor(1 / h) * h;
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-[#FAF6F0] p-5">
+    <div className="rounded-xl border border-slate-200 bg-paper p-5">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2 text-sm font-extrabold text-[#09251C]">
-          <TrendingUp className="h-4 w-4 text-[#A55704]" />
+        <div className="flex items-center gap-2 text-sm font-extrabold text-ink">
+          <TrendingUp className="h-4 w-4 text-accent" />
           İnteraktif Laboratuvar · Sağ/Sol Limit Yakınsama Gözlemcisi (Sınav Kalıpları)
         </div>
-        <span className="rounded bg-[#09251C] px-2.5 py-0.5 font-mono text-xs font-bold text-[#F8EADC]">
+        <span className="rounded bg-ink px-2.5 py-0.5 font-mono text-xs font-bold text-paper">
           h = 10^-{deltaPow} ({h})
         </span>
       </div>
@@ -261,7 +261,7 @@ const LabM4Limits: React.FC = () => {
                 type="button"
                 onClick={() => setDeltaPow(p)}
                 className={`rounded px-2.5 py-1 font-mono text-xs font-bold ${
-                  deltaPow === p ? 'bg-[#09251C] text-[#F8EADC]' : 'border border-slate-200 bg-[#FAF6F0] text-slate-700'
+                  deltaPow === p ? 'bg-ink text-paper' : 'border border-slate-200 bg-paper text-slate-700'
                 }`}
               >
                 10^-{p}
@@ -338,10 +338,10 @@ const LabM5TangentNormal: React.FC = () => {
     : `y = ${(-1 / mT).toFixed(2)}x ${y0 + x0 / mT >= 0 ? '+' : ''} ${(y0 + x0 / mT).toFixed(2)}`;
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-[#FAF6F0] p-5">
+    <div className="rounded-xl border border-slate-200 bg-paper p-5">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2 text-sm font-extrabold text-[#09251C]">
-          <Calculator className="h-4 w-4 text-[#A55704]" />
+        <div className="flex items-center gap-2 text-sm font-extrabold text-ink">
+          <Calculator className="h-4 w-4 text-accent" />
           İnteraktif Laboratuvar · Teğet ve Normal Doğrusu Hesaplayıcı
         </div>
       </div>
@@ -361,8 +361,8 @@ const LabM5TangentNormal: React.FC = () => {
             }}
             className={`rounded-lg border px-3 py-1.5 text-xs font-bold ${
               curveId === c.id
-                ? 'border-[#09251C] bg-[#09251C] text-[#F8EADC]'
-                : 'border-slate-300 bg-white text-[#09251C]'
+                ? 'border-ink bg-ink text-paper'
+                : 'border-slate-300 bg-white text-ink'
             }`}
           >
             {c.name}
@@ -373,7 +373,7 @@ const LabM5TangentNormal: React.FC = () => {
       <div className="mt-3 rounded-lg border border-slate-200 bg-white p-3.5">
         <div className="mb-1 flex justify-between text-xs font-bold text-slate-600">
           <span>Değme Noktası x₀</span>
-          <span className="font-mono text-[#09251C]">x₀ = {x0.toFixed(1)}</span>
+          <span className="font-mono text-ink">x₀ = {x0.toFixed(1)}</span>
         </div>
         <input
           type="range"
@@ -382,14 +382,14 @@ const LabM5TangentNormal: React.FC = () => {
           step={0.5}
           value={x0}
           onChange={(e) => setX0(parseFloat(e.target.value))}
-          className="w-full accent-[#09251C]"
+          className="w-full accent-ink"
         />
       </div>
 
       <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
         <div className="rounded-lg border border-slate-200 bg-white p-3 text-xs">
           <div className="font-bold text-slate-500">Seçili Eğri &amp; Nokta</div>
-          <div className="mt-1 font-semibold text-[#09251C]">
+          <div className="mt-1 font-semibold text-ink">
             <MathText text={label} />
           </div>
           <div className="mt-1 font-mono text-slate-600">P({x0.toFixed(1)}, {y0.toFixed(2)})</div>
@@ -431,9 +431,9 @@ const LabM6LHospital: React.FC = () => {
   const active = forms[formIdx];
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-[#FAF6F0] p-5">
-      <div className="mb-3 flex items-center gap-2 text-sm font-extrabold text-[#09251C]">
-        <Sparkles className="h-4 w-4 text-[#A55704]" />
+    <div className="rounded-xl border border-slate-200 bg-paper p-5">
+      <div className="mb-3 flex items-center gap-2 text-sm font-extrabold text-ink">
+        <Sparkles className="h-4 w-4 text-accent" />
         İnteraktif Laboratuvar · 7 Belirsizlik Türü &amp; L&apos;Hospital Dönüşüm Rehberi
       </div>
       <div className="flex flex-wrap justify-center gap-2">
@@ -444,8 +444,8 @@ const LabM6LHospital: React.FC = () => {
             onClick={() => setFormIdx(idx)}
             className={`rounded-lg border px-3 py-1.5 text-xs font-bold ${
               formIdx === idx
-                ? 'border-[#09251C] bg-[#09251C] text-[#F8EADC]'
-                : 'border-slate-300 bg-white text-[#09251C]'
+                ? 'border-ink bg-ink text-paper'
+                : 'border-slate-300 bg-white text-ink'
             }`}
           >
             {f.name}
@@ -453,10 +453,10 @@ const LabM6LHospital: React.FC = () => {
         ))}
       </div>
       <div className="mt-3 rounded-lg border border-slate-200 bg-white p-4 text-sm">
-        <div className="font-bold text-[#09251C]">
+        <div className="font-bold text-ink">
           <MathText text={active.method} />
         </div>
-        <div className="mt-2 rounded bg-[#FAF6F0] p-3 text-slate-800">
+        <div className="mt-2 rounded bg-paper p-3 text-slate-800">
           <MathText text={active.example} />
         </div>
       </div>
@@ -493,9 +493,9 @@ const LabM7IntegrationStrategy: React.FC = () => {
   const t = techniques[techIdx];
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-[#FAF6F0] p-5">
-      <div className="mb-3 flex items-center gap-2 text-sm font-extrabold text-[#09251C]">
-        <Sigma className="h-4 w-4 text-[#A55704]" />
+    <div className="rounded-xl border border-slate-200 bg-paper p-5">
+      <div className="mb-3 flex items-center gap-2 text-sm font-extrabold text-ink">
+        <Sigma className="h-4 w-4 text-accent" />
         İnteraktif Laboratuvar · İntegral Teknik Seçim Rehberi
       </div>
       <div className="flex flex-wrap justify-center gap-2">
@@ -506,8 +506,8 @@ const LabM7IntegrationStrategy: React.FC = () => {
             onClick={() => setTechIdx(idx)}
             className={`rounded-lg border px-3 py-1.5 text-xs font-bold ${
               techIdx === idx
-                ? 'border-[#09251C] bg-[#09251C] text-[#F8EADC]'
-                : 'border-slate-300 bg-white text-[#09251C]'
+                ? 'border-ink bg-ink text-paper'
+                : 'border-slate-300 bg-white text-ink'
             }`}
           >
             {item.title}
@@ -516,10 +516,10 @@ const LabM7IntegrationStrategy: React.FC = () => {
       </div>
       <div className="mt-3 rounded-lg border border-slate-200 bg-white p-4 text-sm">
         <div className="text-slate-700">
-          <strong className="text-[#09251C]">Ne Zaman Kullanılır? </strong>
+          <strong className="text-ink">Ne Zaman Kullanılır? </strong>
           <MathText text={t.cue} />
         </div>
-        <div className="mt-2 rounded bg-[#09251C] p-3 text-[#F8EADC]">
+        <div className="mt-2 rounded bg-ink p-3 text-paper">
           <MathText text={t.formula} />
         </div>
       </div>
@@ -566,9 +566,9 @@ export const MAT101InteractiveLabs: React.FC<MAT101InteractiveLabsProps> = ({
           <button
             type="button"
             onClick={() => onPeekSlide(LECTURE_NOTES_PDF, LECTURE_NOTES_LABEL, s.n, module.id)}
-            className="inline-flex min-h-[36px] items-center gap-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs font-bold text-[#09251C] hover:bg-[#FAF6F0]"
+            className="inline-flex min-h-[36px] items-center gap-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs font-bold text-ink hover:bg-paper"
           >
-            <BookOpen className="h-3.5 w-3.5 text-[#A55704]" />
+            <BookOpen className="h-3.5 w-3.5 text-accent" />
             PDF Sayfasını Gör
           </button>
         ),
@@ -590,12 +590,12 @@ export const MAT101InteractiveLabs: React.FC<MAT101InteractiveLabsProps> = ({
             </ul>
 
             {s.keyFormula && (
-              <div className="rounded-xl border border-[#09251C] bg-[#09251C] p-3.5 text-[#F8EADC]">
-                <div className="mb-2 flex items-center gap-1.5 text-[11px] font-bold text-[#F3D2AF]">
+              <div className="rounded-xl border border-ink bg-ink p-3.5 text-paper">
+                <div className="mb-2 flex items-center gap-1.5 text-[11px] font-bold text-mint">
                   <Sigma className="h-3.5 w-3.5" />
                   Kritik Formül / Özdeşlik
                 </div>
-                <WrappingFormulaList formula={s.keyFormula} className="text-[#F8EADC]" />
+                <WrappingFormulaList formula={s.keyFormula} className="text-paper" />
               </div>
             )}
           </div>
@@ -621,7 +621,7 @@ export const MAT101InteractiveLabs: React.FC<MAT101InteractiveLabsProps> = ({
   return (
     <div className="space-y-4">
       <div className="rounded-xl border border-slate-200 bg-white p-4 text-center sm:p-5">
-        <h2 className="text-base sm:text-lg font-extrabold text-[#09251C]">
+        <h2 className="text-base sm:text-lg font-extrabold text-ink">
           {module.tag} · İnteraktif Konu Anlatımı ({module.pageRange})
         </h2>
         <p className="mt-1 text-xs sm:text-sm text-slate-600">

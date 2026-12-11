@@ -52,11 +52,11 @@ export const DailyMenuAndCalendarHub: React.FC<DailyMenuAndCalendarHubProps> = (
 
   const surfacePanel = darkMode
     ? 'border-white/[0.13] bg-[#1C1D22]/70 text-zinc-100 backdrop-blur-2xl backdrop-saturate-150 shadow-[0_14px_34px_-14px_rgba(0,0,0,0.75),inset_0_1px_0_rgba(255,255,255,0.14)]'
-    : 'border-[#09251C]/12 bg-white text-[#09251C] shadow-xs';
+    : 'border-ink/12 bg-white text-ink shadow-xs';
 
   const subtleSurface = darkMode
     ? 'border-white/[0.09] bg-white/[0.045] backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]'
-    : 'border-[#09251C]/10 bg-[#FAF6F0]';
+    : 'border-ink/10 bg-paper';
 
   const mutedText = darkMode ? 'text-zinc-400' : 'text-slate-600';
 
@@ -72,7 +72,7 @@ export const DailyMenuAndCalendarHub: React.FC<DailyMenuAndCalendarHubProps> = (
             <div className="flex items-start justify-between gap-2 border-b pb-3 border-current/10">
               <div className="min-w-0">
                 <div className="flex items-center gap-2">
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-amber-500/15 text-[#B45309] dark:text-amber-400">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-amber-500/15 text-accent-dark dark:text-amber-400">
                     <UtensilsCrossed className="h-4 w-4" />
                   </span>
                   <h2 className="text-sm font-extrabold">Günün Yemeği</h2>
@@ -119,7 +119,7 @@ export const DailyMenuAndCalendarHub: React.FC<DailyMenuAndCalendarHubProps> = (
                   className={`flex h-7 w-7 items-center justify-center rounded-lg border transition-colors ${
                     darkMode
                       ? 'border-amber-400/35 bg-amber-500/15 text-amber-200 hover:border-amber-400 hover:bg-amber-500/25'
-                      : 'border-[#09251C]/15 bg-[#FAF6F0] text-[#09251C] hover:border-[#09251C]/40'
+                      : 'border-ink/15 bg-paper text-ink hover:border-ink/40'
                   }`}
                 >
                   <RefreshCw
@@ -220,7 +220,7 @@ export const DailyMenuAndCalendarHub: React.FC<DailyMenuAndCalendarHubProps> = (
                     className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ${
                       darkMode
                         ? 'bg-sky-500/20 text-sky-300'
-                        : 'bg-[#09251C] text-[#F8EADC]'
+                        : 'bg-ink text-paper'
                     }`}
                   >
                     <Calendar className="h-4 w-4" />
@@ -293,7 +293,7 @@ export const DailyMenuAndCalendarHub: React.FC<DailyMenuAndCalendarHubProps> = (
                       ev.isCurrent || idx === 0
                         ? darkMode
                           ? 'border-white/25 bg-white/[0.11] shadow-[inset_0_1px_0_rgba(255,255,255,0.14)]'
-                          : 'border-[#09251C]/25 bg-[#F5ECE0] shadow-2xs'
+                          : 'border-ink/25 bg-paper-2 shadow-2xs'
                         : subtleSurface
                     }`}
                   >
@@ -304,7 +304,7 @@ export const DailyMenuAndCalendarHub: React.FC<DailyMenuAndCalendarHubProps> = (
                           ? 'border-amber-400 bg-amber-500'
                           : darkMode
                           ? 'border-zinc-600 bg-zinc-400'
-                          : 'border-white bg-[#09251C]'
+                          : 'border-white bg-ink'
                       }`}
                     />
                     <div className="min-w-0 flex-1">
@@ -321,7 +321,7 @@ export const DailyMenuAndCalendarHub: React.FC<DailyMenuAndCalendarHubProps> = (
                           ? 'bg-[#DC2626] text-white'
                           : darkMode
                           ? 'bg-white/10 text-zinc-200'
-                          : 'bg-[#09251C]/8 text-[#09251C]'
+                          : 'bg-ink/8 text-ink'
                       }`}
                     >
                       {ev.isCurrent || ev.daysUntilStart === 0
@@ -351,7 +351,7 @@ export const DailyMenuAndCalendarHub: React.FC<DailyMenuAndCalendarHubProps> = (
               className={`inline-flex items-center gap-1 font-extrabold transition-colors ${
                 darkMode
                   ? 'text-amber-300 hover:text-amber-200'
-                  : 'text-[#A55704] hover:text-[#894603]'
+                  : 'text-accent hover:text-accent-dark'
               }`}
             >
               <span>Tüm Takvimi Aç</span>

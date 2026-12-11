@@ -35,7 +35,15 @@ import { SearchNavigationTarget } from './utils/topicSearch';
 import { trackClarityTag, trackClarityEvent } from './utils/analytics';
 import { ModuleEdgeNav } from './components/SwipeDeckPrimitives';
 import { WeeklyProgressProvider } from './utils/weeklyProgress';
-import { WeeklyProgressBar } from './components/WeeklyProgressBar';
+import { readUnitCompletion } from './utils/weeklyProgress';
+import {
+  SectionHeader,
+  ShellMain,
+  StudyTopBar,
+  UnitPager,
+  UnitRail,
+  UnitStudyView,
+} from './components/shell/StudyShell';
 
 const COURSE_DISPLAY_NAMES: Record<AppModeChoice, string> = {
   bm103: 'BM103',
@@ -109,7 +117,7 @@ export default function App() {
   }, [courseChoice]);
 
   useMobileLeftDrawerSwipe({
-    enabled: !selectorOpen && !peekSlide && (!courseChoice || courseChoice === 'bm103'),
+    enabled: false,
     isOpen: drawerOpen,
     onOpen: () => setDrawerOpen(true),
     onClose: () => setDrawerOpen(false),
@@ -359,267 +367,75 @@ export default function App() {
         />
       ) : (
         <div
-          className={`flex min-h-screen w-full max-w-full flex-col overflow-x-clip bg-[#FAF6F0] text-[#09251C] ${
+          className={`flex min-h-screen w-full max-w-full flex-col overflow-x-clip bg-paper text-ink ${
             selectorOpen ? 'pointer-events-none select-none' : ''
           }`}
         >
-          {/* Top Bar */}
-          <header
-            ref={headerRef}
-            className="no-print fixed inset-x-0 top-0 z-40 w-full max-w-full border-b-2 border-[#A55704] bg-[#09251C] text-[#F8EADC] lg:sticky"
-          >
-            <div className="mx-auto flex w-full max-w-[1380px] items-center justify-between gap-3 px-3.5 py-2.5 sm:gap-6 sm:px-5 sm:py-3.5">
-              {/* Zone 1: Mobile/Tablet Menu Button + Full Course Title */}
-              <div className="flex min-w-0 flex-1 items-center gap-2.5 sm:gap-3 lg:flex-initial">
-                <MenuToRightArrowButton
-                  isOpen={drawerOpen}
-                  onToggle={() => setDrawerOpen((v) => !v)}
-                />
-                <button
-                  type="button"
-                  onClick={() => {
-                    if (window.innerWidth < 1024) {
-                      setMobileScreen('home');
-                      setDrawerOpen(false);
-                      window.scrollTo({ top: 0, behavior: 'smooth' });
-                    } else {
-                      handleSetTopMode('learn');
-                    }
-                  }}
-                  className="min-w-0 text-left text-[15px] font-extrabold leading-snug tracking-tight text-[#F8EADC] hover:text-[#F3D2AF] sm:text-lg"
-                >
-                  BM103 Bilgisayar Mühendisliğinin Temelleri
-                </button>
-              </div>
-
-              {/* Zone 2: Desktop single-line text nav links */}
-              <nav className="hidden items-center gap-6 lg:flex">
-                {[
-                  { id: 'learn', label: 'Haftalık Dersler' },
-                  { id: 'slides', label: 'PDF Sayfaları' },
-                  { id: 'a4', label: 'A4 Özetler' },
-                  { id: 'exam', label: 'Vize Sınav Merkezi' },
-                ].map((nav) => {
-                  const active = topMode === nav.id;
-                  return (
-                    <button
-                      key={nav.id}
-                      type="button"
-                      onClick={() => handleSetTopMode(nav.id as TopMode)}
-                      className={`shrink-0 whitespace-nowrap border-b-2 py-1 text-sm font-semibold transition-colors ${
-                        active
-                          ? 'border-[#F3D2AF] text-[#F8EADC]'
-                          : 'border-transparent text-[#F8EADC]/75 hover:border-[#F3D2AF]/60 hover:text-[#F8EADC]'
-                      }`}
-                    >
-                      {nav.label}
-                    </button>
-                  );
-                })}
-              </nav>
-
-              {/* Zone 3: Desktop-only Primary CTA (removed on Mobile & Tablet < lg) */}
-              <div className="hidden shrink-0 lg:block">
-                <button
-                  type="button"
-                  onClick={() => handleSetTopMode('exam')}
-                  className="shrink-0 whitespace-nowrap rounded-lg bg-[#A55704] px-4 py-2 text-xs font-bold text-[#F8EADC] transition-colors hover:bg-[#894603]"
-                >
-                  Vize Çöz
-                </button>
-              </div>
-            </div>
-          </header>
-          <div className="no-print shrink-0 lg:hidden" style={{ height: headerHeight }} aria-hidden="true" />
-
-          {/* Mobile & Tablet (< lg) Left Slide-Out Drawer */}
-          <MobileCourseDrawer
-            isOpen={drawerOpen}
-            onClose={() => setDrawerOpen(false)}
-            topOffset={headerHeight}
+          <StudyTopBar
             courseCode="BM103"
-            courseFullTitle="BM103 Bilgisayar Mühendisliğinin Temelleri"
-            activeModuleId={weekId}
-            isOnHomeOverview={mobileScreen === 'home'}
-            topNavItems={bm103DrawerTopNavItems}
-            modules={bm103DrawerModules}
-            onGoHome={() => {
-              setMobileScreen('home');
-              window.scrollTo({ top: 0, behavior: 'smooth' });
-            }}
+            courseTitle="Bilgisayar Mühendisliğinin Temelleri"
+            onHome={() => setSelectorOpen(true)}
             onSwitchCourse={() => setSelectorOpen(true)}
+            nav={(['learn', 'slides', 'a4', 'exam'] as TopMode[]).map((id) => ({
+              id,
+              label: BM103_MODE_LABELS[id],
+              active: topMode === id,
+              onSelect: () => handleSetTopMode(id),
+            }))}
+            cta={{ label: 'Vize Çöz', onSelect: () => handleSetTopMode('exam') }}
+            menuExtra={<SidebarTopicSearch activeCourse="bm103" onSelectResult={handleSearchNavigation} />}
           />
 
-          {/* Main App Shell */}
-          <div className="mx-auto grid w-full max-w-[min(1380px,100%)] min-w-0 flex-1 grid-cols-1 items-start gap-5 px-3.5 py-4 sm:px-5 sm:py-6 lg:grid-cols-[290px_1fr] lg:gap-6">
-            {/* Sidebar (On < lg Home View: ONLY Konu Arama, Aktif Ders & Hafta Listesi) */}
-            <aside
-              className={`${
-                mobileScreen === 'home' ? 'block' : 'hidden lg:block'
-              } no-print sidebar-scroll rounded-xl border border-[#09251C]/15 bg-[#F5ECE0] p-3.5 shadow-sm sm:p-4 lg:sticky lg:top-20 lg:max-h-[calc(100vh-6.25rem)] lg:overflow-y-auto lg:overscroll-contain`}
-            >
-              {/* Top Topic & PDF Search */}
-              <SidebarTopicSearch
-                activeCourse="bm103"
-                onSelectResult={handleSearchNavigation}
-              />
+          {topMode === 'learn' && (
+            <UnitRail
+              label="Vize konuları · haftalar"
+              units={WEEKS.map((w) => ({
+                id: w.id,
+                num: w.tag.replace(/\D+/g, '').padStart(2, '0'),
+                title: w.title,
+                completion: readUnitCompletion('bm103', w.id),
+              }))}
+              activeId={weekId}
+              onSelect={handleSelectWeek}
+            />
+          )}
 
-              {/* Course Switcher Box */}
-              <div className="mb-4 rounded-lg border border-red-300/70 bg-white p-3 shadow-xs">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#09251C]">
-                    <Cpu className="h-3.5 w-3.5 shrink-0 text-red-700" />
-                    Aktif Ders: BM103
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => setSelectorOpen(true)}
-                    className="inline-flex items-center gap-1 rounded-md border border-[#09251C]/20 bg-[#FAF6F0] px-2.5 py-1.5 text-[11px] font-bold text-[#09251C] hover:bg-[#09251C] hover:text-[#F8EADC]"
-                  >
-                    <ArrowLeftRight className="h-3 w-3" />
-                    Ders Değiştir
-                  </button>
-                </div>
-              </div>
-
-              <div className="mb-3 px-2 text-xs font-bold tracking-wide text-[#09251C]/70">
-                Vize Konuları ve Haftalar
-              </div>
-
-              <div className="space-y-1.5">
-                {WEEKS.map((w) => {
-                  const isSelected = topMode === 'learn' && weekId === w.id;
-                  return (
-                    <button
-                      key={w.id}
-                      type="button"
-                      onClick={() => handleSelectWeek(w.id)}
-                      className={`flex w-full items-start gap-2.5 rounded-lg border px-3 py-2.5 text-left transition-colors ${
-                        isSelected
-                          ? 'border-[#A55704]/45 bg-white shadow-xs'
-                          : 'border-transparent bg-white/65 hover:border-[#A55704]/25 hover:bg-white'
-                      }`}
-                    >
-                      <span
-                        className={`mt-0.5 shrink-0 whitespace-nowrap rounded px-2 py-0.5 text-[11px] font-bold ${
-                          isSelected ? 'bg-[#A55704] text-[#F8EADC]' : 'bg-[#09251C] text-[#F8EADC]'
-                        }`}
-                      >
-                        {w.tag}
-                      </span>
-                      <span className="min-w-0">
-                        <span className="block text-sm font-bold leading-snug text-[#09251C]">
-                          {w.title}
-                        </span>
-                        <span className="mt-0.5 block truncate text-xs text-slate-500">
-                          {w.pdfName}
-                        </span>
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-
-              {/* Desktop-only Info & Warning Cards (hidden on Mobile/Tablet Home View) */}
-              <div className="hidden lg:block">
-                <hr className="my-4 border-[#09251C]/10" />
-
-                <div className="rounded-lg border border-emerald-200 bg-emerald-50/70 p-3 text-xs text-emerald-950">
-                  <div className="font-bold">Vize Kapsamı ve Kaynak Sadakati</div>
-                  <p className="mt-1 leading-relaxed text-emerald-900">
-                    Buradaki tüm modüller vize sınavı kapsamındadır. İçerikler ve hocanın soru metodlarına özel 3 vize senaryosu yalnızca BM103 ders PDF&apos;lerine dayalıdır.
-                  </p>
-                </div>
-
-                <div className="mt-2.5 rounded-lg border border-amber-200 bg-amber-50/80 p-3 text-xs text-amber-950">
-                  <div className="font-bold">Bilgilendirme &amp; Sınav Uyarısı</div>
-                  <p className="mt-1 leading-relaxed text-amber-900">
-                    Bu içerikler yalnızca vizelere yardımcı olunması için hazırlanılmıştır. Kesinlik içermez; sınav soruları farklılık gösterebilir.
-                  </p>
-                </div>
-              </div>
-            </aside>
-
-            {/* Main Content Area */}
-            <main
-              className={`${
-                mobileScreen === 'content' ? 'block' : 'hidden lg:block'
-              } w-full max-w-full min-w-0 space-y-4 sm:space-y-5`}
-            >
-              {/* Mobile & Tablet (< lg) Return to Home Overview Bar */}
-              <div className="no-print flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#09251C]/12 bg-[#F5ECE0] px-3 py-2 lg:hidden">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMobileScreen('home');
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                  }}
-                  className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-[#09251C]/20 bg-white px-3 py-1.5 text-xs font-extrabold text-[#09251C] shadow-xs active:scale-[0.98]"
-                >
-                  <ArrowLeft className="h-3.5 w-3.5 text-[#A55704]" />
-                  <span>Ana Sayfa / Konular</span>
-                </button>
-                <span className="text-[11px] font-bold text-[#09251C]/75">
-                  {topMode === 'learn'
-                    ? `${activeWeek.tag} · ${BM103_SUBTAB_LABELS[subTab]}`
-                    : BM103_MODE_LABELS[topMode]}
-                </span>
-              </div>
-
+          <ShellMain>
               {topMode === 'learn' && (
                 <WeeklyProgressProvider
                   course="bm103"
                   unitId={activeWeek.id}
                   defaultHapTotal={activeWeek.hapBilgiler.length}
                 >
-                  {/* Hero Header Card (clean title + description only, no action buttons) */}
-                  <section className="no-print rounded-xl bg-[#09251C] p-4 text-[#F8EADC] sm:p-6">
-                    <div className="min-w-0 max-w-3xl">
-                      <div className="mb-1 text-xs font-semibold text-[#F3D2AF] [overflow-wrap:anywhere]">
-                        Doç. Dr. Feyza YILDIRIM OKAY · {activeWeek.tag} · {activeWeek.pdfName}
-                      </div>
-                      <h1 className="text-balance text-2xl font-extrabold leading-tight [overflow-wrap:anywhere] sm:text-3xl">
-                        {activeWeek.title}
-                      </h1>
-                      <p className="mt-2 text-sm leading-relaxed text-[#F8EADC]/80">
-                        {activeWeek.desc}
-                      </p>
-                    </div>
-                  </section>
-
-                  <WeeklyProgressBar
-                    unitTag={activeWeek.tag}
+                  <UnitStudyView
+                    hero={{
+                      numberLabel: activeWeek.tag,
+                      title: activeWeek.title,
+                      description: activeWeek.desc,
+                      people: 'Doç. Dr. Feyza YILDIRIM OKAY',
+                      source: activeWeek.pdfName,
+                    }}
                     hapTotal={activeWeek.hapBilgiler.length}
                     quizAnswered={Object.keys(quizAnswers[activeWeek.id] || {}).length}
                     quizTotal={activeWeek.quiz.length}
-                    activeSubTab={subTab}
-                    onJumpSubTab={(t) => handleSetSubTab(t)}
-                  />
-
-                  {/* Sub-tab Segmented Bar (centered) */}
-                  <div className="no-print flex flex-wrap items-center justify-center gap-1.5 rounded-xl border border-[#09251C]/10 bg-white p-2">
-                    {[
-                      { id: 'interactive', label: 'İnteraktif Konu Anlatımı' },
-                      { id: 'hap', label: `Hap Bilgiler (${activeWeek.hapBilgiler.length})` },
-                      { id: 'quiz', label: `Hızlı Soru Çöz (${activeWeek.quiz.length})` },
-                      { id: 'a4', label: 'Kapsamlı Özet (A4/PDF)' },
-                      { id: 'slides', label: `PDF Sayfaları (${activeWeek.slides.length})` },
-                    ].map((tab) => (
-                      <button
-                        key={tab.id}
-                        type="button"
-                        onClick={() => handleSetSubTab(tab.id as SubTab)}
-                        className={`rounded-lg px-3.5 py-2 text-xs font-bold transition-colors whitespace-nowrap ${
-                          subTab === tab.id
-                            ? 'bg-[#09251C] text-[#F8EADC]'
-                            : 'text-slate-600 hover:bg-[#FAF6F0] hover:text-[#09251C]'
-                        }`}
-                      >
-                        {tab.label}
-                      </button>
-                    ))}
-                  </div>
-
+                    activeStep={subTab}
+                    onSelectStep={(id) => handleSetSubTab(id as SubTab)}
+                    steps={[
+                      { id: 'interactive', label: 'Konu anlatımı', hint: 'İnteraktif kartlar', track: 'interactive' },
+                      { id: 'hap', label: 'Hap bilgiler', hint: `${activeWeek.hapBilgiler.length} kart`, track: 'hap' },
+                      { id: 'quiz', label: 'Hızlı sorular', hint: `${activeWeek.quiz.length} soru`, track: 'quiz' },
+                      { id: 'a4', label: 'A4 özet', hint: 'Yazdırılabilir' },
+                      { id: 'slides', label: 'PDF sayfaları', hint: `${activeWeek.slides.length} sayfa` },
+                    ]}
+                    aside={
+                      <>
+                        <SidebarTopicSearch activeCourse="bm103" onSelectResult={handleSearchNavigation} />
+                        <p className="text-[12px] leading-relaxed text-muted">
+                          İçerikler BM103 ders PDF&apos;lerine dayalıdır ve yalnızca vizelere yardımcı olmak için hazırlanmıştır; sınav soruları farklılık gösterebilir.
+                        </p>
+                      </>
+                    }
+                  >
                   {/* Active Sub-tab Content */}
                   {subTab === 'interactive' && (
                     <InteractiveLabs
@@ -674,15 +490,20 @@ export default function App() {
                     />
                   )}
 
-                  <ModuleEdgeNav
-                    currentTag={activeWeek.tag}
-                    currentTitle={activeWeek.title}
-                    prevLabel={prevWeek?.tag}
-                    onPrev={prevWeek ? () => handleSelectWeek(prevWeek.id) : undefined}
-                    nextLabel={nextWeek?.tag}
-                    onNext={nextWeek ? () => handleSelectWeek(nextWeek.id) : undefined}
+                  </UnitStudyView>
+
+                  <UnitPager
+                    prev={prevWeek ? { label: prevWeek.tag, title: prevWeek.title, onSelect: () => handleSelectWeek(prevWeek.id) } : null}
+                    next={nextWeek ? { label: nextWeek.tag, title: nextWeek.title, onSelect: () => handleSelectWeek(nextWeek.id) } : null}
                   />
                 </WeeklyProgressProvider>
+              )}
+
+              {topMode !== 'learn' && (
+                <SectionHeader
+                  kicker="BM103 · Bilgisayar Mühendisliğinin Temelleri"
+                  title={BM103_MODE_LABELS[topMode]}
+                />
               )}
 
               {topMode === 'slides' && (
@@ -712,8 +533,7 @@ export default function App() {
               {topMode === 'exam' && (
                 <ExamCenter onPeekSlideBySource={handlePeekSlideBySource} />
               )}
-            </main>
-          </div>
+          </ShellMain>
 
           <SlidePeekModal
             peek={peekSlide}

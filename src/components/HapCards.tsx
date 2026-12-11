@@ -23,12 +23,9 @@ export const HapCards: React.FC<HapCardsProps> = ({ week, onPeekSlide }) => {
   );
 
   return (
-    <section className="rounded-xl border border-slate-200 bg-white p-4 sm:p-6">
-      <div className="mb-4 border-b border-slate-200 pb-3.5 text-center">
-        <h2 className="text-lg font-bold text-[#09251C]">
-          {week.tag} — Hap Bilgiler &amp; Sınav Tuzakları
-        </h2>
-        <p className="mt-1 text-xs sm:text-sm text-slate-600">
+    <section>
+      <div className="mb-5">
+        <p className="max-w-[60ch] text-[14px] leading-relaxed text-muted">
           Karta dokunup cevabı gör; biliyorsan sağa, bilmiyorsan sola kaydır. Sola kaydırılanlar tur sonunda yeniden sorulur.
         </p>
       </div>

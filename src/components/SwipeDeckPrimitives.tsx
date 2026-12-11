@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Check, ChevronLeft, ChevronRight, Layers } from 'lucide-react';
+import { Check, ChevronLeft, ChevronRight } from 'lucide-react';
 import { MathText } from './MathText';
 import { useWeeklyProgress } from '../utils/weeklyProgress';
 
@@ -135,129 +135,105 @@ export const InteractiveCardStack: React.FC<InteractiveCardStackProps> = ({
   };
 
   return (
-    <div className="w-full max-w-full min-w-0 space-y-4" data-no-drawer-swipe="true">
-      {/* Symmetrical card selector bar */}
+    <div className="w-full max-w-full min-w-0 space-y-3" data-no-drawer-swipe="true">
+      {/* Deck header: position, segment progress, arrows */}
       {cards.length > 1 && (
-        <div className="grid w-full max-w-full min-w-0 grid-cols-[auto_1fr_auto] items-center gap-2 rounded-xl border border-slate-200 bg-white px-2.5 py-2.5 shadow-sm sm:px-3">
-          <button
-            type="button"
-            onClick={() => goToCard(safeIndex - 1)}
-            disabled={!hasPrev}
-            aria-label="Önceki kart"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 disabled:opacity-35 disabled:cursor-not-allowed transition-colors"
-          >
-            <ChevronLeft className="h-4 w-4" />
-          </button>
-
-          <div className="flex min-w-0 flex-wrap items-center justify-center gap-1.5 px-1">
-            {cards.map((card, idx) => {
-              const active = idx === safeIndex;
-              return (
-                <button
-                  key={card.id}
-                  type="button"
-                  onClick={() => goToCard(idx)}
-                  className={`rounded-lg px-2.5 py-1.5 text-xs font-bold transition-colors ${
-                    active
-                      ? 'bg-[#09251C] text-white shadow-xs'
-                      : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+        <div className="flex items-center gap-3">
+          <div className="flex min-w-0 flex-1 gap-1" role="tablist" aria-label="Kartlar">
+            {cards.map((card, idx) => (
+              <button
+                key={card.id}
+                type="button"
+                role="tab"
+                aria-selected={idx === safeIndex}
+                aria-label={card.badge || `${idx + 1}. kart`}
+                title={card.badge || card.title}
+                onClick={() => goToCard(idx)}
+                className="group flex h-6 min-w-0 flex-1 items-center"
+              >
+                <span
+                  className={`block h-1.5 w-full rounded-full transition-colors ${
+                    idx === safeIndex ? 'bg-ink' : idx < safeIndex ? 'bg-accent-400' : 'bg-line group-hover:bg-ink/30'
                   }`}
-                >
-                  {card.badge || `${idx + 1}. Kart`}
-                </button>
-              );
-            })}
+                />
+              </button>
+            ))}
           </div>
-
-          <button
-            type="button"
-            onClick={() => goToCard(safeIndex + 1)}
-            disabled={!hasNext}
-            aria-label="Sonraki kart"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 disabled:opacity-35 disabled:cursor-not-allowed transition-colors"
-          >
-            <ChevronRight className="h-4 w-4" />
-          </button>
+          <div className="flex shrink-0 gap-1.5">
+            <button
+              type="button"
+              onClick={() => goToCard(safeIndex - 1)}
+              disabled={!hasPrev}
+              aria-label="Önceki kart"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-ink text-ink transition-colors hover:bg-paper-2 disabled:cursor-not-allowed disabled:border-line disabled:text-line"
+            >
+              <ChevronLeft className="h-4 w-4" />
+            </button>
+            <button
+              type="button"
+              onClick={() => goToCard(safeIndex + 1)}
+              disabled={!hasNext}
+              aria-label="Sonraki kart"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-ink text-paper transition-colors hover:bg-ink-2 disabled:cursor-not-allowed disabled:bg-line"
+            >
+              <ChevronRight className="h-4 w-4" />
+            </button>
+          </div>
         </div>
       )}
 
-      {/* Horizontal side-by-side snap pager (matches A4 Özetler) */}
+      {/* Horizontal snap pager */}
       <div
         ref={trackRef}
         onScroll={handleTrackScroll}
         style={trackHeight !== undefined ? { height: `${trackHeight}px` } : undefined}
-        className="flex w-full max-w-full min-w-0 items-start overflow-x-auto overflow-y-hidden snap-x snap-mandatory gap-4 no-scrollbar pb-1.5 transition-[height] duration-200 ease-out"
+        className="no-scrollbar flex w-full max-w-full min-w-0 snap-x snap-mandatory items-start gap-4 overflow-x-auto overflow-y-hidden pb-1.5 transition-[height] duration-200 ease-out"
       >
         {cards.map((card, idx) => (
           <div key={card.id} className="w-full max-w-full min-w-0 shrink-0 snap-center">
-            <div
+            <article
               ref={(el) => {
-                cardRefs.current[idx] = el;
+                cardRefs.current[idx] = el as HTMLDivElement | null;
               }}
-              className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-6 shadow-sm space-y-4"
+              className="overflow-hidden rounded-[20px] border border-ink bg-paper"
             >
-              {/* Card header */}
-              <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-3">
-                <div className="min-w-0 space-y-1">
-                  <div className="flex flex-wrap items-center gap-2">
-                    {card.badge && (
-                      <span className="inline-flex items-center gap-1 rounded-md bg-emerald-50 border border-emerald-200 px-2 py-0.5 text-[11px] font-bold text-emerald-800">
-                        <Layers className="h-3 w-3" />
-                        {card.badge}
-                      </span>
-                    )}
-                    {cards.length > 1 && (
-                      <span className="text-[11px] font-semibold text-slate-400 tabular-nums">
-                        Kart {idx + 1} / {cards.length}
-                      </span>
-                    )}
-                  </div>
-                  <h3 className="text-base sm:text-lg font-extrabold text-slate-900 leading-snug [overflow-wrap:anywhere]">
+              <header className="flex flex-wrap items-start justify-between gap-3 px-5 pb-4 pt-5 sm:px-7 sm:pt-6">
+                <div className="min-w-0 space-y-2">
+                  {card.badge && (
+                    <span className="inline-flex items-center rounded-full bg-mint px-2.5 py-0.5 text-[12px] font-medium text-ink">
+                      {card.badge}
+                    </span>
+                  )}
+                  <h3 className="font-display text-[28px] leading-[1.08] text-ink [overflow-wrap:anywhere] sm:text-[34px]">
                     {card.title}
                   </h3>
                   {card.subtitle && (
-                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed [overflow-wrap:anywhere]">
+                    <p className="max-w-[62ch] text-[15px] leading-relaxed text-ink/70 [overflow-wrap:anywhere]">
                       {card.subtitle}
                     </p>
                   )}
                 </div>
                 {card.headerRight && (
-                  <div className="flex flex-wrap items-center justify-center gap-2 shrink-0">
-                    {card.headerRight}
-                  </div>
+                  <div className="flex shrink-0 flex-wrap items-center justify-center gap-2">{card.headerRight}</div>
                 )}
-              </div>
+              </header>
 
-              {/* Card body */}
-              <div className="min-w-0">{card.content}</div>
+              <div className="min-w-0 border-t border-line px-5 py-5 sm:px-7 sm:py-6">{card.content}</div>
 
-              {/* Symmetrical bottom step controls for multi-card */}
-              {cards.length > 1 && (
-                <div className="grid grid-cols-[auto_1fr_auto] items-center gap-2 pt-3 border-t border-slate-100">
-                  <button
-                    type="button"
-                    onClick={() => goToCard(idx - 1)}
-                    disabled={idx <= 0}
-                    className="inline-flex min-h-[40px] min-w-[96px] sm:min-w-[116px] items-center justify-center gap-1 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed transition-colors whitespace-nowrap"
-                  >
-                    <ChevronLeft className="h-4 w-4 shrink-0" />
-                    <span>Önceki Kart</span>
-                  </button>
-                  <span className="text-center text-xs font-extrabold text-slate-600 tabular-nums">
-                    {idx + 1} / {cards.length}
+              {idx < cards.length - 1 && (
+                <button
+                  type="button"
+                  onClick={() => goToCard(idx + 1)}
+                  className="group flex w-full items-center justify-between gap-3 border-t border-ink bg-paper-2 px-5 py-3.5 text-left transition-colors hover:bg-mint sm:px-7"
+                >
+                  <span className="min-w-0 truncate text-[14px] text-ink">
+                    <span className="text-muted">Sonraki kart · </span>
+                    <span className="font-semibold">{cards[idx + 1].badge || cards[idx + 1].title}</span>
                   </span>
-                  <button
-                    type="button"
-                    onClick={() => goToCard(idx + 1)}
-                    disabled={idx >= cards.length - 1}
-                    className="inline-flex min-h-[40px] min-w-[96px] sm:min-w-[116px] items-center justify-center gap-1 rounded-xl bg-[#09251C] px-3 py-2 text-xs font-bold text-white hover:bg-[#0d3528] disabled:opacity-40 disabled:cursor-not-allowed transition-colors whitespace-nowrap"
-                  >
-                    <span>Sonraki Kart</span>
-                    <ChevronRight className="h-4 w-4 shrink-0" />
-                  </button>
-                </div>
+                  <ChevronRight className="h-4 w-4 shrink-0 text-ink transition-transform group-hover:translate-x-1" />
+                </button>
               )}
-            </div>
+            </article>
           </div>
         ))}
       </div>
@@ -302,17 +278,10 @@ export const SingleQuestionCarouselNav: React.FC<SingleQuestionCarouselNavProps>
   useEffect(() => {
     const track = trackRef.current;
     if (!track || items.length === 0) return;
-    const width = track.clientWidth;
-    if (width <= 0) return;
-
-    const targetLeft = safeIndex * width;
-    if (Math.abs(track.scrollLeft - targetLeft) > 4) {
-      programmaticScrollRef.current = true;
-      track.scrollTo({ left: targetLeft, behavior: 'smooth' });
-      window.setTimeout(() => {
-        programmaticScrollRef.current = false;
-      }, 320);
-    }
+    const cell = track.children[safeIndex] as HTMLElement | undefined;
+    if (!cell) return;
+    const left = cell.offsetLeft - track.clientWidth / 2 + cell.clientWidth / 2;
+    track.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
   }, [safeIndex, items.length]);
 
   useEffect(() => {
@@ -327,130 +296,74 @@ export const SingleQuestionCarouselNav: React.FC<SingleQuestionCarouselNavProps>
 
   const activeItem = items[safeIndex];
 
-  const handleTrackScroll = () => {
-    const track = trackRef.current;
-    if (!track || programmaticScrollRef.current) return;
-    const width = track.clientWidth;
-    if (width <= 0) return;
-
-    if (scrollTimerRef.current !== null) {
-      window.clearTimeout(scrollTimerRef.current);
-    }
-    scrollTimerRef.current = window.setTimeout(() => {
-      const idx = Math.round(track.scrollLeft / width);
-      const clamped = Math.min(Math.max(0, idx), items.length - 1);
-      if (clamped !== safeIndex) {
-        onSelectIndex(clamped);
-      }
-    }, 90);
-  };
-
-  const badgeToneClasses = (tone: QuestionNavItem['tone'], isActive: boolean) => {
-    if (tone === 'correct') return 'bg-emerald-600 text-white';
-    if (tone === 'wrong') return 'bg-red-600 text-white';
-    if (tone === 'classical') return 'bg-violet-600 text-white';
-    if (tone === 'answered') return 'bg-amber-600 text-white';
-    if (isActive || tone === 'active') return 'bg-[#A55704] text-[#F8EADC]';
-    return 'bg-[#A55704]/90 text-[#F8EADC]';
+  const cellTone = (tone: QuestionNavItem['tone'], isActive: boolean) => {
+    if (isActive) return 'bg-ink text-mint ring-2 ring-mint ring-offset-2 ring-offset-paper';
+    if (tone === 'correct') return 'bg-mint text-ink ring-1 ring-ink';
+    if (tone === 'wrong') return 'bg-signal text-white';
+    if (tone === 'classical') return 'bg-accent-50 text-accent-deeper ring-1 ring-accent';
+    if (tone === 'answered') return 'bg-paper-2 text-ink ring-1 ring-ink';
+    return 'bg-paper text-ink ring-1 ring-line hover:ring-ink';
   };
 
   const bottomTopic = activeItem?.topic || activeItem?.meta;
 
   return (
-    <div
-      data-no-drawer-swipe="true"
-      className="w-full max-w-full min-w-0 rounded-xl border border-slate-200 bg-white p-3.5 sm:p-4 shadow-sm space-y-2.5"
-    >
+    <div data-no-drawer-swipe="true" className="w-full max-w-full min-w-0 space-y-3">
       {(heading || statusRow) && (
-        <div className="space-y-1 text-center">
-          {heading && (
-            <div className="text-[11px] font-bold uppercase tracking-wider text-slate-600">
-              {heading}
-            </div>
-          )}
-          {statusRow && (
-            <div className="flex flex-wrap items-center justify-center gap-4 text-xs font-extrabold tabular-nums">
-              {statusRow}
-            </div>
-          )}
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          {heading && <div className="text-[12px] font-medium uppercase tracking-[0.14em] text-muted">{heading}</div>}
+          {statusRow && <div className="flex flex-wrap items-center gap-4 text-[13px] font-medium tabular-nums">{statusRow}</div>}
         </div>
       )}
 
-      {/* Horizontal single-item snap carousel */}
-      <div className="flex w-full max-w-full min-w-0 items-center gap-2">
+      <div className="flex items-center gap-2">
         <button
           type="button"
           onClick={() => onSelectIndex(Math.max(0, safeIndex - 1))}
           disabled={safeIndex <= 0}
           aria-label="Önceki soru"
-          className="inline-flex h-11 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 disabled:opacity-35 disabled:cursor-not-allowed transition-colors"
+          className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-ink text-ink hover:bg-paper-2 disabled:cursor-not-allowed disabled:border-line disabled:text-line"
         >
           <ChevronLeft className="h-4 w-4" />
         </button>
-
-        <div
-          ref={trackRef}
-          onScroll={handleTrackScroll}
-          className="flex flex-1 min-w-0 max-w-full overflow-x-auto snap-x snap-mandatory no-scrollbar rounded-xl border border-slate-200 bg-[#09251C] text-white"
-        >
+        <div ref={trackRef} className="no-scrollbar flex min-w-0 flex-1 gap-2 overflow-x-auto px-1 py-2">
           {items.map((item, idx) => {
             const isActive = idx === safeIndex;
-            const hasExtra = Boolean(item.title || item.meta);
             return (
-              <div
+              <button
                 key={item.id}
-                className={`w-full max-w-full min-w-0 shrink-0 snap-center px-3.5 py-2.5 flex items-center gap-2.5 ${
-                  hasExtra ? 'justify-between' : 'justify-center'
-                }`}
+                type="button"
+                onClick={() => onSelectIndex(idx)}
+                aria-current={isActive ? 'step' : undefined}
+                title={item.topic || item.title || item.label}
+                className={`inline-flex h-10 min-w-10 shrink-0 items-center justify-center rounded-xl px-2.5 font-mono text-[13px] font-medium tabular-nums transition-all ${cellTone(item.tone, isActive)}`}
               >
-                <div className="flex items-center gap-2.5 min-w-0">
-                  <span
-                    className={`inline-flex shrink-0 items-center justify-center rounded-lg px-3 py-1 text-xs font-extrabold tabular-nums ${badgeToneClasses(
-                      item.tone,
-                      isActive
-                    )}`}
-                  >
-                    {item.label}
-                  </span>
-                  {item.title && (
-                    <span className="min-w-0 line-clamp-1 text-xs sm:text-sm font-semibold text-white">
-                      <MathText text={item.title} />
-                    </span>
-                  )}
-                </div>
-
-                {hasExtra && (
-                  <div className="flex items-center gap-2 shrink-0">
-                    {item.tone === 'correct' && (
-                      <Check className="h-4 w-4 text-emerald-400" />
-                    )}
-                    {item.meta && (
-                      <span className="text-[11px] font-medium text-emerald-200/90 tabular-nums">
-                        {item.meta}
-                      </span>
-                    )}
-                  </div>
-                )}
-              </div>
+                {item.tone === 'correct' && !isActive ? <Check className="h-4 w-4" strokeWidth={2.5} /> : (item.label.match(/\d+/)?.[0] ?? item.label)}
+              </button>
             );
           })}
         </div>
-
         <button
           type="button"
           onClick={() => onSelectIndex(Math.min(items.length - 1, safeIndex + 1))}
           disabled={safeIndex >= items.length - 1}
           aria-label="Sonraki soru"
-          className="inline-flex h-11 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 disabled:opacity-35 disabled:cursor-not-allowed transition-colors"
+          className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-ink text-paper hover:bg-ink-2 disabled:cursor-not-allowed disabled:bg-line"
         >
           <ChevronRight className="h-4 w-4" />
         </button>
       </div>
 
-      {/* Bottom description shows only the active question's topic (question number is already shown above) */}
-      {bottomTopic && (
-        <div className="text-center text-xs font-semibold text-slate-600 [overflow-wrap:anywhere]">
-          {bottomTopic}
+      {(activeItem?.title || bottomTopic) && (
+        <div className="border-l-0 text-[14px] text-ink/75 [overflow-wrap:anywhere]">
+          <span className="font-semibold text-ink">{activeItem?.label}</span>
+          {activeItem?.title && (
+            <>
+              {' · '}
+              <MathText text={activeItem.title} />
+            </>
+          )}
+          {bottomTopic && !activeItem?.title && <> · {bottomTopic}</>}
         </div>
       )}
     </div>
@@ -594,7 +507,7 @@ export const HorizontalA4Pager: React.FC<HorizontalA4PagerProps> = ({ pages, res
             type="button"
             onClick={() => goToPage(safeIndex + 1)}
             disabled={safeIndex >= pages.length - 1}
-            className="inline-flex min-h-[40px] min-w-[82px] sm:min-w-[96px] items-center justify-center gap-1 rounded-lg bg-[#09251C] px-2.5 py-1.5 text-xs font-bold text-white hover:bg-[#0d3528] disabled:opacity-40 disabled:cursor-not-allowed transition-colors whitespace-nowrap"
+            className="inline-flex min-h-[40px] min-w-[82px] sm:min-w-[96px] items-center justify-center gap-1 rounded-lg bg-ink px-2.5 py-1.5 text-xs font-bold text-white hover:bg-ink-3 disabled:opacity-40 disabled:cursor-not-allowed transition-colors whitespace-nowrap"
           >
             <span>Sonraki</span>
             <ChevronRight className="h-4 w-4 shrink-0" />
@@ -633,7 +546,7 @@ export const HorizontalA4Pager: React.FC<HorizontalA4PagerProps> = ({ pages, res
               onClick={() => goToPage(idx)}
               className={`h-2.5 rounded-full transition-all ${
                 idx === safeIndex
-                  ? 'w-7 bg-[#09251C]'
+                  ? 'w-7 bg-ink'
                   : 'w-2.5 bg-slate-300 hover:bg-slate-400'
               }`}
               aria-label={`Sayfa ${idx + 1}: ${page.label}`}
@@ -678,7 +591,7 @@ export const ModuleEdgeNav: React.FC<ModuleEdgeNavProps> = ({
         <button
           type="button"
           onClick={onPrev}
-          className="flex min-h-[104px] w-[84px] shrink-0 flex-col items-center justify-center gap-1 border-r border-slate-200 bg-[#FAF6F0] px-2 py-3 text-center text-[#09251C] transition-colors hover:bg-[#F3E9DB] active:bg-[#EADBC7] sm:w-[112px]"
+          className="flex min-h-[104px] w-[84px] shrink-0 flex-col items-center justify-center gap-1 border-r border-slate-200 bg-paper px-2 py-3 text-center text-ink transition-colors hover:bg-paper-2 active:bg-line sm:w-[112px]"
         >
           <ChevronLeft className="h-5 w-5 shrink-0" />
           <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
@@ -699,7 +612,7 @@ export const ModuleEdgeNav: React.FC<ModuleEdgeNavProps> = ({
         <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
           Aktif Bölüm
         </span>
-        <span className="mt-0.5 text-xs font-extrabold text-[#09251C] sm:text-sm">
+        <span className="mt-0.5 text-xs font-extrabold text-ink sm:text-sm">
           {currentTag}
         </span>
         <span className="mt-0.5 line-clamp-2 text-[11px] font-medium text-slate-500 leading-snug">
@@ -711,15 +624,15 @@ export const ModuleEdgeNav: React.FC<ModuleEdgeNavProps> = ({
         <button
           type="button"
           onClick={onNext}
-          className="flex min-h-[104px] w-[84px] shrink-0 flex-col items-center justify-center gap-1 border-l border-[#09251C] bg-[#09251C] px-2 py-3 text-center text-[#F8EADC] transition-colors hover:bg-[#0f3a2c] active:bg-[#071c15] sm:w-[112px]"
+          className="flex min-h-[104px] w-[84px] shrink-0 flex-col items-center justify-center gap-1 border-l border-ink bg-ink px-2 py-3 text-center text-paper transition-colors hover:bg-ink-2 active:bg-[#071c15] sm:w-[112px]"
         >
           <ChevronRight className="h-5 w-5 shrink-0" />
-          <span className="text-[10px] font-bold uppercase tracking-wider text-[#F3D2AF]">
+          <span className="text-[10px] font-bold uppercase tracking-wider text-mint">
             Sonraki
           </span>
           <span className="text-xs font-extrabold leading-tight">{nextLabel}</span>
           {nextSubLabel && (
-            <span className="text-[9px] font-semibold text-[#F3D2AF]/85 leading-tight">
+            <span className="text-[9px] font-semibold text-mint/85 leading-tight">
               {nextSubLabel}
             </span>
           )}

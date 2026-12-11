@@ -29,7 +29,7 @@ export const WeekSlideReader: React.FC<WeekSlideReaderProps> = ({
     <section className="rounded-xl border border-slate-200 bg-white p-4 sm:p-6">
       <div className="mb-4 flex flex-col items-center justify-between gap-3 border-b border-slate-200 pb-4 sm:flex-row sm:flex-wrap">
         <div className="text-center sm:text-left">
-          <h2 className="text-lg font-bold text-[#09251C]">
+          <h2 className="text-lg font-bold text-ink">
             {week.tag} — PDF Sayfa Okuyucu
           </h2>
           <p className="text-xs text-slate-500">
@@ -42,7 +42,7 @@ export const WeekSlideReader: React.FC<WeekSlideReaderProps> = ({
               href={`${week.pdfUrl}#page=${slide.n}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-lg border border-[#A55704]/35 bg-[#FAF6F0] px-3 py-1.5 text-xs font-semibold text-[#A55704] transition-colors hover:bg-[#A55704] hover:text-[#F8EADC] whitespace-nowrap"
+              className="inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-lg border border-accent/35 bg-paper px-3 py-1.5 text-xs font-semibold text-accent transition-colors hover:bg-accent hover:text-paper whitespace-nowrap"
             >
               <ExternalLink className="h-3.5 w-3.5" />
               Orijinal PDF
@@ -61,7 +61,7 @@ export const WeekSlideReader: React.FC<WeekSlideReaderProps> = ({
             type="button"
             disabled={safeIdx >= week.slides.length - 1}
             onClick={() => onChangeSlideIdx(safeIdx + 1)}
-            className="inline-flex min-h-[38px] items-center justify-center gap-1 rounded-lg bg-[#09251C] px-3 py-1.5 text-xs font-semibold text-[#F8EADC] transition-colors hover:bg-[#0f3a2c] disabled:cursor-not-allowed disabled:opacity-40 whitespace-nowrap"
+            className="inline-flex min-h-[38px] items-center justify-center gap-1 rounded-lg bg-ink px-3 py-1.5 text-xs font-semibold text-paper transition-colors hover:bg-ink-2 disabled:cursor-not-allowed disabled:opacity-40 whitespace-nowrap"
           >
             Sonraki
             <ChevronRight className="h-3.5 w-3.5" />
@@ -78,8 +78,8 @@ export const WeekSlideReader: React.FC<WeekSlideReaderProps> = ({
             onClick={() => onChangeSlideIdx(idx)}
             className={`rounded-md border px-2.5 py-1 font-mono text-xs font-semibold tabular-nums transition-colors ${
               idx === safeIdx
-                ? 'border-[#09251C] bg-[#09251C] text-[#F8EADC]'
-                : 'border-slate-200 bg-[#FAF6F0] text-slate-700 hover:border-slate-300 hover:bg-[#F8EADC]'
+                ? 'border-ink bg-ink text-paper'
+                : 'border-slate-200 bg-paper text-slate-700 hover:border-slate-300 hover:bg-accent-50'
             }`}
           >
             Sayfa {s.n}
@@ -88,12 +88,12 @@ export const WeekSlideReader: React.FC<WeekSlideReaderProps> = ({
       </div>
 
       {/* Page Frame */}
-      <div className="overflow-hidden rounded-xl border border-[#09251C]">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b-4 border-[#A55704] bg-[#09251C] px-5 py-3.5 text-[#F8EADC]">
+      <div className="overflow-hidden rounded-xl border border-ink">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b-4 border-accent bg-ink px-5 py-3.5 text-paper">
           <strong className="min-w-0 text-base font-bold [overflow-wrap:anywhere]">
             PDF Sayfa {slide.n}: {slide.t}
           </strong>
-          <span className="shrink-0 font-mono text-xs text-[#F3D2AF]">
+          <span className="shrink-0 font-mono text-xs text-mint">
             {week.tag} · {safeIdx + 1}/{week.slides.length}
           </span>
         </div>
@@ -143,7 +143,7 @@ export const AllSlidesView: React.FC<AllSlidesViewProps> = ({
       <div className="rounded-xl border border-slate-200 bg-white p-4 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="text-center sm:text-left w-full sm:w-auto">
-            <h1 className="text-xl font-extrabold text-[#09251C]">
+            <h1 className="text-xl font-extrabold text-ink">
               Tüm PDF Sayfaları Arşivi
             </h1>
             <p className="text-sm text-slate-600">
@@ -157,7 +157,7 @@ export const AllSlidesView: React.FC<AllSlidesViewProps> = ({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="PDF sayfasında ara (örn. ENIAC, Deadlock)..."
-              className="w-full rounded-lg border border-slate-300 bg-[#FAF6F0] py-2 pl-9 pr-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#09251C] focus:bg-white focus:outline-none"
+              className="w-full rounded-lg border border-slate-300 bg-paper py-2 pl-9 pr-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-ink focus:bg-white focus:outline-none"
             />
           </div>
         </div>
@@ -174,8 +174,8 @@ export const AllSlidesView: React.FC<AllSlidesViewProps> = ({
               }}
               className={`max-w-full rounded-lg px-3 py-1.5 text-left text-xs font-bold transition-colors sm:whitespace-nowrap ${
                 w.id === activeWeek.id
-                  ? 'bg-[#09251C] text-[#F8EADC]'
-                  : 'bg-[#FAF6F0] text-slate-700 hover:bg-[#F8EADC]'
+                  ? 'bg-ink text-paper'
+                  : 'bg-paper text-slate-700 hover:bg-accent-50'
               }`}
             >
               {w.tag}: {w.title}
@@ -184,7 +184,7 @@ export const AllSlidesView: React.FC<AllSlidesViewProps> = ({
         </div>
 
         {searchQuery.trim() !== '' && (
-          <div className="mt-4 rounded-lg border border-slate-200 bg-[#FAF6F0] p-4">
+          <div className="mt-4 rounded-lg border border-slate-200 bg-paper p-4">
             <div className="mb-2 text-xs font-bold text-slate-600">
               Arama Sonuçları ({searchResults.length} eşleşme)
             </div>
@@ -201,9 +201,9 @@ export const AllSlidesView: React.FC<AllSlidesViewProps> = ({
                       onSelectSlideIdx(res.slideIdx);
                       setSearchQuery('');
                     }}
-                    className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-left text-xs font-semibold text-[#09251C] transition-colors hover:border-[#09251C] hover:bg-[#F8EADC]"
+                    className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-left text-xs font-semibold text-ink transition-colors hover:border-ink hover:bg-accent-50"
                   >
-                    <span className="text-[#A55704]">{res.week.tag} · Sayfa {res.slideNum}:</span>{' '}
+                    <span className="text-accent">{res.week.tag} · Sayfa {res.slideNum}:</span>{' '}
                     {res.title}
                   </button>
                 ))}

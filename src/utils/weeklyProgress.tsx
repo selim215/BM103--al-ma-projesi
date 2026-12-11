@@ -218,3 +218,29 @@ export const WeeklyProgressProvider: React.FC<WeeklyProgressProviderProps> = ({
 export function useWeeklyProgress(): WeeklyProgressContextValue | null {
   return useContext(WeeklyProgressContext);
 }
+
+/**
+ * Read-only completion for a unit outside its provider (week strip, home page).
+ * Counts the two areas that persist: interactive cards visited and hap cards mastered.
+ * Returns null when the unit was never opened.
+ */
+export function readUnitCompletion(course: CourseProgressId, unitId: string): number | null {
+  const rec = readProgressStore()[makeUnitKey(course, unitId)];
+  if (!rec) return null;
+  const parts: number[] = [];
+  if (rec.interactiveTotal > 0) {
+    parts.push(Math.min(1, rec.interactiveVisitedIds.length / rec.interactiveTotal));
+  }
+  if (rec.hapTotal > 0) {
+    parts.push(Math.min(1, rec.hapMasteredIds.length / rec.hapTotal));
+  }
+  if (parts.length === 0) return 0;
+  return Math.round((parts.reduce((a, b) => a + b, 0) / parts.length) * 100);
+}
+
+/** Average completion across the given units; units never opened count as 0. */
+export function readCourseCompletion(course: CourseProgressId, unitIds: string[]): number {
+  if (unitIds.length === 0) return 0;
+  const sum = unitIds.reduce((acc, id) => acc + (readUnitCompletion(course, id) ?? 0), 0);
+  return Math.round(sum / unitIds.length);
+}

@@ -61,20 +61,20 @@ export const MAT101VideoPlaylistView: React.FC<MAT101VideoPlaylistViewProps> = (
       elements.push(
         <div
           key={`higher-order-box-${keySuffix}`}
-          className="my-4 rounded-xl border-2 border-[#A55704]/45 bg-[#F8EADC]/65 p-3.5 shadow-xs sm:p-4"
+          className="my-4 rounded-xl border-2 border-accent/45 bg-accent-50/65 p-3.5 shadow-xs sm:p-4"
         >
-          <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-[#A55704]/25 pb-2.5">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-accent/25 pb-2.5">
             <div>
               <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded bg-[#F3D2AF] px-2 py-0.5 text-[11px] font-extrabold uppercase tracking-wide text-[#09251C]">
+                <span className="inline-flex items-center gap-1.5 rounded bg-accent-100 px-2 py-0.5 text-[11px] font-extrabold uppercase tracking-wide text-ink">
                   <YoutubeLogoIcon className="h-3.5 w-3.5" />
                   Ek Oynatma Listesi · Yüksek Mertebeden Türevler
                 </span>
-                <span className="text-xs font-semibold text-[#7C3F02]">
+                <span className="text-xs font-semibold text-accent-deeper">
                   ({higherOrderBucket.length} Video · Modül 5 s. 117–118)
                 </span>
               </div>
-              <p className="mt-1 text-xs text-[#09251C]/80">
+              <p className="mt-1 text-xs text-ink/80">
                 Vize kapsamındaki son konuya ait yüksek mertebeden türev konu anlatımı ve 5 örnek soru videosu.
               </p>
             </div>
@@ -82,7 +82,7 @@ export const MAT101VideoPlaylistView: React.FC<MAT101VideoPlaylistViewProps> = (
               href={HIGHER_ORDER_PLAYLIST_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#A55704]/35 bg-white px-3 py-1.5 text-xs font-bold text-[#09251C] hover:bg-[#F3D2AF]/40"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-accent/35 bg-white px-3 py-1.5 text-xs font-bold text-ink hover:bg-accent-100/40"
             >
               <YoutubeLogoIcon className="h-3.5 w-3.5" />
               <span>Yüksek Mertebe Listesi</span>
@@ -153,20 +153,20 @@ export const MAT101VideoPlaylistView: React.FC<MAT101VideoPlaylistViewProps> = (
   return (
     <div className="space-y-5">
       {/* Top Banner */}
-      <section className="rounded-xl bg-[#09251C] p-6 text-[#F8EADC]">
+      <section className="rounded-xl bg-ink p-6 text-paper">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="max-w-3xl">
-            <div className="mb-1.5 flex flex-wrap items-center gap-2 text-xs font-bold text-[#F3D2AF]">
+            <div className="mb-1.5 flex flex-wrap items-center gap-2 text-xs font-bold text-mint">
               <YoutubeLogoIcon className="h-4 w-4" />
               <span>MAT101 · KALKÜLÜS 1 OYNATMA LİSTESİ (SIRALI DİZİN)</span>
             </div>
             <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">
               Kalkülüs 1 Video Ders Listesi &amp; Konu Bağlantıları
             </h1>
-            <p className="mt-2 text-sm leading-relaxed text-[#F8EADC]/80">
+            <p className="mt-2 text-sm leading-relaxed text-paper/80">
               Calculus-1 oynatma listesindeki tüm <strong>122 video</strong>, Lecture Notes müfredat sırasına göre düzenlenmiştir.{' '}
               <strong>119. sayfa (Kapalı Türev) öncesi bütün konular</strong> (Hiperbolik Fonksiyonlar, Teğet/Normal Doğruları ve Hiperbolik Türevler dahil) vize kapsamına alınmış;{' '}
-              <strong className="text-[#F3D2AF]">Yüksek Mertebe Türevler (6 video)</strong> bölümü ayriyeten eklenmiştir ve sonunda{' '}
+              <strong className="text-mint">Yüksek Mertebe Türevler (6 video)</strong> bölümü ayriyeten eklenmiştir ve sonunda{' '}
               <strong className="text-red-300">VİZE SON YER</strong> sınırı yer alır.
             </p>
           </div>
@@ -175,7 +175,7 @@ export const MAT101VideoPlaylistView: React.FC<MAT101VideoPlaylistViewProps> = (
             <button
               type="button"
               onClick={onBackToLearn}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#F3D2AF]/30 bg-white/10 px-3.5 py-2 text-xs font-bold text-[#F8EADC] hover:bg-white/20"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-accent-100/30 bg-white/10 px-3.5 py-2 text-xs font-bold text-paper hover:bg-white/20"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               Konu Anlatımına Dön
@@ -184,7 +184,7 @@ export const MAT101VideoPlaylistView: React.FC<MAT101VideoPlaylistViewProps> = (
               href={MAT101_YOUTUBE_PLAYLIST_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[#A55704] px-3.5 py-2 text-xs font-bold text-[#F8EADC] hover:bg-[#894603]"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-3.5 py-2 text-xs font-bold text-paper hover:bg-accent-dark"
             >
               <YoutubeLogoIcon className="h-3.5 w-3.5" />
               YouTube Oynatma Listesi
@@ -195,7 +195,7 @@ export const MAT101VideoPlaylistView: React.FC<MAT101VideoPlaylistViewProps> = (
       </section>
 
       {/* Filter & Search Bar */}
-      <section className="rounded-xl border border-[#09251C]/10 bg-white p-4 shadow-xs">
+      <section className="rounded-xl border border-ink/10 bg-white p-4 shadow-xs">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex flex-wrap gap-1.5">
             {[
@@ -218,8 +218,8 @@ export const MAT101VideoPlaylistView: React.FC<MAT101VideoPlaylistViewProps> = (
                   onClick={() => setFilter(tab.id as PlaylistFilter)}
                   className={`rounded-lg px-3 py-2 text-xs font-bold transition-colors ${
                     active
-                      ? 'bg-[#09251C] text-[#F8EADC]'
-                      : 'border border-slate-200 bg-[#FAF6F0] text-[#09251C] hover:bg-[#F3D2AF]/35'
+                      ? 'bg-ink text-paper'
+                      : 'border border-slate-200 bg-paper text-ink hover:bg-accent-100/35'
                   }`}
                 >
                   {tab.label}
@@ -235,7 +235,7 @@ export const MAT101VideoPlaylistView: React.FC<MAT101VideoPlaylistViewProps> = (
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Video veya konu başlığı ara..."
-              className="w-full rounded-lg border border-slate-300 bg-[#FAF6F0] py-2 pl-9 pr-3 text-xs font-medium text-[#09251C] placeholder:text-slate-400 focus:border-[#09251C] focus:bg-white focus:outline-none"
+              className="w-full rounded-lg border border-slate-300 bg-paper py-2 pl-9 pr-3 text-xs font-medium text-ink placeholder:text-slate-400 focus:border-ink focus:bg-white focus:outline-none"
             />
           </div>
         </div>
@@ -274,31 +274,31 @@ const PlaylistRow: React.FC<PlaylistRowProps> = ({
     <div
       className={`flex flex-col justify-between gap-3 rounded-xl border px-4 py-3 transition-colors sm:flex-row sm:items-center ${
         highlighted
-          ? 'border-[#A55704]/35 bg-white hover:border-[#A55704]'
+          ? 'border-accent/35 bg-white hover:border-accent'
           : dimmed
-          ? 'border-slate-200 bg-[#FAF6F0]/70 hover:border-slate-300 hover:bg-white'
-          : 'border-[#09251C]/15 bg-white hover:border-[#A55704]/50'
+          ? 'border-slate-200 bg-paper/70 hover:border-slate-300 hover:bg-white'
+          : 'border-ink/15 bg-white hover:border-accent/50'
       }`}
     >
       <div className="flex min-w-0 items-start gap-3">
         <span
           className={`mt-0.5 inline-flex min-w-[46px] shrink-0 items-center justify-center rounded-md px-2 py-1 font-mono text-xs font-extrabold ${
             highlighted
-              ? 'bg-[#A55704] text-[#F8EADC]'
+              ? 'bg-accent text-paper'
               : dimmed
               ? 'bg-slate-400 text-white'
-              : 'bg-[#09251C] text-[#F8EADC]'
+              : 'bg-ink text-paper'
           }`}
         >
           #{item.orderLabel}
         </span>
 
         <div className="min-w-0">
-          <div className="text-sm font-bold leading-snug text-[#09251C] [overflow-wrap:anywhere]">
+          <div className="text-sm font-bold leading-snug text-ink [overflow-wrap:anywhere]">
             {item.title}
           </div>
           <div className="mt-1 flex flex-wrap items-center gap-2 text-[11px]">
-            <span className="rounded bg-[#FAF6F0] px-2 py-0.5 font-semibold text-[#09251C]/80">
+            <span className="rounded bg-paper px-2 py-0.5 font-semibold text-ink/80">
               {item.topicLabel}
             </span>
             {item.slidePage && (
@@ -320,7 +320,7 @@ const PlaylistRow: React.FC<PlaylistRowProps> = ({
           href={url}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-red-200 bg-red-50 px-3 py-1.5 text-xs font-bold text-[#09251C] transition-colors hover:border-red-300 hover:bg-red-100"
+          className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-red-200 bg-red-50 px-3 py-1.5 text-xs font-bold text-ink transition-colors hover:border-red-300 hover:bg-red-100"
         >
           <YoutubeLogoIcon className="h-3.5 w-3.5" />
           <span>Videoyu İzle</span>
@@ -330,7 +330,7 @@ const PlaylistRow: React.FC<PlaylistRowProps> = ({
         <button
           type="button"
           onClick={() => onNavigateToTopic(item.moduleId, item.slidePage)}
-          className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#09251C]/20 bg-[#FAF6F0] px-3 py-1.5 text-xs font-bold text-[#09251C] transition-colors hover:bg-[#09251C] hover:text-[#F8EADC]"
+          className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-ink/20 bg-paper px-3 py-1.5 text-xs font-bold text-ink transition-colors hover:bg-ink hover:text-paper"
         >
           <span>Konuya Git</span>
           <ArrowRight className="h-3 w-3" />

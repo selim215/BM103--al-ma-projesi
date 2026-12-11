@@ -80,7 +80,7 @@ export const WeeklyProgressBar: React.FC<WeeklyProgressBarProps> = ({
           : isEn
           ? 'Open'
           : 'Açılmadı',
-      barColor: 'bg-[#A55704]',
+      barColor: 'bg-accent',
     },
     {
       id: 'hap',
@@ -94,17 +94,17 @@ export const WeeklyProgressBar: React.FC<WeeklyProgressBarProps> = ({
       label: isEn ? 'Practice Quiz' : 'Hızlı Soru',
       pct: quizPct,
       detail: `${safeQuizDone}/${quizTotal}`,
-      barColor: 'bg-[#09251C]',
+      barColor: 'bg-ink',
     },
   ];
 
   return (
     <section
       aria-label={isEn ? 'Weekly Completion Progress' : 'Haftalık Tamamlanma İlerlemesi'}
-      className="no-print rounded-xl border border-[#09251C]/12 bg-white px-4 py-3.5 shadow-2xs"
+      className="no-print rounded-xl border border-ink/12 bg-white px-4 py-3.5 shadow-2xs"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2 text-xs font-extrabold text-[#09251C]">
+        <div className="flex items-center gap-2 text-xs font-extrabold text-ink">
           {isCompleted && (
             <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
           )}
@@ -116,7 +116,7 @@ export const WeeklyProgressBar: React.FC<WeeklyProgressBarProps> = ({
 
         <span
           className={`font-mono text-xs font-extrabold tabular-nums ${
-            isCompleted ? 'text-emerald-700' : 'text-[#09251C]'
+            isCompleted ? 'text-emerald-700' : 'text-ink'
           }`}
         >
           %{overallPct}
@@ -130,14 +130,14 @@ export const WeeklyProgressBar: React.FC<WeeklyProgressBarProps> = ({
         aria-valuemin={0}
         aria-valuemax={100}
         aria-label={isEn ? 'Weekly overall progress' : 'Genel haftalık ilerleme'}
-        className="mt-2 h-2.5 w-full overflow-hidden rounded-full bg-[#F5ECE0]"
+        className="mt-2 h-2.5 w-full overflow-hidden rounded-full bg-paper-2"
       >
         <div
           style={{ width: `${overallPct}%` }}
           className={`h-full rounded-full transition-[width] duration-300 ease-out ${
             isCompleted
               ? 'bg-emerald-600'
-              : 'bg-gradient-to-r from-[#09251C] via-[#134636] to-[#A55704]'
+              : 'bg-gradient-to-r from-ink via-[#134636] to-accent'
           }`}
         />
       </div>
@@ -153,11 +153,11 @@ export const WeeklyProgressBar: React.FC<WeeklyProgressBarProps> = ({
               onClick={() => onJumpSubTab?.(item.id)}
               className={`rounded-lg border px-2.5 py-2 text-left transition-colors ${
                 isCurrent
-                  ? 'border-[#09251C]/35 bg-[#FAF6F0]'
-                  : 'border-[#09251C]/10 bg-[#FAF6F0]/55 hover:border-[#09251C]/25 hover:bg-[#FAF6F0]'
+                  ? 'border-ink/35 bg-paper'
+                  : 'border-ink/10 bg-paper/55 hover:border-ink/25 hover:bg-paper'
               }`}
             >
-              <div className="flex items-center justify-between gap-1 text-[11px] font-bold text-[#09251C]">
+              <div className="flex items-center justify-between gap-1 text-[11px] font-bold text-ink">
                 <span className="truncate">{item.label}</span>
                 <span className="shrink-0 font-mono text-[10.5px] font-extrabold tabular-nums">
                   %{item.pct}

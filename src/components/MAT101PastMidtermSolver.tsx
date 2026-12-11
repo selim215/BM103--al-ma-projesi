@@ -184,8 +184,8 @@ export const MAT101PastMidtermSolver: React.FC<MAT101PastMidtermSolverProps> = (
       };
     }
     return {
-      wrapper: 'border-[#A55704]/35 bg-[#F8EADC] text-[#09251C]',
-      icon: <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#A55704]" />,
+      wrapper: 'border-accent/35 bg-accent-50 text-ink',
+      icon: <Sparkles className="h-3.5 w-3.5 shrink-0 text-accent" />,
     };
   };
 
@@ -195,12 +195,12 @@ export const MAT101PastMidtermSolver: React.FC<MAT101PastMidtermSolverProps> = (
       <section className="rounded-xl border border-slate-200 bg-white p-4 sm:p-6">
         <div className="border-b border-slate-200 pb-4 text-center lg:text-left">
           <div className="min-w-0 max-w-3xl">
-            <div className="mb-1 inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wide text-[#A55704]">
+            <div className="mb-1 inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wide text-accent">
               <Sparkles className="h-3.5 w-3.5" />
               Gazi Üniversitesi MAT101 Çıkmış Vize Soruları ({MAT101_PAST_MIDTERMS.length} Sınav ·{' '}
               {MAT101_PAST_MIDTERMS.reduce((sum, p) => sum + p.questions.length, 0)} Soru)
             </div>
-            <h1 className="text-xl font-extrabold text-[#09251C] sm:text-2xl">
+            <h1 className="text-xl font-extrabold text-ink sm:text-2xl">
               Önce İşaretle, Ardından Adım Adım Çözümü Gör
             </h1>
             <p className="mt-1 text-xs sm:text-sm leading-relaxed text-slate-600">
@@ -210,25 +210,25 @@ export const MAT101PastMidtermSolver: React.FC<MAT101PastMidtermSolverProps> = (
         </div>
 
         {/* Genel Vizeler Açıklaması & Yıllık Konu İstatistik Tablosu */}
-        <div className="mt-4 rounded-xl border border-[#09251C]/15 bg-[#FAF6F0]">
+        <div className="mt-4 rounded-xl border border-ink/15 bg-paper">
           <div className="flex flex-col items-center justify-between gap-3 px-4 py-3 text-center sm:flex-row sm:text-left">
             <div className="min-w-0">
-              <div className="inline-flex items-center gap-2 text-sm font-extrabold text-[#09251C]">
-                <BarChart3 className="h-4 w-4 shrink-0 text-[#A55704]" />
+              <div className="inline-flex items-center gap-2 text-sm font-extrabold text-ink">
+                <BarChart3 className="h-4 w-4 shrink-0 text-accent" />
                 <span>Genel Vizeler Açıklaması &amp; Yıllara Göre Konu İstatistikleri (2022–2027)</span>
               </div>
               <p className="mt-0.5 text-xs text-slate-600">
                 {overallStats.years.length} öğretim yılı ({MAT101_PAST_MIDTERMS.length} sınav) analizi:{' '}
                 <strong className="text-emerald-800">{overallStats.summaryCounts.everyYearCount} konu her sene düzenli</strong>,{' '}
                 <strong className="text-amber-900">{overallStats.summaryCounts.frequentOrOccasionalCount} konu sık/ara sıra</strong>,{' '}
-                <strong className="text-[#A55704]">{overallStats.summaryCounts.singleYearCount} konu ise yalnızca tek bir yılda</strong> soruldu.
+                <strong className="text-accent">{overallStats.summaryCounts.singleYearCount} konu ise yalnızca tek bir yılda</strong> soruldu.
               </p>
             </div>
             <button
               type="button"
               onClick={() => setShowGeneralStats((v) => !v)}
               aria-expanded={showGeneralStats}
-              className="inline-flex min-h-[38px] shrink-0 items-center gap-1.5 rounded-lg border border-[#09251C]/20 bg-white px-3.5 py-1.5 text-xs font-bold text-[#09251C] hover:bg-[#F8EADC]/60"
+              className="inline-flex min-h-[38px] shrink-0 items-center gap-1.5 rounded-lg border border-ink/20 bg-white px-3.5 py-1.5 text-xs font-bold text-ink hover:bg-accent-50/60"
             >
               {showGeneralStats ? (
                 <>
@@ -264,8 +264,8 @@ export const MAT101PastMidtermSolver: React.FC<MAT101PastMidtermSolverProps> = (
                     Teğet/Normal (25–26 hariç her yıl), Trigonometrik Limit, Grafik Dönüşümü/Özellikler ve Yüksek Mertebeden Türev sıklıkla yer aldı.
                   </p>
                 </div>
-                <div className="rounded-lg border border-[#A55704]/25 bg-[#F8EADC]/60 px-3 py-2 text-xs text-[#09251C]">
-                  <div className="font-extrabold text-[#A55704]">
+                <div className="rounded-lg border border-accent/25 bg-accent-50/60 px-3 py-2 text-xs text-ink">
+                  <div className="font-extrabold text-accent">
                     Sadece Tek Yılda Sorulanlar (1/{overallStats.years.length} Yıl)
                   </div>
                   <p className="mt-0.5 leading-relaxed text-slate-700">
@@ -298,8 +298,8 @@ export const MAT101PastMidtermSolver: React.FC<MAT101PastMidtermSolverProps> = (
                       onClick={() => setStatsFilter(tab.id)}
                       className={`rounded-lg border px-2.5 py-1 text-xs font-bold transition-colors ${
                         active
-                          ? 'border-[#09251C] bg-[#09251C] text-[#F8EADC]'
-                          : 'border-slate-200 bg-[#FAF6F0] text-[#09251C] hover:bg-slate-100'
+                          ? 'border-ink bg-ink text-paper'
+                          : 'border-slate-200 bg-paper text-ink hover:bg-slate-100'
                       }`}
                     >
                       {tab.label}
@@ -311,7 +311,7 @@ export const MAT101PastMidtermSolver: React.FC<MAT101PastMidtermSolverProps> = (
               <div className="overflow-x-auto rounded-lg border border-slate-200">
                 <table className="w-full min-w-[780px] border-collapse text-left text-xs">
                   <thead>
-                    <tr className="border-b border-slate-200 bg-[#09251C] text-[#F8EADC]">
+                    <tr className="border-b border-slate-200 bg-ink text-paper">
                       <th className="px-3 py-2.5 font-bold">Konu Başlığı</th>
                       <th className="px-3 py-2.5 font-bold">Sorulma İstatistiği</th>
                       {overallStats.years.map((y) => (
@@ -326,9 +326,9 @@ export const MAT101PastMidtermSolver: React.FC<MAT101PastMidtermSolverProps> = (
                     {filteredStatRows.map((row) => {
                       const badge = getFrequencyBadgeStyle(row.frequencyCategory);
                       return (
-                        <tr key={row.topicId} className="hover:bg-[#FAF6F0]/80">
+                        <tr key={row.topicId} className="hover:bg-paper/80">
                           <td className="px-3 py-2.5 align-top">
-                            <div className="font-bold text-[#09251C]">{row.title}</div>
+                            <div className="font-bold text-ink">{row.title}</div>
                             <div className="mt-0.5 text-[11px] text-slate-500">
                               {row.shortModule} · Toplam {row.totalQuestions} soru · {row.description}
                             </div>
@@ -372,7 +372,7 @@ export const MAT101PastMidtermSolver: React.FC<MAT101PastMidtermSolverProps> = (
                                 href={row.primaryVideo.url}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="max-w-[230px] text-[11px] leading-snug text-slate-600 underline-offset-2 hover:text-[#09251C] hover:underline"
+                                className="max-w-[230px] text-[11px] leading-snug text-slate-600 underline-offset-2 hover:text-ink hover:underline"
                               >
                                 #{row.primaryVideo.orderLabel} · {row.primaryVideo.title}
                               </a>
@@ -400,8 +400,8 @@ export const MAT101PastMidtermSolver: React.FC<MAT101PastMidtermSolverProps> = (
                 onClick={() => handleSelectPaper(paper.id)}
                 className={`flex items-center justify-between gap-2 rounded-xl border px-3.5 py-3 text-left transition-all ${
                   active
-                    ? 'border-[#09251C] bg-[#09251C] text-[#F8EADC] shadow-sm'
-                    : 'border-slate-200 bg-[#FAF6F0] text-[#09251C] hover:border-slate-300 hover:bg-white'
+                    ? 'border-ink bg-ink text-paper shadow-sm'
+                    : 'border-slate-200 bg-paper text-ink hover:border-slate-300 hover:bg-white'
                 }`}
               >
                 <div className="min-w-0">
@@ -411,20 +411,20 @@ export const MAT101PastMidtermSolver: React.FC<MAT101PastMidtermSolverProps> = (
                     </span>
                     <span
                       className={`shrink-0 rounded px-1.5 py-0.5 text-[10px] font-bold ${
-                        active ? 'bg-[#A55704] text-[#F8EADC]' : 'bg-[#F8EADC] text-[#A55704]'
+                        active ? 'bg-accent text-paper' : 'bg-accent-50 text-accent'
                       }`}
                     >
                       {paper.groupLabel}
                     </span>
                   </div>
-                  <div className={`mt-0.5 text-[11px] ${active ? 'text-[#F3D2AF]/90' : 'text-slate-500'}`}>
+                  <div className={`mt-0.5 text-[11px] ${active ? 'text-mint/90' : 'text-slate-500'}`}>
                     {paper.questions.length} Soru · {paper.durationMin} dk
                     {paper.hasHandwrittenKey ? ' · El Yazısı Key' : ''}
                   </div>
                 </div>
                 <span
                   className={`shrink-0 rounded-md px-2 py-1 font-mono text-xs font-bold tabular-nums ${
-                    active ? 'bg-white/15 text-[#F8EADC]' : 'bg-white text-slate-700 border border-slate-200'
+                    active ? 'bg-white/15 text-paper' : 'bg-white text-slate-700 border border-slate-200'
                   }`}
                 >
                   {pSolved}/{paper.questions.length}
@@ -435,10 +435,10 @@ export const MAT101PastMidtermSolver: React.FC<MAT101PastMidtermSolverProps> = (
         </div>
 
         {/* Active Paper Banner + Collapsible Topics & Video Links */}
-        <div className="mt-4 rounded-xl border border-slate-200 bg-[#FAF6F0] p-4 text-xs text-slate-700">
+        <div className="mt-4 rounded-xl border border-slate-200 bg-paper p-4 text-xs text-slate-700">
           <div className="flex flex-col items-center gap-3 border-b border-slate-200 pb-3 text-center sm:flex-row sm:items-center sm:justify-between sm:text-left">
             <div className="min-w-0 flex-1">
-              <strong className="text-sm text-[#09251C]">{activePaper.pdfLabel}</strong>{' '}
+              <strong className="text-sm text-ink">{activePaper.pdfLabel}</strong>{' '}
               <span className="text-slate-600">({activePaper.examDate}) — {activePaper.summaryNote}</span>
             </div>
             <div className="flex flex-wrap items-center justify-center gap-2 shrink-0">
@@ -448,11 +448,11 @@ export const MAT101PastMidtermSolver: React.FC<MAT101PastMidtermSolverProps> = (
                 aria-expanded={showPaperTopics}
                 className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-bold transition-colors ${
                   showPaperTopics
-                    ? 'border-[#09251C] bg-[#09251C] text-[#F8EADC]'
-                    : 'border-slate-300 bg-white text-[#09251C] hover:bg-[#F5ECE0]'
+                    ? 'border-ink bg-ink text-paper'
+                    : 'border-slate-300 bg-white text-ink hover:bg-paper-2'
                 }`}
               >
-                <BookOpen className="h-3.5 w-3.5 text-[#A55704]" />
+                <BookOpen className="h-3.5 w-3.5 text-accent" />
                 <span>Sınav Konuları ({paperSummary.topics.length})</span>
                 {showPaperTopics ? (
                   <ChevronUp className="h-3.5 w-3.5" />
@@ -467,8 +467,8 @@ export const MAT101PastMidtermSolver: React.FC<MAT101PastMidtermSolverProps> = (
                 aria-expanded={showPaperVideosPanel}
                 className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-bold transition-colors ${
                   showPaperVideosPanel
-                    ? 'border-[#A55704] bg-[#A55704] text-[#F8EADC]'
-                    : 'border-red-200 bg-white text-[#09251C] hover:border-red-300 hover:bg-red-50'
+                    ? 'border-accent bg-accent text-paper'
+                    : 'border-red-200 bg-white text-ink hover:border-red-300 hover:bg-red-50'
                 }`}
               >
                 <YoutubeLogoIcon className="h-3.5 w-3.5" />
@@ -483,9 +483,9 @@ export const MAT101PastMidtermSolver: React.FC<MAT101PastMidtermSolverProps> = (
               <button
                 type="button"
                 onClick={() => onPeekSlide(activePaper.pdfUrl, activePaper.pdfLabel, q.questionPage)}
-                className="inline-flex min-h-[38px] shrink-0 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-[#09251C] hover:bg-[#F5ECE0]"
+                className="inline-flex min-h-[38px] shrink-0 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-ink hover:bg-paper-2"
               >
-                <FileText className="h-3.5 w-3.5 text-[#A55704]" />
+                <FileText className="h-3.5 w-3.5 text-accent" />
                 Orijinal Sayfa (s.{q.questionPage})
               </button>
 
@@ -493,9 +493,9 @@ export const MAT101PastMidtermSolver: React.FC<MAT101PastMidtermSolverProps> = (
                 href={resolvePdfOpenUrl(activePaper.pdfUrl, q.questionPage)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[38px] shrink-0 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-[#09251C] hover:bg-[#F5ECE0]"
+                className="inline-flex min-h-[38px] shrink-0 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-ink hover:bg-paper-2"
               >
-                <ExternalLink className="h-3.5 w-3.5 text-[#A55704]" />
+                <ExternalLink className="h-3.5 w-3.5 text-accent" />
                 Yeni Sekmede Aç
               </a>
             </div>
@@ -507,15 +507,15 @@ export const MAT101PastMidtermSolver: React.FC<MAT101PastMidtermSolverProps> = (
               type="button"
               onClick={() => setShowPaperTopics((v) => !v)}
               aria-expanded={showPaperTopics}
-              className="flex w-full items-center justify-between gap-2 rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-left transition-colors hover:border-[#A55704]/50"
+              className="flex w-full items-center justify-between gap-2 rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-left transition-colors hover:border-accent/50"
             >
-              <span className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#09251C]">
-                <BookOpen className="h-3.5 w-3.5 shrink-0 text-[#A55704]" />
+              <span className="inline-flex items-center gap-1.5 text-xs font-extrabold text-ink">
+                <BookOpen className="h-3.5 w-3.5 shrink-0 text-accent" />
                 <span>
                   Bu Çıkmış Sınavda Sorulan Konular &amp; Soru Linkleri ({paperSummary.topics.length} Ana Konu · {activePaper.questions.length} Soru)
                 </span>
               </span>
-              <span className="inline-flex shrink-0 items-center gap-1 text-[11px] font-bold text-[#A55704]">
+              <span className="inline-flex shrink-0 items-center gap-1 text-[11px] font-bold text-accent">
                 {showPaperTopics ? 'Daralt' : 'Genişlet'}
                 {showPaperTopics ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
               </span>
@@ -529,7 +529,7 @@ export const MAT101PastMidtermSolver: React.FC<MAT101PastMidtermSolverProps> = (
                     className="flex flex-col justify-between gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2"
                   >
                     <div>
-                      <div className="text-xs font-bold text-[#09251C]">{tItem.title}</div>
+                      <div className="text-xs font-bold text-ink">{tItem.title}</div>
                       <div className="mt-0.5 text-[11px] text-slate-500">
                         {tItem.shortModule} · {tItem.originalTags.join(' · ')}
                       </div>
@@ -543,8 +543,8 @@ export const MAT101PastMidtermSolver: React.FC<MAT101PastMidtermSolverProps> = (
                             onClick={() => setActiveQIndex(qr.idx)}
                             className={`rounded border px-1.5 py-0.5 font-mono text-[10px] font-bold tabular-nums transition-colors ${
                               qr.idx === safeQIdx
-                                ? 'border-[#09251C] bg-[#09251C] text-[#F8EADC]'
-                                : 'border-slate-200 bg-[#FAF6F0] text-[#09251C] hover:border-[#A55704]'
+                                ? 'border-ink bg-ink text-paper'
+                                : 'border-slate-200 bg-paper text-ink hover:border-accent'
                             }`}
                           >
                             {qr.type === 'classical' ? `K${qr.num}` : `S${qr.num}`}
@@ -557,7 +557,7 @@ export const MAT101PastMidtermSolver: React.FC<MAT101PastMidtermSolverProps> = (
                           target="_blank"
                           rel="noopener noreferrer"
                           title={`YouTube: ${tItem.videos[0].title}`}
-                          className="inline-flex items-center gap-1 text-[11px] font-bold text-[#A55704] hover:underline"
+                          className="inline-flex items-center gap-1 text-[11px] font-bold text-accent hover:underline"
                         >
                           <YoutubeLogoIcon className="h-3 w-3" />
                           <span>Video</span>
@@ -572,11 +572,11 @@ export const MAT101PastMidtermSolver: React.FC<MAT101PastMidtermSolverProps> = (
 
           {/* Collapsible "Konuların Videoları" Panel */}
           {showPaperVideosPanel && (
-            <div className="mt-3 rounded-xl border border-[#A55704]/30 bg-white p-4 shadow-xs">
+            <div className="mt-3 rounded-xl border border-accent/30 bg-white p-4 shadow-xs">
               <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2">
                 <div className="flex items-center gap-2">
                   <YoutubeLogoIcon className="h-4 w-4" />
-                  <h3 className="text-xs font-extrabold uppercase tracking-wide text-[#09251C] sm:text-sm">
+                  <h3 className="text-xs font-extrabold uppercase tracking-wide text-ink sm:text-sm">
                     {activePaper.yearLabel} ({activePaper.groupLabel}) — Konuların Videoları
                   </h3>
                 </div>
@@ -592,24 +592,24 @@ export const MAT101PastMidtermSolver: React.FC<MAT101PastMidtermSolverProps> = (
                     href={vid.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group flex items-start justify-between gap-3 rounded-lg border border-slate-200 bg-[#FAF6F0]/70 p-3 transition-colors hover:border-[#A55704]/60 hover:bg-[#F8EADC]/40"
+                    className="group flex items-start justify-between gap-3 rounded-lg border border-slate-200 bg-paper/70 p-3 transition-colors hover:border-accent/60 hover:bg-accent-50/40"
                   >
                     <div className="min-w-0">
-                      <div className="flex items-center gap-1.5 text-[11px] font-bold text-[#A55704]">
+                      <div className="flex items-center gap-1.5 text-[11px] font-bold text-accent">
                         <span className="font-mono">Video #{vid.orderLabel}</span>
                         <span>·</span>
                         <span className="font-mono">
                           Soru {vid.questionNums.join(', ')}
                         </span>
                       </div>
-                      <div className="mt-0.5 text-xs font-extrabold text-[#09251C] group-hover:underline">
+                      <div className="mt-0.5 text-xs font-extrabold text-ink group-hover:underline">
                         {vid.title}
                       </div>
                       <div className="mt-0.5 text-[11px] text-slate-600">
                         Konu: {vid.matchedTopics.join(' / ')}
                       </div>
                     </div>
-                    <span className="inline-flex shrink-0 items-center gap-1 rounded-md border border-red-200 bg-white px-2 py-1 text-[11px] font-bold text-[#09251C] group-hover:border-red-300 group-hover:bg-red-50">
+                    <span className="inline-flex shrink-0 items-center gap-1 rounded-md border border-red-200 bg-white px-2 py-1 text-[11px] font-bold text-ink group-hover:border-red-300 group-hover:bg-red-50">
                       <YoutubeLogoIcon className="h-3.5 w-3.5" />
                       <span>İzle</span>
                       <ExternalLink className="h-3 w-3 text-slate-400" />
@@ -627,9 +627,9 @@ export const MAT101PastMidtermSolver: React.FC<MAT101PastMidtermSolverProps> = (
         <button
           type="button"
           onClick={handleResetPaper}
-          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-bold text-slate-700 shadow-xs transition-colors hover:border-[#A55704]/50 hover:bg-[#FAF6F0] hover:text-[#09251C]"
+          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-bold text-slate-700 shadow-xs transition-colors hover:border-accent/50 hover:bg-paper hover:text-ink"
         >
-          <RotateCcw className="h-3.5 w-3.5 text-[#A55704]" />
+          <RotateCcw className="h-3.5 w-3.5 text-accent" />
           Sınavı Sıfırla
         </button>
       </div>
@@ -675,18 +675,18 @@ export const MAT101PastMidtermSolver: React.FC<MAT101PastMidtermSolverProps> = (
 
       {/* Active Question Workspace */}
       <section className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs">
-        <div className="h-[3px] w-full bg-[#A55704]" aria-hidden="true" />
+        <div className="h-[3px] w-full bg-accent" aria-hidden="true" />
 
         <div className="space-y-5 p-5 sm:p-6">
           {/* Question Stem */}
-          <div className="rounded-xl border border-slate-200 bg-[#FAF6F0] p-4 sm:p-5">
+          <div className="rounded-xl border border-slate-200 bg-paper p-4 sm:p-5">
             <div className="mb-2 flex items-center justify-between gap-2 text-[11px] font-bold uppercase tracking-wide text-slate-500">
               <span>Orijinal Sınav Sorusu</span>
               <div className="flex items-center gap-2.5">
                 <button
                   type="button"
                   onClick={() => onPeekSlide(activePaper.pdfUrl, activePaper.pdfLabel, q.questionPage)}
-                  className="inline-flex items-center gap-1 text-[#09251C] hover:underline"
+                  className="inline-flex items-center gap-1 text-ink hover:underline"
                 >
                   <FileText className="h-3 w-3" />
                   PDF s.{q.questionPage}
@@ -695,7 +695,7 @@ export const MAT101PastMidtermSolver: React.FC<MAT101PastMidtermSolverProps> = (
                   href={resolvePdfOpenUrl(activePaper.pdfUrl, q.questionPage)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-[#A55704] hover:underline"
+                  className="inline-flex items-center gap-1 text-accent hover:underline"
                   title="PDF yeni sekmede aç"
                 >
                   <ExternalLink className="h-3 w-3" />
@@ -703,7 +703,7 @@ export const MAT101PastMidtermSolver: React.FC<MAT101PastMidtermSolverProps> = (
                 </a>
               </div>
             </div>
-            <div className="text-[15px] font-semibold leading-relaxed text-[#09251C] sm:text-base">
+            <div className="text-[15px] font-semibold leading-relaxed text-ink sm:text-base">
               <MathText text={q.questionLatex} />
             </div>
           </div>
@@ -724,8 +724,8 @@ export const MAT101PastMidtermSolver: React.FC<MAT101PastMidtermSolverProps> = (
                   const isRightAnswer = q.correctIndex === oIdx;
 
                   let btnClass =
-                    'border-slate-200 bg-white text-slate-900 hover:border-[#09251C] hover:bg-slate-50';
-                  let badgeClass = 'bg-slate-100 text-[#09251C]';
+                    'border-slate-200 bg-white text-slate-900 hover:border-ink hover:bg-slate-50';
+                  let badgeClass = 'bg-slate-100 text-ink';
 
                   if (isRevealed) {
                     if (isRightAnswer) {
@@ -787,13 +787,13 @@ export const MAT101PastMidtermSolver: React.FC<MAT101PastMidtermSolverProps> = (
                   }))
                 }
                 placeholder="İsterseniz bulduğunuz ara adımları veya nihai sonucu buraya not edin..."
-                className="w-full rounded-lg border border-slate-300 bg-white p-3 font-mono text-xs text-slate-800 placeholder:text-slate-400 focus:border-[#09251C] focus:outline-none sm:text-sm"
+                className="w-full rounded-lg border border-slate-300 bg-white p-3 font-mono text-xs text-slate-800 placeholder:text-slate-400 focus:border-ink focus:outline-none sm:text-sm"
               />
               {!isRevealed && (
                 <button
                   type="button"
                   onClick={handleRevealClassical}
-                  className="inline-flex items-center gap-2 rounded-lg bg-[#09251C] px-4 py-2.5 text-xs font-bold text-[#F8EADC] hover:bg-[#0f3a2c]"
+                  className="inline-flex items-center gap-2 rounded-lg bg-ink px-4 py-2.5 text-xs font-bold text-paper hover:bg-ink-2"
                 >
                   <Eye className="h-4 w-4" />
                   Kendim Çözdüm · Adım Adım Çözümü Göster
@@ -804,14 +804,14 @@ export const MAT101PastMidtermSolver: React.FC<MAT101PastMidtermSolverProps> = (
 
           {/* Locked Placeholder vs Step-by-Step Solution Reveal */}
           {!isRevealed ? (
-            <div className="flex items-center gap-3 rounded-xl border border-dashed border-slate-300 bg-[#FAF6F0] px-4 py-4 text-xs text-slate-600 sm:text-sm">
+            <div className="flex items-center gap-3 rounded-xl border border-dashed border-slate-300 bg-paper px-4 py-4 text-xs text-slate-600 sm:text-sm">
               <Lock className="h-4 w-4 shrink-0 text-slate-400" />
               <span>
                 Adım adım çözüm şu anda gizli. Yukarıdan bir şık işaretlediğinizde (veya klasik soruyu onayladığınızda) detaylı çözüm otomatik olarak açılacaktır.
               </span>
             </div>
           ) : (
-            <div className="space-y-4 rounded-xl border border-[#09251C]/20 bg-[#FAF6F0] p-4 sm:p-5">
+            <div className="space-y-4 rounded-xl border border-ink/20 bg-paper p-4 sm:p-5">
               {/* Verdict Banner */}
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-3">
                 <div className="flex items-center gap-2.5">
@@ -833,8 +833,8 @@ export const MAT101PastMidtermSolver: React.FC<MAT101PastMidtermSolverProps> = (
                     )
                   ) : (
                     <>
-                      <CheckCircle2 className="h-5 w-5 text-[#09251C]" />
-                      <span className="text-sm font-extrabold text-[#09251C] sm:text-base">
+                      <CheckCircle2 className="h-5 w-5 text-ink" />
+                      <span className="text-sm font-extrabold text-ink sm:text-base">
                         Klasik Soru Çözümü · Sonuç: <MathText text={q.correctLabel || ''} />
                       </span>
                     </>
@@ -888,7 +888,7 @@ export const MAT101PastMidtermSolver: React.FC<MAT101PastMidtermSolverProps> = (
 
               {/* Step-by-Step Walkthrough */}
               <div className="space-y-2.5">
-                <div className="text-xs font-extrabold uppercase tracking-wide text-[#09251C]">
+                <div className="text-xs font-extrabold uppercase tracking-wide text-ink">
                   2. Adım: Adım Adım Detaylı Çözüm
                 </div>
                 <div className="space-y-2">
@@ -917,7 +917,7 @@ export const MAT101PastMidtermSolver: React.FC<MAT101PastMidtermSolverProps> = (
               type="button"
               disabled={safeQIdx <= 0}
               onClick={() => setActiveQIndex((i) => Math.max(0, i - 1))}
-              className="inline-flex min-h-[42px] items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-bold text-[#09251C] hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
+              className="inline-flex min-h-[42px] items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-bold text-ink hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
             >
               <ChevronLeft className="h-4 w-4" />
               {safeQIdx > 0
@@ -931,7 +931,7 @@ export const MAT101PastMidtermSolver: React.FC<MAT101PastMidtermSolverProps> = (
               onClick={() =>
                 setActiveQIndex((i) => Math.min(activePaper.questions.length - 1, i + 1))
               }
-              className="inline-flex min-h-[42px] items-center gap-1.5 rounded-lg bg-[#09251C] px-4 py-2 text-xs font-bold text-[#F8EADC] hover:bg-[#0f3a2c] disabled:cursor-not-allowed disabled:opacity-40"
+              className="inline-flex min-h-[42px] items-center gap-1.5 rounded-lg bg-ink px-4 py-2 text-xs font-bold text-paper hover:bg-ink-2 disabled:cursor-not-allowed disabled:opacity-40"
             >
               {safeQIdx < activePaper.questions.length - 1
                 ? `Soru ${activePaper.questions[safeQIdx + 1].num}'e Geç`

@@ -38,9 +38,9 @@ export const ScrollToTopButton: React.FC = () => {
       aria-hidden={!visible}
       tabIndex={visible ? 0 : -1}
       style={{ bottom: `${bottomPx}px` }}
-      className={`no-print fixed right-5 z-30 flex h-10 w-10 items-center justify-center rounded-full border border-[#A55704]/30 bg-[#F8EADC]/90 text-[#09251C] shadow-sm backdrop-blur-sm transition-all duration-200 focus:outline-none ${
+      className={`no-print fixed right-5 z-30 flex h-10 w-10 items-center justify-center rounded-full border border-accent/30 bg-accent-50/90 text-ink shadow-sm backdrop-blur-sm transition-all duration-200 focus:outline-none ${
         visible
-          ? 'translate-y-0 opacity-50 hover:scale-105 hover:border-[#A55704]/60 hover:bg-white hover:opacity-95 hover:shadow-md focus:opacity-100'
+          ? 'translate-y-0 opacity-50 hover:scale-105 hover:border-accent/60 hover:bg-white hover:opacity-95 hover:shadow-md focus:opacity-100'
           : 'pointer-events-none translate-y-2 opacity-0'
       }`}
     >
@@ -131,8 +131,8 @@ export const SehaFooter: React.FC<SehaFooterProps> = ({
                 : isEspresso
                 ? 'bg-gradient-to-b from-[#0B111E] via-[#0B111E]/45 to-[#0B111E]/75'
                 : isDark
-                ? 'bg-gradient-to-b from-[#09251C] via-[#09251C]/45 to-[#09251C]/75'
-                : 'bg-gradient-to-b from-[#FAF7F2] via-[#FAF7F2]/30 to-[#FAF7F2]/65'
+                ? 'bg-gradient-to-b from-ink via-ink/45 to-ink/75'
+                : 'bg-gradient-to-b from-paper via-paper/30 to-paper/65'
             }`}
           />
         </div>
@@ -150,10 +150,10 @@ export const SehaFooter: React.FC<SehaFooterProps> = ({
               : isGlassLight
               ? 'border-white/90 bg-white/82 text-zinc-900 ring-1 ring-zinc-900/[0.08] backdrop-blur-2xl'
               : isEspresso
-              ? 'border-[#F2765E]/40 bg-[#413333] text-[#F5EBDD]'
+              ? 'border-[#F2765E]/40 bg-[#413333] text-paper-2'
               : isDark
-              ? 'border-[#F3D2AF]/30 bg-[#09251C] text-[#F8EADC]'
-              : 'border-[#A55704]/25 bg-white text-[#09251C]'
+              ? 'border-accent-100/30 bg-ink text-paper'
+              : 'border-accent/25 bg-white text-ink'
           }`}
         >
           <div className="mb-2 flex items-center justify-between gap-2">
@@ -165,8 +165,8 @@ export const SehaFooter: React.FC<SehaFooterProps> = ({
                     : isEspresso
                     ? 'text-[#F2765E]'
                     : isDark
-                    ? 'text-[#F3D2AF]'
-                    : 'text-[#A55704]'
+                    ? 'text-mint'
+                    : 'text-accent'
                 }`}
               />
               <span
@@ -176,13 +176,13 @@ export const SehaFooter: React.FC<SehaFooterProps> = ({
                     : isGlassLight
                     ? 'text-zinc-900'
                     : isEspresso
-                    ? 'text-[#F5EBDD]'
+                    ? 'text-paper-2'
                     : isDark
-                    ? 'text-[#F3D2AF]'
-                    : 'text-[#09251C]'
+                    ? 'text-mint'
+                    : 'text-ink'
                 }
               >
-                <span className="font-highest-praise text-[18px] leading-none font-normal tracking-normal">
+                <span className="font-highest-praise text-[24px] leading-none font-normal tracking-normal">
                   seha design
                 </span>{' '}
                 · İletişim
@@ -199,7 +199,7 @@ export const SehaFooter: React.FC<SehaFooterProps> = ({
                   : isGlassLight
                   ? 'text-zinc-500 hover:bg-zinc-900/10 hover:text-zinc-900'
                   : isEspresso
-                  ? 'text-[#F5EBDD]/65 hover:bg-[#F5EBDD]/10 hover:text-[#F5EBDD]'
+                  ? 'text-paper-2/65 hover:bg-paper-2/10 hover:text-paper-2'
                   : isDark
                   ? 'text-slate-400 hover:bg-slate-800 hover:text-white'
                   : 'text-slate-400 hover:bg-slate-100 hover:text-slate-700'
@@ -216,7 +216,7 @@ export const SehaFooter: React.FC<SehaFooterProps> = ({
                 : isGlassLight
                 ? 'text-zinc-600'
                 : isEspresso
-                ? 'text-[#F5EBDD]/85'
+                ? 'text-paper-2/85'
                 : isDark
                 ? 'text-slate-300'
                 : 'text-slate-600'
@@ -232,10 +232,10 @@ export const SehaFooter: React.FC<SehaFooterProps> = ({
                 : isGlassLight
                 ? 'border-zinc-900/10 bg-zinc-100/80'
                 : isEspresso
-                ? 'border-[#F5EBDD]/20 bg-[#332727]'
+                ? 'border-paper-2/20 bg-[#332727]'
                 : isDark
-                ? 'border-[#F3D2AF]/20 bg-[#061812]'
-                : 'border-[#A55704]/20 bg-[#FAF6F0]'
+                ? 'border-accent-100/20 bg-[#061812]'
+                : 'border-accent/20 bg-paper'
             }`}
           >
             <a
@@ -247,10 +247,10 @@ export const SehaFooter: React.FC<SehaFooterProps> = ({
                   : isGlassLight
                   ? 'text-zinc-900'
                   : isEspresso
-                  ? 'text-[#F5EBDD]'
+                  ? 'text-paper-2'
                   : isDark
-                  ? 'text-[#F3D2AF]'
-                  : 'text-[#09251C]'
+                  ? 'text-mint'
+                  : 'text-ink'
               }`}
             >
               <Mail
@@ -260,8 +260,8 @@ export const SehaFooter: React.FC<SehaFooterProps> = ({
                     : isEspresso
                     ? 'text-[#F2765E]'
                     : isDark
-                    ? 'text-[#F3D2AF]'
-                    : 'text-[#A55704]'
+                    ? 'text-mint'
+                    : 'text-accent'
                 }`}
               />
               <span className="truncate">{FEEDBACK_EMAIL}</span>
@@ -275,12 +275,12 @@ export const SehaFooter: React.FC<SehaFooterProps> = ({
                 copied
                   ? 'bg-emerald-700 text-white'
                   : isGlassDark || isGlassLight
-                  ? 'bg-[#B45309] text-white hover:bg-[#9A4204]'
+                  ? 'bg-accent-dark text-white hover:bg-[#9A4204]'
                   : isEspresso
                   ? 'bg-[#F2765E] text-white hover:bg-[#e1644b]'
                   : isDark
-                  ? 'bg-[#A55704] text-[#F8EADC] hover:bg-[#894603]'
-                  : 'border border-[#09251C]/20 bg-white text-[#09251C] hover:bg-[#F8EADC]'
+                  ? 'bg-accent text-paper hover:bg-accent-dark'
+                  : 'border border-ink/20 bg-white text-ink hover:bg-accent-50'
               }`}
             >
               {copied ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
@@ -295,16 +295,16 @@ export const SehaFooter: React.FC<SehaFooterProps> = ({
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         title="Görüş, öneri ve geri bildirim için tıklayın"
-        className={`font-highest-praise relative z-10 cursor-pointer select-none rounded-full px-3.5 py-1 text-[20px] leading-none tracking-wide transition-all duration-300 focus:outline-none ${
+        className={`font-highest-praise relative z-10 cursor-pointer select-none rounded-full px-3.5 py-1 text-[28px] leading-none tracking-normal transition-all duration-300 focus:outline-none ${
           isGlassDark
             ? 'text-zinc-200/90 hover:bg-white/10 hover:text-amber-300'
             : isGlassLight
             ? 'text-zinc-800/90 hover:bg-white/65 hover:text-[#9A4804]'
             : isEspresso
-            ? 'text-[#F5EBDD]/90 hover:bg-white/10 hover:text-[#F2765E] hover:[text-shadow:0_0_12px_rgba(242,118,94,0.65)]'
+            ? 'text-paper-2/90 hover:bg-white/10 hover:text-[#F2765E] hover:[text-shadow:0_0_12px_rgba(242,118,94,0.65)]'
             : isDark
-            ? 'text-[#F8EADC]/80 opacity-85 hover:bg-white/5 hover:text-[#F3D2AF] hover:opacity-100 hover:[text-shadow:0_0_12px_rgba(243,210,175,0.8)]'
-            : 'text-[#09251C]/80 opacity-90 hover:bg-[#F8EADC]/80 hover:text-[#09251C] hover:opacity-100 hover:[text-shadow:0_0_10px_rgba(165,87,4,0.35)]'
+            ? 'text-paper/80 opacity-85 hover:bg-white/5 hover:text-mint hover:opacity-100 hover:[text-shadow:0_0_12px_rgba(243,210,175,0.8)]'
+            : 'text-ink/80 opacity-90 hover:bg-accent-50/80 hover:text-ink hover:opacity-100 hover:[text-shadow:0_0_10px_rgba(35, 64, 211,0.35)]'
         }`}
       >
         seha design

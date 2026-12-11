@@ -127,7 +127,7 @@ export const HapCardSwipeDeck: React.FC<HapCardSwipeDeckProps> = ({
 
   if (items.length === 0) {
     return (
-      <div className="rounded-xl border border-slate-200 bg-white p-6 text-center text-sm text-slate-600 shadow-sm">
+      <div className="rounded-xl border border-line bg-white p-6 text-center text-sm text-ink/70 shadow-sm">
         {emptyMessage}
       </div>
     );
@@ -323,7 +323,7 @@ export const HapCardSwipeDeck: React.FC<HapCardSwipeDeckProps> = ({
       : leftIntensity > 0.06
         ? `rgba(239, 68, 68, ${0.4 + leftIntensity * 0.6})`
         : flipped
-          ? '#09251C'
+          ? '#14183A'
           : '#CBD5E1';
 
   // Next card rises and unblurs smoothly as front card is dragged or thrown
@@ -336,16 +336,16 @@ export const HapCardSwipeDeck: React.FC<HapCardSwipeDeckProps> = ({
   return (
     <div className="w-full max-w-full min-w-0 space-y-4 overflow-x-clip" data-no-drawer-swipe="true">
       {/* Compact centered status row */}
-      <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-medium text-slate-600 shadow-sm">
-        <span className="tabular-nums font-bold text-slate-900">
+      <div className="mx-auto flex max-w-xl flex-wrap items-center justify-between gap-x-4 gap-y-1.5 text-[13px] text-ink/70">
+        <span className="tabular-nums font-bold text-ink">
           {roundNumber > 1 ? `Tekrar Turu ${roundNumber} · ` : ''}
           Kart {Math.min(currentIndex + 1, deckIds.length)} / {deckIds.length}
         </span>
-        <span className="text-slate-300">•</span>
-        <span className="inline-flex items-center gap-1 text-emerald-700 font-semibold tabular-nums">
+        <span className="text-line">•</span>
+        <span className="inline-flex items-center gap-1 rounded-full bg-mint px-2.5 py-0.5 font-medium text-ink tabular-nums">
           <Check className="h-3.5 w-3.5" /> Bilinen: {knownCount}
         </span>
-        <span className="inline-flex items-center gap-1 text-red-600 font-semibold tabular-nums">
+        <span className="inline-flex items-center gap-1 rounded-full bg-[#FDECEA] px-2.5 py-0.5 font-medium text-signal tabular-nums">
           <X className="h-3.5 w-3.5" /> Tekrar: {wrongIds.length}
         </span>
       </div>
@@ -358,10 +358,10 @@ export const HapCardSwipeDeck: React.FC<HapCardSwipeDeckProps> = ({
             {outgoingCard && (
               <div
                 aria-hidden="true"
-                className={`pointer-events-none absolute inset-x-1 sm:inset-x-2 top-1 bottom-6 z-[3] rounded-2xl border-2 p-5 sm:p-6 shadow-md flex flex-col justify-between ${
+                className={`pointer-events-none absolute inset-x-1 sm:inset-x-2 top-1 bottom-6 z-[3] rounded-[24px] border-2 p-5 sm:p-6 shadow-md flex flex-col justify-between ${
                   outgoingCard.wasFlipped
-                    ? 'border-[#09251C] bg-[#09251C] text-white'
-                    : 'border-slate-300 bg-white text-slate-700'
+                    ? 'border-ink bg-ink text-white'
+                    : 'border-line bg-white text-ink/80'
                 }`}
                 style={{
                   transform: outgoingCard.tucked
@@ -403,7 +403,7 @@ export const HapCardSwipeDeck: React.FC<HapCardSwipeDeckProps> = ({
             {nextItem2 && (
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-x-4 top-3 bottom-3 z-[6] rounded-2xl border border-slate-200 bg-slate-100/95 shadow-xs"
+                className="pointer-events-none absolute inset-x-4 top-3 bottom-3 z-[6] rounded-[24px] border border-line bg-paper-2"
                 style={{
                   transform: 'scale(0.91) translateY(16px)',
                   filter: 'blur(3.5px)',
@@ -416,7 +416,7 @@ export const HapCardSwipeDeck: React.FC<HapCardSwipeDeckProps> = ({
             {nextItem1 && (
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-x-1 sm:inset-x-2 top-1 bottom-6 z-[10] rounded-2xl border-2 border-slate-200 bg-[#FAF6F0] p-5 sm:p-6 shadow-sm flex flex-col justify-between overflow-hidden"
+                className="pointer-events-none absolute inset-x-1 sm:inset-x-2 top-1 bottom-6 z-[10] rounded-[24px] border border-line bg-paper p-6 sm:p-8 flex flex-col justify-between overflow-hidden"
                 style={{
                   transform: `scale(${next1Scale}) translateY(${next1TranslateY}px)`,
                   filter: `blur(${next1BlurPx.toFixed(2)}px)`,
@@ -427,23 +427,23 @@ export const HapCardSwipeDeck: React.FC<HapCardSwipeDeckProps> = ({
                 }}
               >
                 <div className="flex items-center justify-between gap-3">
-                  <span className="rounded-md bg-amber-100 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-amber-900">
+                  <span className="rounded-full bg-mint px-2.5 py-0.5 text-[12px] font-medium text-ink">
                     {nextItem1.badge}
                   </span>
                   {nextItem1.sourceLabel && (
-                    <span className="text-[11px] font-medium text-slate-400 truncate">
+                    <span className="text-[11px] font-medium text-muted truncate">
                       {nextItem1.sourceLabel}
                     </span>
                   )}
                 </div>
 
                 <div className="my-4 flex-1 flex flex-col justify-center text-center sm:text-left">
-                  <div className="text-base sm:text-lg font-bold leading-snug text-slate-800 line-clamp-4">
+                  <div className="font-question text-[22px] font-medium leading-snug text-ink/60 line-clamp-3">
                     {nextItem1.question}
                   </div>
                 </div>
 
-                <div className="pt-3 border-t border-slate-200/80 text-[11px] font-medium text-slate-400">
+                <div className="pt-3 border-t border-line/80 text-[11px] font-medium text-muted">
                   Sıradaki kart
                 </div>
               </div>
@@ -473,7 +473,7 @@ export const HapCardSwipeDeck: React.FC<HapCardSwipeDeckProps> = ({
               {rightIntensity > 0.03 && (
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 z-30 flex items-center justify-end rounded-2xl pr-6 sm:pr-8"
+                  className="pointer-events-none absolute inset-0 z-30 flex items-center justify-end rounded-[24px] pr-6 sm:pr-8"
                   style={{
                     background: `radial-gradient(circle at 82% 50%, rgba(16, 185, 129, ${rightIntensity * 0.3}) 0%, rgba(16, 185, 129, ${rightIntensity * 0.08}) 65%, transparent 100%)`,
                     opacity: Math.min(1, rightIntensity * 1.15),
@@ -501,7 +501,7 @@ export const HapCardSwipeDeck: React.FC<HapCardSwipeDeckProps> = ({
               {leftIntensity > 0.03 && (
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 z-30 flex items-center justify-start rounded-2xl pl-6 sm:pl-8"
+                  className="pointer-events-none absolute inset-0 z-30 flex items-center justify-start rounded-[24px] pl-6 sm:pl-8"
                   style={{
                     background: `radial-gradient(circle at 18% 50%, rgba(239, 68, 68, ${leftIntensity * 0.3}) 0%, rgba(239, 68, 68, ${leftIntensity * 0.08}) 65%, transparent 100%)`,
                     opacity: Math.min(1, leftIntensity * 1.15),
@@ -537,7 +537,7 @@ export const HapCardSwipeDeck: React.FC<HapCardSwipeDeckProps> = ({
               >
                 {/* FRONT FACE (Question) */}
                 <div
-                  className={`col-start-1 row-start-1 min-h-[260px] sm:min-h-[280px] rounded-2xl border-2 bg-white text-slate-800 p-5 sm:p-6 flex flex-col justify-between ${
+                  className={`col-start-1 row-start-1 min-h-[300px] sm:min-h-[340px] rounded-[24px] border bg-paper text-ink p-6 sm:p-8 flex flex-col justify-between ${
                     flipped ? 'pointer-events-none' : 'pointer-events-auto'
                   }`}
                   style={{
@@ -548,11 +548,11 @@ export const HapCardSwipeDeck: React.FC<HapCardSwipeDeckProps> = ({
                   }}
                 >
                   <div className="flex items-center justify-between gap-3">
-                    <span className="rounded-md bg-amber-100 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-amber-900">
+                    <span className="rounded-full bg-mint px-2.5 py-0.5 text-[12px] font-medium text-ink">
                       {activeItem.badge}
                     </span>
                     {activeItem.sourceLabel && (
-                      <span className="text-[11px] font-medium text-slate-400 truncate">
+                      <span className="text-[11px] font-medium text-muted truncate">
                         {activeItem.sourceLabel}
                       </span>
                     )}
@@ -560,14 +560,14 @@ export const HapCardSwipeDeck: React.FC<HapCardSwipeDeckProps> = ({
 
                   <div className="my-4 flex-1 flex flex-col justify-center">
                     <div className="space-y-2 text-center sm:text-left">
-                      <div className="text-base sm:text-lg font-bold leading-snug text-slate-900 [overflow-wrap:anywhere]">
+                      <div className="font-question text-[24px] font-medium leading-[1.25] tracking-[-0.01em] text-ink [overflow-wrap:anywhere] sm:text-[28px]">
                         {activeItem.question}
                       </div>
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-center sm:justify-between gap-2 pt-3 border-t border-slate-100">
-                    <span className="text-[11px] font-medium text-slate-400 text-center">
+                  <div className="flex items-center justify-center sm:justify-between gap-2 pt-3 border-t border-paper-2">
+                    <span className="text-[11px] font-medium text-muted text-center">
                       Cevabı görmek için karta dokun · Sağa/sola kaydır
                     </span>
                   </div>
@@ -575,7 +575,7 @@ export const HapCardSwipeDeck: React.FC<HapCardSwipeDeckProps> = ({
 
                 {/* BACK FACE (Answer) */}
                 <div
-                  className={`col-start-1 row-start-1 min-h-[260px] sm:min-h-[280px] rounded-2xl border-2 bg-[#09251C] text-white p-5 sm:p-6 flex flex-col justify-between ${
+                  className={`col-start-1 row-start-1 min-h-[300px] sm:min-h-[340px] rounded-[24px] border bg-ink text-paper p-6 sm:p-8 flex flex-col justify-between ${
                     !flipped ? 'pointer-events-none' : 'pointer-events-auto'
                   }`}
                   style={{
@@ -587,11 +587,11 @@ export const HapCardSwipeDeck: React.FC<HapCardSwipeDeckProps> = ({
                   }}
                 >
                   <div className="flex items-center justify-between gap-3">
-                    <span className="rounded-md bg-amber-400/20 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-amber-300">
+                    <span className="rounded-full bg-mint px-2.5 py-0.5 text-[12px] font-medium text-ink">
                       {activeItem.badge}
                     </span>
                     {activeItem.sourceLabel && (
-                      <span className="text-[11px] font-medium text-emerald-200/80 truncate">
+                      <span className="text-[11px] font-medium text-paper/60 truncate">
                         {activeItem.sourceLabel}
                       </span>
                     )}
@@ -599,17 +599,17 @@ export const HapCardSwipeDeck: React.FC<HapCardSwipeDeckProps> = ({
 
                   <div className="my-4 flex-1 flex flex-col justify-center">
                     <div className="space-y-2 text-center sm:text-left">
-                      <div className="text-[11px] font-bold uppercase tracking-wider text-emerald-300">
+                      <div className="text-[12px] font-medium uppercase tracking-[0.14em] text-mint">
                         Cevap &amp; Açıklama
                       </div>
-                      <div className="text-sm sm:text-base leading-relaxed text-emerald-50 [overflow-wrap:anywhere]">
+                      <div className="text-[17px] leading-relaxed text-paper [overflow-wrap:anywhere] sm:text-[19px]">
                         {activeItem.answer}
                       </div>
                     </div>
                   </div>
 
                   <div className="flex flex-wrap items-center justify-center sm:justify-between gap-2 pt-3 border-t border-white/10">
-                    <span className="text-[11px] font-medium text-emerald-200/80">
+                    <span className="text-[11px] font-medium text-paper/60">
                       ← Bilmiyorum · Biliyorum →
                     </span>
 
@@ -620,7 +620,7 @@ export const HapCardSwipeDeck: React.FC<HapCardSwipeDeckProps> = ({
                           e.stopPropagation();
                           activeItem.onPeekSource?.();
                         }}
-                        className="inline-flex items-center gap-1 rounded-lg bg-white/15 px-3 py-1.5 text-xs font-semibold text-white hover:bg-white/25 transition-colors"
+                        className="inline-flex items-center gap-1 rounded-full bg-mint px-3 py-1.5 text-xs font-semibold text-ink hover:bg-paper transition-colors"
                       >
                         <Eye className="h-3.5 w-3.5" />
                         {activeItem.peekSourceLabel || 'Kaynağı Gör'}
@@ -634,20 +634,20 @@ export const HapCardSwipeDeck: React.FC<HapCardSwipeDeckProps> = ({
         </div>
       ) : (
         /* End of Round Screen */
-        <div className="mx-auto w-full max-w-xl rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 text-center shadow-sm space-y-4">
+        <div className="mx-auto w-full max-w-xl rounded-[24px] border border-ink bg-paper p-6 sm:p-10 text-center space-y-5">
           {wrongIds.length > 0 && !deferredToLater ? (
             <>
-              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-amber-100 text-amber-700">
+              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-mint text-ink">
                 <RotateCcw className="h-6 w-6" />
               </div>
               <div className="space-y-1.5">
-                <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                <p className="text-xs font-bold uppercase tracking-wider text-muted">
                   Tur {roundNumber} Tamamlandı · {knownCount} Bilindi, {wrongIds.length} Tekrar
                 </p>
-                <h4 className="text-lg sm:text-xl font-extrabold text-slate-900">
+                <h4 className="font-display text-[30px] leading-tight text-ink">
                   Hataları tekrar etmek ister misin?
                 </h4>
-                <p className="text-xs sm:text-sm text-slate-600">
+                <p className="text-xs sm:text-sm text-ink/70">
                   Sola kaydırdığın {wrongIds.length} kart yalnızca kendi içinde yeniden sorulur.
                 </p>
               </div>
@@ -655,7 +655,7 @@ export const HapCardSwipeDeck: React.FC<HapCardSwipeDeckProps> = ({
                 <button
                   type="button"
                   onClick={handleRepeatWrong}
-                  className="inline-flex min-h-[44px] min-w-[120px] items-center justify-center gap-2 rounded-xl bg-[#09251C] px-5 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-[#0d3528] transition-colors"
+                  className="inline-flex min-h-[44px] min-w-[120px] items-center justify-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-ink-3 transition-colors"
                 >
                   <RotateCcw className="h-4 w-4" />
                   Olur
@@ -663,7 +663,7 @@ export const HapCardSwipeDeck: React.FC<HapCardSwipeDeckProps> = ({
                 <button
                   type="button"
                   onClick={() => setDeferredToLater(true)}
-                  className="inline-flex min-h-[44px] min-w-[120px] items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-5 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-100 transition-colors"
+                  className="inline-flex min-h-[44px] min-w-[120px] items-center justify-center gap-2 rounded-full border border-ink bg-paper px-5 py-2.5 text-sm font-bold text-ink/80 hover:bg-paper-2 transition-colors"
                 >
                   Sonra
                 </button>
@@ -671,16 +671,16 @@ export const HapCardSwipeDeck: React.FC<HapCardSwipeDeckProps> = ({
             </>
           ) : (
             <>
-              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">
+              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-mint text-ink">
                 <Sparkles className="h-6 w-6" />
               </div>
               <div className="space-y-1.5">
-                <h4 className="text-lg sm:text-xl font-extrabold text-slate-900">
+                <h4 className="font-display text-[30px] leading-tight text-ink">
                   {wrongIds.length === 0
                     ? 'Harika! Tüm Kartlar Bilindi'
                     : 'Tekrar Sonraya Bırakıldı'}
                 </h4>
-                <p className="text-xs sm:text-sm text-slate-600">
+                <p className="text-xs sm:text-sm text-ink/70">
                   {wrongIds.length === 0
                     ? 'Bu bölümdeki tüm hap bilgiler sağa kaydırılarak tamamlandı.'
                     : `${wrongIds.length} kart tekrar listesinde kaldı. İstediğinde baştan veya kaldığın hatalardan devam edebilirsin.`}
@@ -691,7 +691,7 @@ export const HapCardSwipeDeck: React.FC<HapCardSwipeDeckProps> = ({
                   <button
                     type="button"
                     onClick={handleRepeatWrong}
-                    className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-amber-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-amber-700 transition-colors"
+                    className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-paper hover:bg-ink-2 transition-colors"
                   >
                     <RotateCcw className="h-4 w-4" />
                     Hataları Şimdi Tekrar Et ({wrongIds.length})
@@ -700,7 +700,7 @@ export const HapCardSwipeDeck: React.FC<HapCardSwipeDeckProps> = ({
                 <button
                   type="button"
                   onClick={() => resetAll(true)}
-                  className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-5 py-2.5 text-sm font-bold text-slate-800 hover:bg-slate-100 transition-colors"
+                  className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-ink bg-paper px-5 py-2.5 text-sm font-bold text-ink hover:bg-paper-2 transition-colors"
                 >
                   <RotateCcw className="h-4 w-4" />
                   Desteyi Baştan Başlat

@@ -69,10 +69,10 @@ export const SchedulerFilterPanelContent: React.FC<SchedulerFilterPanelProps> = 
 }) => {
   const surfacePanel = darkMode
     ? 'border-white/[0.13] bg-[#1C1D22]/70 text-zinc-100 backdrop-blur-2xl backdrop-saturate-150 shadow-[0_14px_34px_-14px_rgba(0,0,0,0.75),inset_0_1px_0_rgba(255,255,255,0.14)]'
-    : 'border-[#09251C]/15 bg-[#F5ECE0] text-[#09251C] shadow-xs';
+    : 'border-ink/15 bg-paper-2 text-ink shadow-xs';
   const subtleSurface = darkMode
     ? 'border-white/[0.09] bg-white/[0.045] backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]'
-    : 'border-[#09251C]/10 bg-white shadow-2xs';
+    : 'border-ink/10 bg-white shadow-2xs';
   const mutedText = darkMode ? 'text-zinc-400' : 'text-slate-600';
 
   const activeSmartFilterCount = [
@@ -111,10 +111,10 @@ export const SchedulerFilterPanelContent: React.FC<SchedulerFilterPanelProps> = 
                   selected
                     ? darkMode
                       ? 'border-emerald-400/60 bg-emerald-500/25 text-emerald-100 shadow-[inset_0_1px_0_rgba(255,255,255,0.2)]'
-                      : 'border-[#09251C] bg-[#09251C] text-[#F8EADC] shadow-xs'
+                      : 'border-ink bg-ink text-paper shadow-xs'
                     : darkMode
                     ? 'border-white/10 bg-white/[0.05] text-zinc-300 hover:border-white/25 hover:bg-white/[0.1]'
-                    : 'border-[#09251C]/12 bg-white text-[#09251C] hover:border-[#09251C]/35 hover:bg-[#FAF6F0]'
+                    : 'border-ink/12 bg-white text-ink hover:border-ink/35 hover:bg-paper'
                 }`}
               >
                 {SCHEDULER_DAY_SHORT[day]}
@@ -180,7 +180,7 @@ export const SchedulerFilterPanelContent: React.FC<SchedulerFilterPanelProps> = 
                 item.checked
                   ? darkMode
                     ? 'border-amber-400/40 bg-amber-500/12 shadow-[inset_0_1px_0_rgba(255,255,255,0.14)]'
-                    : 'border-[#09251C]/35 bg-white shadow-xs'
+                    : 'border-ink/35 bg-white shadow-xs'
                   : subtleSurface
               }`}
             >
@@ -194,7 +194,7 @@ export const SchedulerFilterPanelContent: React.FC<SchedulerFilterPanelProps> = 
                 type="checkbox"
                 checked={item.checked}
                 onChange={item.onChange}
-                className="mt-0.5 h-4 w-4 shrink-0 accent-[#A55704]"
+                className="mt-0.5 h-4 w-4 shrink-0 accent-accent"
               />
             </label>
           ))}
@@ -255,7 +255,7 @@ export const SchedulerFilterPanelContent: React.FC<SchedulerFilterPanelProps> = 
                           ? onClearAllInstructors(courseCode)
                           : onSelectAllInstructors(courseCode)
                       }
-                      className="text-[11px] font-bold text-[#B45309] hover:underline dark:text-amber-400"
+                      className="text-[11px] font-bold text-accent-dark hover:underline dark:text-amber-400"
                     >
                       {allSelectableChecked ? 'Temizle' : 'Tümü'}
                     </button>
@@ -294,7 +294,7 @@ export const SchedulerFilterPanelContent: React.FC<SchedulerFilterPanelProps> = 
                           className={`mt-0.5 h-3.5 w-3.5 shrink-0 ${
                             isMandatory
                               ? 'cursor-not-allowed accent-zinc-400 opacity-70'
-                              : 'accent-[#B45309]'
+                              : 'accent-accent-dark'
                           }`}
                         />
                         <div className="min-w-0 flex-1">
@@ -338,7 +338,7 @@ export const SchedulerFilterPanelContent: React.FC<SchedulerFilterPanelProps> = 
             className={`flex flex-1 items-center justify-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-bold transition-colors ${
               darkMode
                 ? 'border-rose-400/35 bg-rose-500/15 text-rose-200 hover:bg-rose-500/25'
-                : 'border-[#09251C]/20 bg-white text-[#09251C] hover:bg-[#FAF6F0]'
+                : 'border-ink/20 bg-white text-ink hover:bg-paper'
             }`}
           >
             <RotateCcw className="h-3.5 w-3.5" />
@@ -352,10 +352,10 @@ export const SchedulerFilterPanelContent: React.FC<SchedulerFilterPanelProps> = 
             className={`inline-flex items-center justify-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-bold transition-colors ${
               darkMode
                 ? 'border-sky-400/40 bg-sky-500/18 text-sky-200 hover:bg-sky-500/28'
-                : 'border-[#A55704]/35 bg-[#F8EADC] text-[#7C3F02] hover:bg-[#F3D2AF]/70'
+                : 'border-accent/35 bg-accent-50 text-accent-deeper hover:bg-accent-100/70'
             }`}
           >
-            <Mail className={`h-3.5 w-3.5 ${darkMode ? 'text-sky-300' : 'text-[#A55704]'}`} />
+            <Mail className={`h-3.5 w-3.5 ${darkMode ? 'text-sky-300' : 'text-accent'}`} />
             <span>Ders / Hoca Gönder</span>
           </button>
         </div>
@@ -366,7 +366,7 @@ export const SchedulerFilterPanelContent: React.FC<SchedulerFilterPanelProps> = 
           className={`mt-2.5 w-full rounded-xl border px-3 py-2 text-left text-[11px] leading-snug transition-colors ${
             darkMode
               ? 'border-white/10 bg-white/[0.04] text-zinc-300 hover:border-sky-400/50'
-              : 'border-[#09251C]/12 bg-white text-[#09251C]/80 hover:border-[#A55704]/50 hover:bg-[#FAF6F0]'
+              : 'border-ink/12 bg-white text-ink/80 hover:border-accent/50 hover:bg-paper'
           }`}
         >
           Mail ile bölümünün ve sınıfının derslerini ve şubelere giren hocaları gönderebilirsiniz.
@@ -612,7 +612,7 @@ export const SchedulerMobileDrawer: React.FC<SchedulerMobileDrawerProps> = ({
             className={`block h-16 w-1.5 rounded-r-full shadow-sm transition-all ${
               darkMode
                 ? 'bg-amber-400/75 hover:w-2 hover:bg-amber-400'
-                : 'bg-[#A55704]/75 hover:w-2 hover:bg-[#A55704]'
+                : 'bg-accent/75 hover:w-2 hover:bg-accent'
             }`}
           />
         </button>
@@ -650,7 +650,7 @@ export const SchedulerMobileDrawer: React.FC<SchedulerMobileDrawerProps> = ({
           className={`relative flex h-full max-h-dvh flex-col overflow-hidden border-r backdrop-blur-2xl backdrop-saturate-150 shadow-2xl will-change-transform ${
             darkMode
               ? 'border-white/[0.14] bg-[#141519]/88 text-zinc-100'
-              : 'border-[#09251C]/15 bg-[#FAF6F0] text-[#09251C]'
+              : 'border-ink/15 bg-paper text-ink'
           }`}
         >
           {/* Drawer Header */}
@@ -658,14 +658,14 @@ export const SchedulerMobileDrawer: React.FC<SchedulerMobileDrawerProps> = ({
             className={`shrink-0 border-b px-4 py-3 ${
               darkMode
                 ? 'border-white/10 bg-[#1B1C22]/85 text-zinc-100 backdrop-blur-xl'
-                : 'border-b-2 border-[#A55704] bg-[#09251C] text-[#F8EADC]'
+                : 'border-b-2 border-accent bg-ink text-paper'
             }`}
           >
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2 text-xs font-extrabold tracking-wide">
                 <SlidersHorizontal
                   className={`h-3.5 w-3.5 ${
-                    darkMode ? 'text-amber-400' : 'text-[#F3D2AF]'
+                    darkMode ? 'text-amber-400' : 'text-mint'
                   }`}
                 />
                 <span>Filtreler &amp; Araçlar</span>
@@ -683,7 +683,7 @@ export const SchedulerMobileDrawer: React.FC<SchedulerMobileDrawerProps> = ({
                   onClose();
                   onOpenCourseSelector();
                 }}
-                className="flex items-center justify-center gap-1 rounded-lg border border-[#E58A3C]/70 bg-gradient-to-b from-[#C85E08] to-[#984204] px-2 py-1.5 text-[11px] font-extrabold text-[#FFF8F0] shadow-sm transition-all hover:from-[#D46A12] hover:to-[#A84A06]"
+                className="flex items-center justify-center gap-1 rounded-lg border border-accent-400/70 bg-gradient-to-b from-accent to-accent-dark px-2 py-1.5 text-[11px] font-extrabold text-paper shadow-sm transition-all hover:from-accent hover:to-accent-dark"
               >
                 <ArrowLeft className="h-3 w-3 shrink-0" />
                 <span>Dersler</span>
@@ -698,12 +698,12 @@ export const SchedulerMobileDrawer: React.FC<SchedulerMobileDrawerProps> = ({
                 className={`flex items-center justify-center gap-1 rounded-lg border px-2 py-1.5 text-[11px] font-bold transition-colors ${
                   darkMode
                     ? 'border-sky-400/35 bg-sky-500/20 text-sky-100 hover:bg-sky-500/30'
-                    : 'border-[#F3D2AF]/25 bg-[#0d3528] text-[#F8EADC] hover:border-[#F3D2AF]'
+                    : 'border-accent-100/25 bg-ink-3 text-paper hover:border-accent-100'
                 }`}
               >
                 <Calendar
                   className={`h-3 w-3 shrink-0 ${
-                    darkMode ? 'text-sky-300' : 'text-[#F3D2AF]'
+                    darkMode ? 'text-sky-300' : 'text-mint'
                   }`}
                 />
                 <span>Takvim</span>
@@ -715,7 +715,7 @@ export const SchedulerMobileDrawer: React.FC<SchedulerMobileDrawerProps> = ({
                 className={`flex items-center justify-center gap-1 rounded-lg border px-2 py-1.5 text-[11px] font-bold transition-colors ${
                   darkMode
                     ? 'border-amber-400/35 bg-amber-500/20 text-amber-100 hover:bg-amber-500/30'
-                    : 'border-[#F3D2AF]/25 bg-[#0d3528] text-[#F8EADC] hover:border-[#F3D2AF]'
+                    : 'border-accent-100/25 bg-ink-3 text-paper hover:border-accent-100'
                 }`}
               >
                 {darkMode ? (
@@ -725,7 +725,7 @@ export const SchedulerMobileDrawer: React.FC<SchedulerMobileDrawerProps> = ({
                   </>
                 ) : (
                   <>
-                    <Moon className="h-3 w-3 shrink-0 text-[#F3D2AF]" />
+                    <Moon className="h-3 w-3 shrink-0 text-mint" />
                     <span>Koyu</span>
                   </>
                 )}
@@ -743,7 +743,7 @@ export const SchedulerMobileDrawer: React.FC<SchedulerMobileDrawerProps> = ({
               className={`flex cursor-pointer items-start justify-between gap-3 rounded-2xl border p-3.5 text-xs ${
                 darkMode
                   ? 'border-white/[0.13] bg-[#1C1D22]/75 text-zinc-100 backdrop-blur-xl'
-                  : 'border-[#09251C]/15 bg-[#F5ECE0] text-[#09251C] shadow-xs'
+                  : 'border-ink/15 bg-paper-2 text-ink shadow-xs'
               }`}
             >
               <div>
@@ -762,7 +762,7 @@ export const SchedulerMobileDrawer: React.FC<SchedulerMobileDrawerProps> = ({
                 type="checkbox"
                 checked={autoLandscapeFullscreen}
                 onChange={onToggleAutoLandscape}
-                className="mt-0.5 h-4 w-4 shrink-0 accent-[#A55704]"
+                className="mt-0.5 h-4 w-4 shrink-0 accent-accent"
               />
             </label>
 

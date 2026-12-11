@@ -45,17 +45,17 @@ const COURSE_BADGE_CLASSES: Record<CourseChoice, string> = {
 function renderKindIcon(kind: SearchResultKind) {
   switch (kind) {
     case 'topic':
-      return <BookOpen className="h-3 w-3 shrink-0 text-[#A55704]" />;
+      return <BookOpen className="h-3 w-3 shrink-0 text-accent" />;
     case 'hap':
-      return <Sparkles className="h-3 w-3 shrink-0 text-[#A55704]" />;
+      return <Sparkles className="h-3 w-3 shrink-0 text-accent" />;
     case 'a4':
-      return <Printer className="h-3 w-3 shrink-0 text-[#09251C]" />;
+      return <Printer className="h-3 w-3 shrink-0 text-ink" />;
     case 'exam':
       return <Award className="h-3 w-3 shrink-0 text-emerald-700" />;
     case 'video':
       return <Youtube className="h-3 w-3 shrink-0 text-red-600" />;
     default:
-      return <FileText className="h-3 w-3 shrink-0 text-[#09251C]" />;
+      return <FileText className="h-3 w-3 shrink-0 text-ink" />;
   }
 }
 
@@ -116,7 +116,7 @@ function HighlightedText({ text, query }: { text: string; query: string }) {
     nodes.push(
       <mark
         key={`m-${i}`}
-        className="rounded-xs bg-[#F3D2AF]/80 px-0.5 font-bold text-[#09251C]"
+        className="rounded-xs bg-accent-100/80 px-0.5 font-bold text-ink"
       >
         {chars.slice(s, e).join('')}
       </mark>
@@ -169,19 +169,18 @@ export const SidebarTopicSearch: React.FC<SidebarTopicSearchProps> = ({
   const hasQuery = query.trim().length > 0;
 
   return (
-    <div className="mb-3 rounded-lg border border-[#09251C]/20 bg-white p-3 shadow-xs">
+    <div className="space-y-2.5">
       {/* Header + Scope Toggle */}
-      <div className="mb-2 flex items-center justify-between gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <label
           htmlFor={`sidebar-topic-search-${activeCourse}`}
-          className="inline-flex items-center gap-1.5 text-xs font-extrabold tracking-tight text-[#09251C]"
+          className="inline-flex items-center gap-1.5 text-[12px] font-medium uppercase tracking-[0.14em] text-muted"
         >
-          <Search className="h-3.5 w-3.5 text-[#A55704]" />
-          Konu Arama
+          Konu arama
         </label>
 
         <div
-          className="inline-flex rounded-md border border-[#09251C]/15 bg-[#FAF6F0] p-0.5 text-[10px] font-bold"
+          className="inline-flex rounded-full border border-line p-0.5 text-[11px] font-medium"
           role="group"
           aria-label="Arama kapsamı"
         >
@@ -191,10 +190,10 @@ export const SidebarTopicSearch: React.FC<SidebarTopicSearchProps> = ({
               setScope('active');
               if (hasQuery) setOpen(true);
             }}
-            className={`rounded px-1.5 py-0.5 transition-colors ${
+            className={`rounded-full px-2.5 py-1 transition-colors ${
               scope === 'active'
-                ? 'bg-[#09251C] text-[#F8EADC]'
-                : 'text-[#09251C]/70 hover:text-[#09251C]'
+                ? 'bg-ink text-paper'
+                : 'text-ink/70 hover:text-ink'
             }`}
           >
             {COURSE_LABELS[activeCourse]}
@@ -206,10 +205,10 @@ export const SidebarTopicSearch: React.FC<SidebarTopicSearchProps> = ({
               handleActivateIndexing();
               if (hasQuery) setOpen(true);
             }}
-            className={`rounded px-1.5 py-0.5 transition-colors ${
+            className={`rounded-full px-2.5 py-1 transition-colors ${
               scope === 'all'
-                ? 'bg-[#A55704] text-[#F8EADC]'
-                : 'text-[#09251C]/70 hover:text-[#09251C]'
+                ? 'bg-ink text-paper'
+                : 'text-ink/70 hover:text-ink'
             }`}
           >
             Tüm Dersler
@@ -219,7 +218,7 @@ export const SidebarTopicSearch: React.FC<SidebarTopicSearchProps> = ({
 
       {/* Search Input */}
       <div className="relative">
-        <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#09251C]/45" />
+        <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
         <input
           ref={inputRef}
           id={`sidebar-topic-search-${activeCourse}`}
@@ -250,7 +249,7 @@ export const SidebarTopicSearch: React.FC<SidebarTopicSearchProps> = ({
             }
           }}
           placeholder="Başlık veya PDF içeriği ara..."
-          className="w-full rounded-lg border border-[#09251C]/20 bg-[#FAF6F0] py-1.5 pl-8 pr-7 text-xs font-medium text-[#09251C] placeholder:text-slate-400 focus:border-[#A55704] focus:bg-white focus:outline-none"
+          className="h-11 w-full rounded-full border border-ink/25 bg-paper pl-9 pr-8 text-[14px] text-ink placeholder:text-muted focus:border-ink focus:outline-none"
         />
         {hasQuery && (
           <button
@@ -261,7 +260,7 @@ export const SidebarTopicSearch: React.FC<SidebarTopicSearchProps> = ({
               inputRef.current?.focus();
             }}
             aria-label="Aramayı temizle"
-            className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-0.5 text-slate-400 hover:bg-[#F5ECE0] hover:text-[#09251C]"
+            className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-0.5 text-slate-400 hover:bg-paper-2 hover:text-ink"
           >
             <X className="h-3.5 w-3.5" />
           </button>
@@ -273,7 +272,7 @@ export const SidebarTopicSearch: React.FC<SidebarTopicSearchProps> = ({
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="mt-2 flex w-full items-center justify-between rounded-md border border-[#A55704]/30 bg-[#F8EADC]/60 px-2.5 py-1.5 text-[11px] font-bold text-[#7C3F02] hover:bg-[#F3D2AF]/55"
+          className="mt-2 flex w-full items-center justify-between rounded-md border border-accent/30 bg-accent-50/60 px-2.5 py-1.5 text-[11px] font-bold text-accent-deeper hover:bg-accent-100/55"
         >
           <span className="truncate">
             &ldquo;{query.trim()}&rdquo; · {results.length} sonuç
@@ -284,13 +283,13 @@ export const SidebarTopicSearch: React.FC<SidebarTopicSearchProps> = ({
 
       {/* Results Drawer */}
       {hasQuery && open && (
-        <div className="mt-2.5 overflow-hidden rounded-lg border border-[#09251C]/15 bg-[#FAF6F0]">
+        <div className="mt-2.5 overflow-hidden rounded-lg border border-ink/15 bg-paper">
           {/* Status Header */}
-          <div className="flex items-center justify-between gap-2 border-b border-[#09251C]/10 bg-[#F5ECE0] px-2.5 py-1.5 text-[10px] font-bold text-[#09251C]/80">
+          <div className="flex items-center justify-between gap-2 border-b border-ink/10 bg-paper-2 px-2.5 py-1.5 text-[10px] font-bold text-ink/80">
             <span className="flex items-center gap-1.5">
               {pdfStatus.isIndexing ? (
                 <>
-                  <Loader2 className="h-3 w-3 animate-spin text-[#A55704]" />
+                  <Loader2 className="h-3 w-3 animate-spin text-accent" />
                   <span>
                     PDF taranıyor ({pdfStatus.done}/{pdfStatus.total}) · {results.length} sonuç
                   </span>
@@ -305,14 +304,14 @@ export const SidebarTopicSearch: React.FC<SidebarTopicSearchProps> = ({
             <button
               type="button"
               onClick={() => setOpen(false)}
-              className="rounded px-1 text-[10px] font-bold text-[#09251C]/70 hover:bg-white hover:text-[#09251C]"
+              className="rounded px-1 text-[10px] font-bold text-ink/70 hover:bg-white hover:text-ink"
             >
               Gizle
             </button>
           </div>
 
           {/* Scrollable Matches */}
-          <div className="sidebar-scroll max-h-[320px] divide-y divide-[#09251C]/10 overflow-y-auto">
+          <div className="sidebar-scroll max-h-[320px] divide-y divide-ink/10 overflow-y-auto">
             {results.length === 0 ? (
               <div className="p-3 text-center text-xs text-slate-500">
                 {pdfStatus.isIndexing
@@ -330,7 +329,7 @@ export const SidebarTopicSearch: React.FC<SidebarTopicSearchProps> = ({
                     setOpen(false);
                     onSelectResult(item.nav);
                   }}
-                  className="block w-full bg-white/80 px-2.5 py-2 text-left transition-colors hover:bg-[#F8EADC]/65"
+                  className="block w-full bg-white/80 px-2.5 py-2 text-left transition-colors hover:bg-accent-50/65"
                 >
                   <div className="flex flex-wrap items-center gap-1 text-[10px] font-bold">
                     {scope === 'all' && (
@@ -340,7 +339,7 @@ export const SidebarTopicSearch: React.FC<SidebarTopicSearchProps> = ({
                         {COURSE_LABELS[item.course]}
                       </span>
                     )}
-                    <span className="inline-flex items-center gap-1 rounded bg-[#F5ECE0] px-1.5 py-0.5 text-[#09251C]">
+                    <span className="inline-flex items-center gap-1 rounded bg-paper-2 px-1.5 py-0.5 text-ink">
                       {renderKindIcon(item.kind)}
                       {item.badge}
                     </span>
@@ -349,7 +348,7 @@ export const SidebarTopicSearch: React.FC<SidebarTopicSearchProps> = ({
                     </span>
                   </div>
 
-                  <div className="mt-1 line-clamp-2 text-xs font-bold leading-snug text-[#09251C]">
+                  <div className="mt-1 line-clamp-2 text-xs font-bold leading-snug text-ink">
                     <HighlightedText text={item.title} query={query} />
                   </div>
 

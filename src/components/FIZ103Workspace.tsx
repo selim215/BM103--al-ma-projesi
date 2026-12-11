@@ -34,6 +34,7 @@ import { FIZ103SlidePeekModal, FIZ103SlidePeekTarget } from './FIZ103SlidePeekMo
 import { ScrollToTopButton, SehaFooter } from './SiteFooterAndScrollTop';
 import { YoutubeLogoIcon } from './YoutubeVideoLink';
 import { FIZ103VideoPlaylistView } from './FIZ103VideoPlaylistView';
+import { MathText } from './MathText';
 import { SidebarTopicSearch } from './SidebarTopicSearch';
 import {
   DrawerModuleGroup,
@@ -44,8 +45,15 @@ import {
 } from './MobileCourseDrawer';
 import { SearchNavigationTarget } from '../utils/topicSearch';
 import { trackClarityEvent, trackClarityTag } from '../utils/analytics';
-import { ModuleEdgeNav } from './SwipeDeckPrimitives';
-import { WeeklyProgressProvider } from '../utils/weeklyProgress';
+import {
+  SectionHeader,
+  ShellMain,
+  StudyTopBar,
+  UnitPager,
+  UnitRail,
+  UnitStudyView,
+} from './shell/StudyShell';
+import { WeeklyProgressProvider, readUnitCompletion } from '../utils/weeklyProgress';
 import { WeeklyProgressBar } from './WeeklyProgressBar';
 
 interface FIZ103WorkspaceProps {
@@ -437,462 +445,87 @@ export const FIZ103Workspace: React.FC<FIZ103WorkspaceProps> = ({
   });
 
   return (
-    <div className="flex min-h-screen w-full max-w-full flex-col overflow-x-clip bg-[#FAF6F0] text-[#09251C]">
-      {/* Top Bar */}
-      <header
-        ref={headerRef}
-        className="no-print fixed inset-x-0 top-0 z-40 w-full max-w-full border-b-2 border-[#A55704] bg-[#09251C] text-[#F8EADC] lg:sticky"
-      >
-        <div className="mx-auto flex w-full max-w-[1380px] items-center justify-between gap-2 px-3.5 py-2.5 sm:gap-5 sm:px-5 sm:py-3.5">
-          {/* Zone 1: Menu Toggle + Full Course Title */}
-          <div className="flex min-w-0 flex-1 items-center gap-2.5 sm:gap-3 lg:flex-initial">
-            <MenuToRightArrowButton
-              isOpen={drawerOpen}
-              onToggle={() => setDrawerOpen((v) => !v)}
-            />
-            <button
-              type="button"
-              onClick={() => {
-                if (window.innerWidth < 1024) {
-                  setMobileScreen('home');
-                  setDrawerOpen(false);
-                  window.scrollTo({ top: 0, behavior: 'smooth' });
-                } else {
-                  handleSetTopMode('learn');
-                }
-              }}
-              className="min-w-0 text-left text-[15px] font-extrabold leading-snug tracking-tight text-[#F8EADC] hover:text-[#F3D2AF] sm:text-lg"
-            >
-              {isEn ? 'FIZ103 Physics I (Mechanics)' : 'FIZ103 Fizik I (Mekanik)'}
-            </button>
-          </div>
-
-          {/* Zone 2: Desktop Single-line Nav Links */}
-          <nav className="hidden items-center gap-4 lg:flex xl:gap-5">
-            {[
-              { id: 'learn', label: bt(FIZ103_TOP_MODE_LABELS.learn, lang) },
-              { id: 'midterms', label: bt(FIZ103_TOP_MODE_LABELS.midterms, lang) },
-              { id: 'study-questions', label: bt(FIZ103_TOP_MODE_LABELS['study-questions'], lang) },
-              { id: 'slides', label: 'Serway PDF' },
-              { id: 'a4', label: bt(FIZ103_TOP_MODE_LABELS.a4, lang) },
-              { id: 'videos', label: bt(FIZ103_TOP_MODE_LABELS.videos, lang), isVideo: true },
-            ].map((nav) => {
-              const active = topMode === nav.id;
-              return (
-                <button
-                  key={nav.id}
-                  type="button"
-                  onClick={() => handleSetTopMode(nav.id as FIZ103TopMode)}
-                  className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap border-b-2 py-1 text-xs font-semibold transition-colors xl:text-sm ${
-                    active
-                      ? 'border-[#F3D2AF] text-[#F8EADC]'
-                      : 'border-transparent text-[#F8EADC]/75 hover:border-[#F3D2AF]/60 hover:text-[#F8EADC]'
-                  }`}
-                >
-                  {nav.isVideo && <YoutubeLogoIcon className="h-3.5 w-3.5" />}
-                  <span>{nav.label}</span>
-                </button>
-              );
-            })}
-          </nav>
-
-          {/* Zone 3: Bilingual TR / EN Switcher (Always visible) + Desktop CTA */}
-          <div className="flex shrink-0 items-center gap-2">
-            <div
-              className="inline-flex items-center rounded-lg border border-[#F3D2AF]/30 bg-white/10 p-0.5 text-[11px] font-extrabold"
-              role="group"
-              aria-label="Language toggle"
-            >
-              <Languages className="ml-1.5 mr-1 hidden h-3.5 w-3.5 text-[#F3D2AF] sm:block" />
-              <button
-                type="button"
-                onClick={() => setLang('tr')}
-                className={`rounded-md px-2 py-1 transition-colors ${
-                  lang === 'tr' ? 'bg-[#A55704] text-[#F8EADC]' : 'text-[#F8EADC]/75 hover:text-white'
-                }`}
-              >
-                TR
-              </button>
-              <button
-                type="button"
-                onClick={() => setLang('en')}
-                className={`rounded-md px-2 py-1 transition-colors ${
-                  lang === 'en' ? 'bg-[#A55704] text-[#F8EADC]' : 'text-[#F8EADC]/75 hover:text-white'
-                }`}
-              >
-                EN
-              </button>
-            </div>
-
-            <button
-              type="button"
-              onClick={() => handleSetTopMode('midterms')}
-              className="hidden lg:inline-flex shrink-0 whitespace-nowrap rounded-lg bg-[#A55704] px-4 py-2 text-xs font-bold text-[#F8EADC] transition-colors hover:bg-[#894603]"
-            >
-              {isEn ? 'Solve Past Midterms' : 'Çıkmış Vize Çöz'}
-            </button>
-          </div>
-        </div>
-      </header>
-      <div className="no-print shrink-0 lg:hidden" style={{ height: headerHeight }} aria-hidden="true" />
-
-      {/* Mobile & Tablet (< lg) Left Slide-Out Drawer */}
-      <MobileCourseDrawer
-        isOpen={drawerOpen}
-        onClose={() => setDrawerOpen(false)}
-        topOffset={headerHeight}
+    <div className="flex min-h-screen w-full max-w-full flex-col overflow-x-clip bg-paper text-ink">
+      <StudyTopBar
         courseCode="FIZ103"
-        courseFullTitle={isEn ? 'FIZ103 Physics I (Mechanics)' : 'FIZ103 Fizik I (Mekanik)'}
-        activeModuleId={moduleId}
-        isOnHomeOverview={mobileScreen === 'home'}
-        topNavItems={drawerTopNavItems}
-        modules={drawerModules}
-        onGoHome={() => {
-          setMobileScreen('home');
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        }}
+        courseTitle="Fizik I (Mekanik)"
+        onHome={onOpenCourseSelector}
         onSwitchCourse={onOpenCourseSelector}
+        nav={(['learn', 'midterms', 'study-questions', 'slides', 'a4', 'videos'] as FIZ103TopMode[]).map((id) => ({ id, label: id === 'slides' ? 'Serway PDF' : bt(FIZ103_TOP_MODE_LABELS[id], lang), active: topMode === id, onSelect: () => handleSetTopMode(id) }))}
+        cta={{ label: isEn ? 'Solve Past Midterms' : 'Çıkmış Vize Çöz', onSelect: () => handleSetTopMode('midterms') }}
+        extra={
+          <div className="inline-flex h-10 items-center rounded-full border border-line p-1 text-[12px] font-semibold" role="group" aria-label="Dil seçimi">
+            {(['tr', 'en'] as const).map((l) => (
+              <button
+                key={l}
+                type="button"
+                onClick={() => setLang(l)}
+                aria-pressed={lang === l}
+                className={`h-8 rounded-full px-3 uppercase transition-colors ${lang === l ? 'bg-ink text-paper' : 'text-ink hover:bg-paper-2'}`}
+              >
+                {l}
+              </button>
+            ))}
+          </div>
+        }
+        menuExtra={<SidebarTopicSearch activeCourse="fiz103" onSelectResult={handleSearchResult} />}
       />
 
-      {/* Main App Shell */}
-      <div className="mx-auto grid w-full max-w-[min(1380px,100%)] min-w-0 flex-1 grid-cols-1 items-start gap-5 px-3.5 py-4 sm:px-5 sm:py-6 lg:grid-cols-[290px_1fr] lg:gap-6">
-        <aside
-          className={`${
-            mobileScreen === 'home' ? 'block' : 'hidden lg:block'
-          } no-print sidebar-scroll rounded-xl border border-[#09251C]/15 bg-[#F5ECE0] p-3.5 shadow-sm sm:p-4 lg:sticky lg:top-20 lg:max-h-[calc(100vh-6.25rem)] lg:overflow-y-auto lg:overscroll-contain`}
-        >
-          <SidebarTopicSearch activeCourse="fiz103" onSelectResult={handleSearchResult} />
+      {topMode === 'learn' && (
+        <UnitRail
+          label="Bölümler · vize kapsamı"
+          units={FIZ103_MODULES.map((m, i) => ({ id: m.id, num: bt(m.tag, lang).replace(/\D+/g, '').padStart(2, '0'), title: bt(m.title, lang), completion: readUnitCompletion('fiz103', m.id), muted: m.midtermScope === 'after-midterm', groupLabel: m.midtermScope === 'after-midterm' && (i === 0 || FIZ103_MODULES[i - 1].midtermScope !== 'after-midterm') ? 'Final' : undefined }))}
+          activeId={moduleId}
+          onSelect={handleSelectModule}
+        />
+      )}
 
-          <div className="mb-3 rounded-lg border border-amber-300/90 bg-white p-3 shadow-xs">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#09251C]">
-                <Atom className="h-3.5 w-3.5 shrink-0 text-[#A55704]" />
-                {isEn ? 'Active: FIZ103' : 'Aktif Ders: FIZ103'}
-              </span>
-              <button
-                type="button"
-                onClick={onOpenCourseSelector}
-                className="inline-flex items-center gap-1 rounded-md border border-[#09251C]/20 bg-[#FAF6F0] px-2.5 py-1.5 text-[11px] font-bold text-[#09251C] hover:bg-[#09251C] hover:text-[#F8EADC]"
-              >
-                <ArrowLeftRight className="h-3 w-3" />
-                {isEn ? 'Switch Course' : 'Ders Değiştir'}
-              </button>
-            </div>
-          </div>
-
-          <div className="mb-2.5 px-1 text-xs font-bold tracking-wide text-[#09251C]/70">
-            {isEn
-              ? 'Midterm Topics (Ch. 1 – 7.8)'
-              : 'Vize Konuları (Bölüm 1 – 7.8)'}
-          </div>
-
-          <div className="space-y-1.5">
-            {FIZ103_MODULES.map((m, idx) => {
-              const isSelected = topMode === 'learn' && moduleId === m.id;
-              const isFirstAfterMidterm =
-                m.midtermScope === 'after-midterm' &&
-                (idx === 0 || FIZ103_MODULES[idx - 1].midtermScope !== 'after-midterm');
-
-              return (
-                <React.Fragment key={m.id}>
-                  {isFirstAfterMidterm && (
-                    <div className="pt-3 pb-1">
-                      <div className="flex items-center gap-2 border-t border-dashed border-[#A55704]/50 pt-2.5">
-                        <span className="text-[11px] font-extrabold uppercase tracking-wide text-[#A55704]">
-                          {isEn ? 'Final Topics' : 'Final Konuları'}
-                        </span>
-                      </div>
-                      <p className="mt-0.5 text-[10px] leading-snug text-slate-500">
-                        {isEn
-                          ? 'Topics after Sec. 7.8 (Ch. 8) are for the Final exam.'
-                          : 'Bölüm 7.8 sonrası (Bölüm 8) final içindir.'}
-                      </p>
-                    </div>
-                  )}
-
-                  <button
-                    type="button"
-                    onClick={() => handleSelectModule(m.id)}
-                    className={`flex w-full items-start gap-2.5 rounded-lg border px-3 py-2.5 text-left transition-colors ${
-                      isSelected
-                        ? 'border-[#A55704]/45 bg-white shadow-xs'
-                        : m.midtermScope === 'after-midterm'
-                        ? 'border-transparent bg-white/45 opacity-85 hover:border-[#09251C]/20 hover:bg-white hover:opacity-100'
-                        : 'border-transparent bg-white/65 hover:border-[#A55704]/25 hover:bg-white'
-                    }`}
-                  >
-                    <span
-                      className={`mt-0.5 shrink-0 whitespace-nowrap rounded px-2 py-0.5 text-[11px] font-bold ${
-                        isSelected
-                          ? 'bg-[#A55704] text-[#F8EADC]'
-                          : m.midtermScope === 'after-midterm'
-                          ? 'bg-slate-500 text-white'
-                          : 'bg-[#09251C] text-[#F8EADC]'
-                      }`}
-                    >
-                      {bt(m.tag, lang)}
-                    </span>
-                    <span className="min-w-0 flex-1">
-                      <span className="block text-sm font-bold leading-snug text-[#09251C]">
-                        {bt(m.title, lang)}
-                      </span>
-                      <span className="mt-0.5 flex flex-wrap items-center gap-1.5 text-[11px] text-slate-500">
-                        <span className="truncate">
-                          {bt(m.chapterLabel, lang)} · {m.pageRange}
-                        </span>
-                        {m.midtermScope === 'full' && (
-                          <span className="rounded bg-emerald-100 px-1.5 py-0.5 text-[10px] font-bold text-emerald-800">
-                            {isEn ? 'Midterm' : 'Vize'}
-                          </span>
-                        )}
-                        {m.midtermScope === 'partial' && (
-                          <span className="rounded bg-[#F3D2AF]/70 px-1.5 py-0.5 text-[10px] font-bold text-[#7C3F02]">
-                            {isEn ? 'Midterm Cutoff (7.6–7.8)' : 'Vize Son (7.6–7.8)'}
-                          </span>
-                        )}
-                        {m.midtermScope === 'after-midterm' && (
-                          <span className="rounded bg-slate-200 px-1.5 py-0.5 text-[10px] font-bold text-slate-700">
-                            Final
-                          </span>
-                        )}
-                      </span>
-                    </span>
-                  </button>
-                </React.Fragment>
-              );
-            })}
-          </div>
-
-          <div className="hidden lg:block">
-            <hr className="my-4 border-[#09251C]/10" />
-
-            <div className="mb-4 grid grid-cols-2 gap-1.5">
-              <button
-                type="button"
-                onClick={() => handleSetTopMode('midterms')}
-                className={`rounded-lg border px-2.5 py-2 text-xs font-bold transition-colors ${
-                  topMode === 'midterms'
-                    ? 'border-[#A55704] bg-[#A55704] text-[#F8EADC]'
-                    : 'border-[#A55704]/30 bg-[#F8EADC]/60 text-[#7C3F02] hover:bg-[#F3D2AF]/60'
-                }`}
-              >
-                {isEn ? '5 Past Midterms' : '5 Çıkmış Vize'}
-              </button>
-              <button
-                type="button"
-                onClick={() => handleSetTopMode('a4')}
-                className={`rounded-lg border px-2.5 py-2 text-xs font-bold transition-colors ${
-                  topMode === 'a4'
-                    ? 'border-[#09251C] bg-[#09251C] text-[#F8EADC]'
-                    : 'border-[#09251C]/15 bg-white text-[#09251C] hover:bg-[#FAF6F0]'
-                }`}
-              >
-                {isEn ? 'All A4 Sheets' : 'Tüm A4 Özet'}
-              </button>
-              <button
-                type="button"
-                onClick={() => handleSetTopMode('study-questions')}
-                className={`col-span-2 inline-flex items-center justify-center gap-1.5 rounded-lg border px-2.5 py-2 text-xs font-bold transition-colors ${
-                  topMode === 'study-questions'
-                    ? 'border-[#09251C] bg-[#09251C] text-[#F8EADC]'
-                    : 'border-[#09251C]/20 bg-white text-[#09251C] hover:bg-[#F8EADC]/50'
-                }`}
-              >
-                <BookOpenCheck
-                  className={`h-3.5 w-3.5 ${
-                    topMode === 'study-questions' ? 'text-[#F3D2AF]' : 'text-[#A55704]'
-                  }`}
-                />
-                {isEn ? 'Classical Study Sets (3 Sets)' : 'Klasik Çalışma Soruları (3 Föy)'}
-              </button>
-            </div>
-
-            <div className="rounded-lg border border-emerald-200 bg-emerald-50/70 p-3 text-xs text-emerald-950">
-              <div className="font-bold">
-                {isEn ? 'Isolated FIZ103 Sources' : 'İzole FIZ103 Kaynak Garantisi'}
-              </div>
-              <p className="mt-1 leading-relaxed text-emerald-900">
-                {isEn
-                  ? 'Built exclusively from Serway Physics I (Ch. 1–7 · 246 pages), 5 official Gazi midterm PDFs (95 questions), and Başkent/Gazi classical problem sets.'
-                  : 'Bu bölümde yalnızca vize kapsamındaki Serway (Bölüm 1–7 · 246 sayfa), 5 resmi Gazi çıkmış vize PDF’i (95 soru) ve Başkent/Gazi klasik çözüm föyleri kullanılır.'}
-              </p>
-            </div>
-
-            <div className="mt-2.5 rounded-lg border border-amber-200 bg-amber-50/80 p-3 text-xs text-amber-950">
-              <div className="font-bold">
-                {isEn ? 'Midterm Scope Reminder' : 'Vize Kapsamı & Sınav Uyarısı'}
-              </div>
-              <p className="mt-1 leading-relaxed text-amber-900">
-                {isEn
-                  ? 'Midterm includes Ch. 1 through Potential Energy (7.6) and Conservative & Nonconservative Forces (7.7–7.8). Section 7.9 (Energy Diagrams) is excluded from the midterm.'
-                  : 'Vizede Bölüm 1’den Potansiyel Enerji ve Korunumlu/Korunumsuz Kuvvetlere (7.6–7.8) kadar olan konular dahildir. Serway 7.9 Enerji Şemaları vize kapsamı dışındadır.'}
-              </p>
-            </div>
-          </div>
-        </aside>
-
-        {/* Main Content */}
-        <main
-          className={`${
-            mobileScreen === 'content' ? 'block' : 'hidden lg:block'
-          } w-full max-w-full min-w-0 space-y-4 sm:space-y-5`}
-        >
-          <div className="no-print flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#09251C]/12 bg-[#F5ECE0] px-3 py-2 lg:hidden">
-            <button
-              type="button"
-              onClick={() => {
-                setMobileScreen('home');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-              }}
-              className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-[#09251C]/20 bg-white px-3 py-1.5 text-xs font-extrabold text-[#09251C] shadow-xs active:scale-[0.98]"
-            >
-              <ArrowLeft className="h-3.5 w-3.5 text-[#A55704]" />
-              <span>{isEn ? 'Home / Modules' : 'Ana Sayfa / Modüller'}</span>
-            </button>
-            <span className="text-[11px] font-bold text-[#09251C]/75">
-              {topMode === 'learn'
-                ? `${bt(activeModule.tag, lang)} · ${bt(FIZ103_SUBTAB_LABELS[subTab], lang)}`
-                : bt(FIZ103_TOP_MODE_LABELS[topMode], lang)}
-            </span>
-          </div>
-
-          {/* Desktop Video Playlists Banner */}
-          {topMode !== 'videos' && (
-            <button
-              type="button"
-              onClick={() => {
-                handleSetTopMode('videos');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-              }}
-              className="no-print group hidden w-full flex-wrap items-center justify-between gap-3 rounded-xl border border-[#A55704]/30 bg-white px-4 py-3 text-left shadow-xs transition-all hover:border-[#A55704]/70 hover:bg-[#F8EADC]/45 lg:flex"
-            >
-              <div className="flex min-w-0 items-center gap-3">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#A55704]/25 bg-[#F8EADC]">
-                  <YoutubeLogoIcon className="h-5 w-5" />
-                </span>
-                <div className="min-w-0">
-                  <div className="flex flex-wrap items-center gap-2 text-xs font-extrabold text-[#09251C] sm:text-sm">
-                    <span>
-                      {isEn
-                        ? 'FIZ103 Video Lectures & Extra Problem Solving (94 Videos)'
-                        : 'FIZ103 Konu Anlatımı & Ekstra Soru Çözümü Listeleri (94 Video)'}
-                    </span>
-                    <span className="rounded bg-[#F3D2AF] px-2 py-0.5 text-[10px] font-extrabold text-[#7C3F02]">
-                      Necati Çelik (31) + Hilal Küçük (63)
-                    </span>
-                  </div>
-                  <p className="mt-0.5 text-xs text-slate-600">
-                    {isEn
-                      ? 'Watch topic lectures and extra physics problem walkthroughs mapped directly to Serway pages.'
-                      : 'Konu anlatım ve ekstra soru çözüm videolarını Serway sayfa numaralarıyla eşleştirilmiş olarak izleyin.'}
-                  </p>
-                </div>
-              </div>
-              <span className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[#A55704] px-3.5 py-2 text-xs font-bold text-[#F8EADC] transition-colors group-hover:bg-[#894603]">
-                <span>{isEn ? 'Open Playlists' : 'Listeyi Aç'}</span>
-                <ChevronRight className="h-3.5 w-3.5" />
-              </span>
-            </button>
-          )}
-
+      <ShellMain>
           {topMode === 'learn' && (
             <WeeklyProgressProvider
               course="fiz103"
               unitId={activeModule.id}
               defaultHapTotal={activeModule.hapBilgiler.length}
             >
-              <section className="no-print rounded-xl bg-[#09251C] p-4 text-[#F8EADC] sm:p-6">
-                <div className="min-w-0 max-w-3xl">
-                  <div className="mb-1.5 flex flex-wrap items-center gap-2 text-xs font-semibold text-[#F3D2AF] [overflow-wrap:anywhere]">
-                    <span>
-                      {isEn ? 'FIZ103 Physics I' : 'FIZ103 Fizik I'} · {bt(activeModule.tag, lang)} ·{' '}
-                      {bt(activeModule.chapterLabel, lang)} · {SERWAY_PDF_LABEL} ({activeModule.pageRange})
-                    </span>
-                    {activeModule.midtermScope === 'full' && (
-                      <span className="rounded bg-emerald-500/25 px-2 py-0.5 text-[11px] font-bold text-emerald-200">
-                        {isEn ? 'Midterm' : 'Vize'}
-                      </span>
-                    )}
-                    {activeModule.midtermScope === 'partial' && (
-                      <span className="rounded bg-[#A55704]/35 px-2 py-0.5 text-[11px] font-bold text-[#F3D2AF]">
-                        {isEn
-                          ? 'Midterm Cutoff · Potential Energy & Conservative Forces (7.6–7.8)'
-                          : 'Vize · Son Konu: Potansiyel Enerji & Korunumlu Kuvvetler (7.6–7.8)'}
-                      </span>
-                    )}
-                    {activeModule.midtermScope === 'after-midterm' && (
-                      <span className="rounded bg-slate-500/40 px-2 py-0.5 text-[11px] font-bold text-slate-200">
-                        Final
-                      </span>
-                    )}
-                  </div>
-                  <h1 className="text-balance text-2xl font-extrabold leading-tight [overflow-wrap:anywhere] sm:text-3xl">
-                    {bt(activeModule.title, lang)}
-                  </h1>
-                  <p className="mt-2 text-sm leading-relaxed text-[#F8EADC]/80">
-                    {bt(activeModule.desc, lang)}
-                  </p>
-                </div>
-
-                {activeModule.midtermScopeNote && (
-                  <div
-                    className={`mt-4 flex items-start gap-2.5 rounded-lg border px-3.5 py-2.5 text-xs leading-relaxed ${
-                      activeModule.midtermScope === 'partial'
-                        ? 'border-[#F3D2AF]/35 bg-[#A55704]/25 text-[#F8EADC]'
-                        : 'border-[#F3D2AF]/25 bg-white/10 text-[#F8EADC]/85'
-                    }`}
-                  >
-                    {activeModule.midtermScope === 'partial' ? (
-                      <Flag className="mt-0.5 h-4 w-4 shrink-0 text-[#F3D2AF]" />
-                    ) : (
-                      <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#F3D2AF]" />
-                    )}
-                    <span>{bt(activeModule.midtermScopeNote, lang)}</span>
-                  </div>
-                )}
-              </section>
-
-              <WeeklyProgressBar
-                unitTag={bt(activeModule.tag, lang)}
+              <UnitStudyView
+                hero={{
+                  numberLabel: bt(activeModule.tag, lang),
+                  title: bt(activeModule.title, lang),
+                  description: <MathText text={bt(activeModule.desc, lang)} />,
+                  source: `${bt(activeModule.chapterLabel, lang)} · ${SERWAY_PDF_LABEL} · ${activeModule.pageRange}`,
+                  badges: (
+                    <>
+                      {activeModule.midtermScope === 'full' && (
+                        <span className="rounded-full bg-mint px-3 py-1 text-[12px] font-medium text-ink">{isEn ? 'Midterm' : 'Vize'}</span>
+                      )}
+                      {activeModule.midtermScope === 'partial' && (
+                        <span className="rounded-full bg-mint px-3 py-1 text-[12px] font-medium text-ink">{isEn ? 'Midterm · last topic' : 'Vize · son konu'}</span>
+                      )}
+                      {activeModule.midtermScope === 'after-midterm' && (
+                        <span className="rounded-full border border-ink px-3 py-1 text-[12px] font-medium text-ink">Final</span>
+                      )}
+                    </>
+                  ),
+                  extra: activeModule.midtermScopeNote ? (
+                    <p className="mt-5 max-w-[62ch] rounded-2xl bg-paper-2 px-4 py-3 text-[14px] leading-relaxed text-ink/80">
+                      {bt(activeModule.midtermScopeNote, lang)}
+                    </p>
+                  ) : undefined,
+                }}
                 hapTotal={activeModule.hapBilgiler.length}
                 quizAnswered={Object.keys(quizAnswers[activeModule.id] || {}).length}
                 quizTotal={activeModule.quiz.length}
-                lang={lang}
-                activeSubTab={subTab}
-                onJumpSubTab={(t) => handleSetSubTab(t)}
-              />
-
-              <div className="no-print flex flex-wrap items-center justify-center gap-1.5 rounded-xl border border-[#09251C]/10 bg-white p-2">
-                {[
-                  { id: 'interactive' as FIZ103SubTab, label: bt(FIZ103_SUBTAB_LABELS.interactive, lang) },
-                  {
-                    id: 'hap' as FIZ103SubTab,
-                    label: `${bt(FIZ103_SUBTAB_LABELS.hap, lang)} (${activeModule.hapBilgiler.length})`,
-                  },
-                  {
-                    id: 'quiz' as FIZ103SubTab,
-                    label: `${bt(FIZ103_SUBTAB_LABELS.quiz, lang)} (${activeModule.quiz.length})`,
-                  },
-                  { id: 'a4' as FIZ103SubTab, label: bt(FIZ103_SUBTAB_LABELS.a4, lang) },
-                  {
-                    id: 'slides' as FIZ103SubTab,
-                    label: `Serway PDF (${activeModule.slides.length})`,
-                  },
-                ].map((tab) => (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    onClick={() => handleSetSubTab(tab.id)}
-                    className={`whitespace-nowrap rounded-lg px-3.5 py-2 text-xs font-bold transition-colors ${
-                      subTab === tab.id
-                        ? 'bg-[#09251C] text-[#F8EADC]'
-                        : 'text-slate-600 hover:bg-[#FAF6F0] hover:text-[#09251C]'
-                    }`}
-                  >
-                    {tab.label}
-                  </button>
-                ))}
-              </div>
+                activeStep={subTab}
+                onSelectStep={(id) => handleSetSubTab(id as FIZ103SubTab)}
+                steps={[
+                  { id: 'interactive', label: bt(FIZ103_SUBTAB_LABELS.interactive, lang), track: 'interactive' },
+                  { id: 'hap', label: bt(FIZ103_SUBTAB_LABELS.hap, lang), hint: `${activeModule.hapBilgiler.length}`, track: 'hap' },
+                  { id: 'quiz', label: bt(FIZ103_SUBTAB_LABELS.quiz, lang), hint: `${activeModule.quiz.length}`, track: 'quiz' },
+                  { id: 'a4', label: bt(FIZ103_SUBTAB_LABELS.a4, lang) },
+                  { id: 'slides', label: 'Serway PDF', hint: `${activeModule.slides.length}` },
+                ]}
+                aside={<SidebarTopicSearch activeCourse="fiz103" onSelectResult={handleSearchResult} />}
+              >
 
               {subTab === 'interactive' && (
                 <FIZ103InteractiveLabs
@@ -953,22 +586,17 @@ export const FIZ103Workspace: React.FC<FIZ103WorkspaceProps> = ({
                 />
               )}
 
-              <ModuleEdgeNav
-                currentTag={bt(activeModule.tag, lang)}
-                currentTitle={bt(activeModule.title, lang)}
-                prevLabel={prevModule ? bt(prevModule.tag, lang) : undefined}
-                onPrev={prevModule ? () => handleSelectModule(prevModule.id) : undefined}
-                nextLabel={nextModule ? bt(nextModule.tag, lang) : undefined}
-                nextSubLabel={
-                  nextModule?.midtermScope === 'after-midterm'
-                    ? '(Final)'
-                    : isEn
-                    ? '(Midterm)'
-                    : '(Vize)'
-                }
-                onNext={nextModule ? () => handleSelectModule(nextModule.id) : undefined}
+              </UnitStudyView>
+
+              <UnitPager
+                prev={prevModule ? { label: bt(prevModule.tag, lang), title: bt(prevModule.title, lang), onSelect: () => handleSelectModule(prevModule.id) } : null}
+                next={nextModule ? { label: bt(nextModule.tag, lang), title: bt(nextModule.title, lang), onSelect: () => handleSelectModule(nextModule.id) } : null}
               />
             </WeeklyProgressProvider>
+          )}
+
+          {topMode !== 'learn' && (
+            <SectionHeader kicker={isEn ? 'FIZ103 · Physics I (Mechanics)' : 'FIZ103 · Fizik I (Mekanik)'} title={topMode === 'slides' ? 'Serway PDF' : bt(FIZ103_TOP_MODE_LABELS[topMode], lang)} />
           )}
 
           {topMode === 'midterms' && (
@@ -1006,8 +634,7 @@ export const FIZ103Workspace: React.FC<FIZ103WorkspaceProps> = ({
               onBackToLearn={() => handleSetTopMode('learn')}
             />
           )}
-        </main>
-      </div>
+      </ShellMain>
 
       <FIZ103SlidePeekModal
         peek={peekSlide}

@@ -87,10 +87,10 @@ const LabF1Dimensions: React.FC<{ lang: Fiz103Lang }> = ({ lang }) => {
     Math.abs(dims.T - sc.lhsT) < 1e-6;
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-[#FAF6F0] p-4 sm:p-5 space-y-4">
+    <div className="rounded-xl border border-slate-200 bg-paper p-4 sm:p-5 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2 text-sm font-extrabold text-[#09251C]">
-          <Ruler className="h-4 w-4 text-[#A55704]" />
+        <div className="flex items-center gap-2 text-sm font-extrabold text-ink">
+          <Ruler className="h-4 w-4 text-accent" />
           {isEn
             ? 'Dimensional Analysis & Exponent Consistency Lab'
             : 'Boyut Analizi & Üs Tutarlılığı Laboratuvarı'}
@@ -123,8 +123,8 @@ const LabF1Dimensions: React.FC<{ lang: Fiz103Lang }> = ({ lang }) => {
             }}
             className={`rounded-lg border px-2.5 py-1.5 text-xs font-bold transition-colors ${
               idx === scenarioIdx
-                ? 'border-[#09251C] bg-[#09251C] text-[#F8EADC]'
-                : 'border-slate-200 bg-white text-[#09251C] hover:bg-slate-100'
+                ? 'border-ink bg-ink text-paper'
+                : 'border-slate-200 bg-white text-ink hover:bg-slate-100'
             }`}
           >
             {item.name}
@@ -138,7 +138,7 @@ const LabF1Dimensions: React.FC<{ lang: Fiz103Lang }> = ({ lang }) => {
             <span>
               {isEn ? 'Exponent n' : 'Üs n'} ({sc.baseA})
             </span>
-            <span className="font-mono text-[#09251C]">{nExp}</span>
+            <span className="font-mono text-ink">{nExp}</span>
           </div>
           <input
             type="range"
@@ -147,7 +147,7 @@ const LabF1Dimensions: React.FC<{ lang: Fiz103Lang }> = ({ lang }) => {
             step={0.5}
             value={nExp}
             onChange={(e) => setNExp(parseFloat(e.target.value))}
-            className="w-full accent-[#09251C]"
+            className="w-full accent-ink"
           />
         </div>
         <div className="rounded-lg border border-slate-200 bg-white p-3">
@@ -155,7 +155,7 @@ const LabF1Dimensions: React.FC<{ lang: Fiz103Lang }> = ({ lang }) => {
             <span>
               {isEn ? 'Exponent m' : 'Üs m'} ({sc.baseB})
             </span>
-            <span className="font-mono text-[#09251C]">{mExp}</span>
+            <span className="font-mono text-ink">{mExp}</span>
           </div>
           <input
             type="range"
@@ -164,7 +164,7 @@ const LabF1Dimensions: React.FC<{ lang: Fiz103Lang }> = ({ lang }) => {
             step={0.5}
             value={mExp}
             onChange={(e) => setMExp(parseFloat(e.target.value))}
-            className="w-full accent-[#A55704]"
+            className="w-full accent-accent"
           />
         </div>
       </div>
@@ -172,11 +172,11 @@ const LabF1Dimensions: React.FC<{ lang: Fiz103Lang }> = ({ lang }) => {
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         <div className="rounded-lg border border-slate-200 bg-white p-3 text-xs">
           <div className="font-bold text-slate-500">{isEn ? 'Target LHS Dimension' : 'Hedef Sol Taraf Boyutu'}</div>
-          <div className="mt-1 font-mono text-base font-extrabold text-[#09251C]">{sc.lhsDim}</div>
+          <div className="mt-1 font-mono text-base font-extrabold text-ink">{sc.lhsDim}</div>
         </div>
         <div className="rounded-lg border border-slate-200 bg-white p-3 text-xs">
           <div className="font-bold text-slate-500">{isEn ? 'Computed RHS Dimension' : 'Hesaplanan Sağ Boyut'}</div>
-          <div className="mt-1 font-mono text-base font-extrabold text-[#A55704]">
+          <div className="mt-1 font-mono text-base font-extrabold text-accent">
             L^{dims.L} · T^{dims.T}
           </div>
         </div>
@@ -223,13 +223,13 @@ const LabF2Kinematics: React.FC<{ lang: Fiz103Lang }> = ({ lang }) => {
   const cursorY = h / 2 - (clampedVNow / 55) * (h / 2 - padY);
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-[#FAF6F0] p-4 sm:p-5 space-y-4">
+    <div className="rounded-xl border border-slate-200 bg-paper p-4 sm:p-5 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2 text-sm font-extrabold text-[#09251C]">
-          <Activity className="h-4 w-4 text-[#A55704]" />
+        <div className="flex items-center gap-2 text-sm font-extrabold text-ink">
+          <Activity className="h-4 w-4 text-accent" />
           {isEn ? '1D Constant-Acceleration Simulator' : '1B Sabit İvmeli Hareket & v(t) Simülatörü'}
         </div>
-        <span className="rounded bg-[#09251C] px-2.5 py-0.5 font-mono text-xs font-bold text-[#F8EADC]">
+        <span className="rounded bg-ink px-2.5 py-0.5 font-mono text-xs font-bold text-paper">
           v₀ = {v0} m/s · a = {acc} m/s²
         </span>
       </div>
@@ -243,7 +243,7 @@ const LabF2Kinematics: React.FC<{ lang: Fiz103Lang }> = ({ lang }) => {
           <div key={c.label} className="rounded-lg border border-slate-200 bg-white p-3">
             <div className="mb-1 flex items-center justify-between text-xs font-bold text-slate-600">
               <span>{c.label}</span>
-              <span className="font-mono text-[#09251C]">{c.val}</span>
+              <span className="font-mono text-ink">{c.val}</span>
             </div>
             <input
               type="range"
@@ -252,7 +252,7 @@ const LabF2Kinematics: React.FC<{ lang: Fiz103Lang }> = ({ lang }) => {
               step={c.step}
               value={c.val}
               onChange={(e) => c.set(parseFloat(e.target.value))}
-              className="w-full accent-[#09251C]"
+              className="w-full accent-ink"
             />
           </div>
         ))}
@@ -262,11 +262,11 @@ const LabF2Kinematics: React.FC<{ lang: Fiz103Lang }> = ({ lang }) => {
         <div className="rounded-xl border border-slate-200 bg-white p-3 lg:col-span-6">
           <svg viewBox={`0 0 ${w} ${h}`} className="w-full h-36">
             <line x1={padX} y1={h / 2} x2={w - 10} y2={h / 2} stroke="#94a3b8" strokeDasharray="3 3" />
-            <line x1={padX} y1={10} x2={padX} y2={h - 10} stroke="#09251C" strokeWidth="1.5" />
-            <polyline fill="none" stroke="#A55704" strokeWidth="2.5" points={vPoints} />
-            <line x1={cursorX} y1={h / 2} x2={cursorX} y2={cursorY} stroke="#09251C" strokeDasharray="2 2" />
-            <circle cx={cursorX} cy={cursorY} r="4.5" fill="#09251C" />
-            <text x={padX + 4} y={16} fontSize="10" fill="#09251C" fontWeight="bold">
+            <line x1={padX} y1={10} x2={padX} y2={h - 10} stroke="#14183A" strokeWidth="1.5" />
+            <polyline fill="none" stroke="#2340D3" strokeWidth="2.5" points={vPoints} />
+            <line x1={cursorX} y1={h / 2} x2={cursorX} y2={cursorY} stroke="#14183A" strokeDasharray="2 2" />
+            <circle cx={cursorX} cy={cursorY} r="4.5" fill="#14183A" />
+            <text x={padX + 4} y={16} fontSize="10" fill="#14183A" fontWeight="bold">
               v(t) [m/s]
             </text>
             <text x={w - 28} y={h / 2 - 4} fontSize="9" fill="#64748b">
@@ -278,13 +278,13 @@ const LabF2Kinematics: React.FC<{ lang: Fiz103Lang }> = ({ lang }) => {
         <div className="grid grid-cols-2 gap-2.5 lg:col-span-6">
           <div className="rounded-lg border border-slate-200 bg-white p-3 text-xs">
             <div className="font-bold text-slate-500">{isEn ? 'Displacement Δx(t)' : 'Yer Değiştirme Δx(t)'}</div>
-            <div className="mt-1 font-mono text-base font-extrabold text-[#09251C]">
+            <div className="mt-1 font-mono text-base font-extrabold text-ink">
               {xAtT.toFixed(1)} m
             </div>
           </div>
           <div className="rounded-lg border border-slate-200 bg-white p-3 text-xs">
             <div className="font-bold text-slate-500">{isEn ? 'Velocity v(t)' : 'Anlık Hız v(t)'}</div>
-            <div className="mt-1 font-mono text-base font-extrabold text-[#A55704]">
+            <div className="mt-1 font-mono text-base font-extrabold text-accent">
               {vAtT.toFixed(1)} m/s
             </div>
           </div>
@@ -338,13 +338,13 @@ const LabF3Vectors: React.FC<{ lang: Fiz103Lang }> = ({ lang }) => {
   const sc = 8.5;
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-[#FAF6F0] p-4 sm:p-5 space-y-4">
+    <div className="rounded-xl border border-slate-200 bg-paper p-4 sm:p-5 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2 text-sm font-extrabold text-[#09251C]">
-          <MoveDiagonal className="h-4 w-4 text-[#A55704]" />
+        <div className="flex items-center gap-2 text-sm font-extrabold text-ink">
+          <MoveDiagonal className="h-4 w-4 text-accent" />
           {isEn ? '2D Vector Resultant, Quadrant & Dot/Cross Lab' : '2B Vektör Bileşkesi, Bölge & Çarpım Laboratuvarı'}
         </div>
-        <span className="rounded bg-[#09251C] px-2.5 py-0.5 font-mono text-xs font-bold text-[#F8EADC]">
+        <span className="rounded bg-ink px-2.5 py-0.5 font-mono text-xs font-bold text-paper">
           |R| = {magR.toFixed(2)} ∠ {angR.toFixed(1)}°
         </span>
       </div>
@@ -359,7 +359,7 @@ const LabF3Vectors: React.FC<{ lang: Fiz103Lang }> = ({ lang }) => {
           <div key={ctrl.label} className="rounded-lg border border-slate-200 bg-white p-2.5">
             <div className="mb-1 flex items-center justify-between text-xs font-bold text-slate-600">
               <span>{ctrl.label}</span>
-              <span className="font-mono text-[#09251C]">{ctrl.val}</span>
+              <span className="font-mono text-ink">{ctrl.val}</span>
             </div>
             <input
               type="range"
@@ -368,7 +368,7 @@ const LabF3Vectors: React.FC<{ lang: Fiz103Lang }> = ({ lang }) => {
               step={ctrl.step}
               value={ctrl.val}
               onChange={(e) => ctrl.set(parseFloat(e.target.value))}
-              className="w-full accent-[#09251C]"
+              className="w-full accent-ink"
             />
           </div>
         ))}
@@ -385,10 +385,10 @@ const LabF3Vectors: React.FC<{ lang: Fiz103Lang }> = ({ lang }) => {
               y1={cy}
               x2={cx + ax * sc}
               y2={cy - ay * sc}
-              stroke="#09251C"
+              stroke="#14183A"
               strokeWidth="2.5"
             />
-            <circle cx={cx + ax * sc} cy={cy - ay * sc} r="3.5" fill="#09251C" />
+            <circle cx={cx + ax * sc} cy={cy - ay * sc} r="3.5" fill="#14183A" />
             {/* Vector B */}
             <line
               x1={cx}
@@ -414,17 +414,17 @@ const LabF3Vectors: React.FC<{ lang: Fiz103Lang }> = ({ lang }) => {
               y1={cy}
               x2={cx + rx * sc}
               y2={cy - ry * sc}
-              stroke="#A55704"
+              stroke="#2340D3"
               strokeWidth="3"
             />
-            <circle cx={cx + rx * sc} cy={cy - ry * sc} r="4.5" fill="#A55704" />
-            <text x={cx + ax * sc + 4} y={cy - ay * sc} fontSize="11" fontWeight="bold" fill="#09251C">
+            <circle cx={cx + rx * sc} cy={cy - ry * sc} r="4.5" fill="#2340D3" />
+            <text x={cx + ax * sc + 4} y={cy - ay * sc} fontSize="11" fontWeight="bold" fill="#14183A">
               A
             </text>
             <text x={cx + bx * sc + 4} y={cy - by * sc} fontSize="11" fontWeight="bold" fill="#0284c7">
               B
             </text>
-            <text x={cx + rx * sc + 5} y={cy - ry * sc} fontSize="11" fontWeight="bold" fill="#A55704">
+            <text x={cx + rx * sc + 5} y={cy - ry * sc} fontSize="11" fontWeight="bold" fill="#2340D3">
               R=A+B
             </text>
           </svg>
@@ -433,13 +433,13 @@ const LabF3Vectors: React.FC<{ lang: Fiz103Lang }> = ({ lang }) => {
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:col-span-7 text-xs">
           <div className="rounded-lg border border-slate-200 bg-white p-3">
             <div className="font-bold text-slate-500">A + B {isEn ? 'Components' : 'Bileşenleri'}</div>
-            <div className="mt-1 font-mono text-sm font-extrabold text-[#09251C]">
+            <div className="mt-1 font-mono text-sm font-extrabold text-ink">
               ({rx.toFixed(2)})î + ({ry.toFixed(2)})ĵ
             </div>
           </div>
           <div className="rounded-lg border border-slate-200 bg-white p-3">
             <div className="font-bold text-slate-500">{isEn ? 'Quadrant Check' : 'Bölge Kontrolü'}</div>
-            <div className="mt-1 font-bold text-[#A55704]">
+            <div className="mt-1 font-bold text-accent">
               {rx < 0
                 ? isEn
                   ? 'R_x < 0 → Add 180° to atan(y/x)!'
@@ -451,7 +451,7 @@ const LabF3Vectors: React.FC<{ lang: Fiz103Lang }> = ({ lang }) => {
           </div>
           <div className="rounded-lg border border-slate-200 bg-white p-3">
             <div className="font-bold text-slate-500">{isEn ? 'Dot Product A·B' : 'Skaler Çarpım A·B'}</div>
-            <div className="mt-1 font-mono text-sm font-extrabold text-[#09251C]">{dot.toFixed(2)}</div>
+            <div className="mt-1 font-mono text-sm font-extrabold text-ink">{dot.toFixed(2)}</div>
           </div>
           <div className="rounded-lg border border-slate-200 bg-white p-3">
             <div className="font-bold text-slate-500">{isEn ? 'Cross (A×B)_z' : 'Vektörel Çarpım (A×B)_z'}</div>
@@ -501,13 +501,13 @@ const LabF4Projectile: React.FC<{ lang: Fiz103Lang }> = ({ lang }) => {
   }).join(' ');
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-[#FAF6F0] p-4 sm:p-5 space-y-4">
+    <div className="rounded-xl border border-slate-200 bg-paper p-4 sm:p-5 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2 text-sm font-extrabold text-[#09251C]">
-          <Compass className="h-4 w-4 text-[#A55704]" />
+        <div className="flex items-center gap-2 text-sm font-extrabold text-ink">
+          <Compass className="h-4 w-4 text-accent" />
           {isEn ? 'Projectile & Cliff-Launch Trajectory Lab' : 'Eğik Atış & Yükseklik Farkı Yörünge Laboratuvarı'}
         </div>
-        <span className="rounded bg-[#09251C] px-2.5 py-0.5 font-mono text-xs font-bold text-[#F8EADC]">
+        <span className="rounded bg-ink px-2.5 py-0.5 font-mono text-xs font-bold text-paper">
           R = {range.toFixed(1)} m · H_max = {hMax.toFixed(1)} m
         </span>
       </div>
@@ -521,7 +521,7 @@ const LabF4Projectile: React.FC<{ lang: Fiz103Lang }> = ({ lang }) => {
           <div key={ctrl.label} className="rounded-lg border border-slate-200 bg-white p-3">
             <div className="mb-1 flex items-center justify-between text-xs font-bold text-slate-600">
               <span>{ctrl.label}</span>
-              <span className="font-mono text-[#09251C]">{ctrl.val}</span>
+              <span className="font-mono text-ink">{ctrl.val}</span>
             </div>
             <input
               type="range"
@@ -530,7 +530,7 @@ const LabF4Projectile: React.FC<{ lang: Fiz103Lang }> = ({ lang }) => {
               step={ctrl.step}
               value={ctrl.val}
               onChange={(e) => cSet(ctrl.set, e.target.value)}
-              className="w-full accent-[#09251C]"
+              className="w-full accent-ink"
             />
           </div>
         ))}
@@ -538,7 +538,7 @@ const LabF4Projectile: React.FC<{ lang: Fiz103Lang }> = ({ lang }) => {
 
       <div className="rounded-xl border border-slate-200 bg-white p-3">
         <svg viewBox={`0 0 ${w} ${h}`} className="w-full h-40">
-          <line x1={padL} y1={h - padB} x2={w - 10} y2={h - padB} stroke="#09251C" strokeWidth="1.5" />
+          <line x1={padL} y1={h - padB} x2={w - 10} y2={h - padB} stroke="#14183A" strokeWidth="1.5" />
           <line x1={padL} y1={10} x2={padL} y2={h - padB} stroke="#94a3b8" strokeDasharray="3 3" />
           {y0 > 0 && (
             <rect
@@ -549,10 +549,10 @@ const LabF4Projectile: React.FC<{ lang: Fiz103Lang }> = ({ lang }) => {
               fill="#cbd5e1"
             />
           )}
-          <polyline fill="none" stroke="#A55704" strokeWidth="2.5" points={pathPts} />
-          <circle cx={toSvgX(vx * tApex)} cy={toSvgY(hMax)} r="4" fill="#09251C" />
+          <polyline fill="none" stroke="#2340D3" strokeWidth="2.5" points={pathPts} />
+          <circle cx={toSvgX(vx * tApex)} cy={toSvgY(hMax)} r="4" fill="#14183A" />
           <circle cx={toSvgX(range)} cy={toSvgY(0)} r="4" fill="#dc2626" />
-          <text x={toSvgX(vx * tApex) + 5} y={toSvgY(hMax) - 2} fontSize="9.5" fontWeight="bold" fill="#09251C">
+          <text x={toSvgX(vx * tApex) + 5} y={toSvgY(hMax) - 2} fontSize="9.5" fontWeight="bold" fill="#14183A">
             Peak ({hMax.toFixed(1)}m)
           </text>
           <text x={Math.min(w - 65, toSvgX(range) - 20)} y={h - 7} fontSize="9.5" fontWeight="bold" fill="#dc2626">
@@ -564,15 +564,15 @@ const LabF4Projectile: React.FC<{ lang: Fiz103Lang }> = ({ lang }) => {
       <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 text-xs">
         <div className="rounded-lg border border-slate-200 bg-white p-2.5">
           <div className="font-bold text-slate-500">v_x ({isEn ? 'constant' : 'sabit'})</div>
-          <div className="mt-0.5 font-mono text-sm font-extrabold text-[#09251C]">{vx.toFixed(2)} m/s</div>
+          <div className="mt-0.5 font-mono text-sm font-extrabold text-ink">{vx.toFixed(2)} m/s</div>
         </div>
         <div className="rounded-lg border border-slate-200 bg-white p-2.5">
           <div className="font-bold text-slate-500">{isEn ? 'Flight Time' : 'Uçuş Süresi'}</div>
-          <div className="mt-0.5 font-mono text-sm font-extrabold text-[#09251C]">{tFlight.toFixed(2)} s</div>
+          <div className="mt-0.5 font-mono text-sm font-extrabold text-ink">{tFlight.toFixed(2)} s</div>
         </div>
         <div className="rounded-lg border border-slate-200 bg-white p-2.5">
           <div className="font-bold text-slate-500">{isEn ? 'Apex Time' : 'Çıkış Süresi'}</div>
-          <div className="mt-0.5 font-mono text-sm font-extrabold text-[#A55704]">{tApex.toFixed(2)} s</div>
+          <div className="mt-0.5 font-mono text-sm font-extrabold text-accent">{tApex.toFixed(2)} s</div>
         </div>
         <div className="rounded-lg border border-slate-200 bg-white p-2.5">
           <div className="font-bold text-slate-500">{isEn ? 'Range Formula?' : 'Menzil Formülü?'}</div>
@@ -636,15 +636,15 @@ const LabF5NewtonIncline: React.FC<{ lang: Fiz103Lang }> = ({ lang }) => {
   }
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-[#FAF6F0] p-4 sm:p-5 space-y-4">
+    <div className="rounded-xl border border-slate-200 bg-paper p-4 sm:p-5 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2 text-sm font-extrabold text-[#09251C]">
-          <Sliders className="h-4 w-4 text-[#A55704]" />
+        <div className="flex items-center gap-2 text-sm font-extrabold text-ink">
+          <Sliders className="h-4 w-4 text-accent" />
           {isEn
             ? 'Incline + Horizontal Push + Friction FBD Lab'
             : 'Eğik Düzlem + Yatay İtme + Sürtünme FBD Laboratuvarı'}
         </div>
-        <span className="rounded bg-[#09251C] px-2.5 py-0.5 font-mono text-xs font-bold text-[#F8EADC]">
+        <span className="rounded bg-ink px-2.5 py-0.5 font-mono text-xs font-bold text-paper">
           n = {normal.toFixed(1)} N
         </span>
       </div>
@@ -660,7 +660,7 @@ const LabF5NewtonIncline: React.FC<{ lang: Fiz103Lang }> = ({ lang }) => {
           <div key={ctrl.label} className="rounded-lg border border-slate-200 bg-white p-2.5">
             <div className="mb-1 flex items-center justify-between text-[11px] font-bold text-slate-600">
               <span>{ctrl.label}</span>
-              <span className="font-mono text-[#09251C]">{ctrl.val}</span>
+              <span className="font-mono text-ink">{ctrl.val}</span>
             </div>
             <input
               type="range"
@@ -669,7 +669,7 @@ const LabF5NewtonIncline: React.FC<{ lang: Fiz103Lang }> = ({ lang }) => {
               step={ctrl.step}
               value={ctrl.val}
               onChange={(e) => cSet(ctrl.set, e.target.value)}
-              className="w-full accent-[#09251C]"
+              className="w-full accent-ink"
             />
           </div>
         ))}
@@ -678,17 +678,17 @@ const LabF5NewtonIncline: React.FC<{ lang: Fiz103Lang }> = ({ lang }) => {
       <div className="grid grid-cols-1 gap-3 lg:grid-cols-12 items-center">
         <div className="rounded-xl border border-slate-200 bg-white p-3 lg:col-span-5 flex justify-center">
           <svg viewBox="0 0 260 155" className="w-full max-w-[260px] h-40">
-            <polygon points="30,135 230,135 230,45" fill="#F5ECE0" stroke="#09251C" strokeWidth="1.5" />
+            <polygon points="30,135 230,135 230,45" fill="#F3F2EC" stroke="#14183A" strokeWidth="1.5" />
             <g transform="translate(132, 86) rotate(-24.2)">
-              <rect x="-18" y="-14" width="36" height="28" rx="3" fill="#09251C" />
+              <rect x="-18" y="-14" width="36" height="28" rx="3" fill="#14183A" />
               {/* Normal arrow */}
               <line x1="0" y1="-14" x2="0" y2="-46" stroke="#0284c7" strokeWidth="2.5" />
               <text x="5" y="-40" fontSize="10" fontWeight="bold" fill="#0284c7">
                 n
               </text>
               {/* Up-slope push arrow */}
-              <line x1="-18" y1="0" x2="40" y2="0" stroke="#A55704" strokeWidth="2" />
-              <text x="26" y="-5" fontSize="9" fontWeight="bold" fill="#A55704">
+              <line x1="-18" y1="0" x2="40" y2="0" stroke="#2340D3" strokeWidth="2" />
+              <text x="26" y="-5" fontSize="9" fontWeight="bold" fill="#2340D3">
                 Fcosθ
               </text>
             </g>
@@ -697,7 +697,7 @@ const LabF5NewtonIncline: React.FC<{ lang: Fiz103Lang }> = ({ lang }) => {
             <text x="137" y="124" fontSize="10" fontWeight="bold" fill="#dc2626">
               mg
             </text>
-            <text x="55" y="129" fontSize="10" fontWeight="bold" fill="#09251C">
+            <text x="55" y="129" fontSize="10" fontWeight="bold" fill="#14183A">
               θ={angle}°
             </text>
           </svg>
@@ -707,11 +707,11 @@ const LabF5NewtonIncline: React.FC<{ lang: Fiz103Lang }> = ({ lang }) => {
           <div className="grid grid-cols-2 gap-2.5">
             <div className="rounded-lg border border-slate-200 bg-white p-2.5">
               <div className="font-bold text-slate-500">n = mg cosθ + F sinθ</div>
-              <div className="mt-0.5 font-mono text-sm font-extrabold text-[#09251C]">{normal.toFixed(1)} N</div>
+              <div className="mt-0.5 font-mono text-sm font-extrabold text-ink">{normal.toFixed(1)} N</div>
             </div>
             <div className="rounded-lg border border-slate-200 bg-white p-2.5">
               <div className="font-bold text-slate-500">f_s,max · f_k</div>
-              <div className="mt-0.5 font-mono text-sm font-extrabold text-[#A55704]">
+              <div className="mt-0.5 font-mono text-sm font-extrabold text-accent">
                 {fsMax.toFixed(1)} N · {fkMag.toFixed(1)} N
               </div>
             </div>
@@ -744,13 +744,13 @@ const LabF6Circular: React.FC<{ lang: Fiz103Lang }> = ({ lang }) => {
   const coneTheta = (Math.atan((speed * speed) / (g * radius)) * 180) / Math.PI;
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-[#FAF6F0] p-4 sm:p-5 space-y-4">
+    <div className="rounded-xl border border-slate-200 bg-paper p-4 sm:p-5 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2 text-sm font-extrabold text-[#09251C]">
-          <Orbit className="h-4 w-4 text-[#A55704]" />
+        <div className="flex items-center gap-2 text-sm font-extrabold text-ink">
+          <Orbit className="h-4 w-4 text-accent" />
           {isEn ? 'Circular Dynamics Interactive Lab' : 'Dairesel Dinamik İnteraktif Laboratuvar'}
         </div>
-        <span className="rounded bg-[#09251C] px-2.5 py-0.5 font-mono text-xs font-bold text-[#F8EADC]">
+        <span className="rounded bg-ink px-2.5 py-0.5 font-mono text-xs font-bold text-paper">
           a_c = v²/r = {ac.toFixed(2)} m/s²
         </span>
       </div>
@@ -767,8 +767,8 @@ const LabF6Circular: React.FC<{ lang: Fiz103Lang }> = ({ lang }) => {
             onClick={() => setMode(tab.id)}
             className={`rounded-lg border px-3 py-1.5 text-xs font-bold transition-colors ${
               mode === tab.id
-                ? 'border-[#09251C] bg-[#09251C] text-[#F8EADC]'
-                : 'border-slate-200 bg-white text-[#09251C] hover:bg-slate-100'
+                ? 'border-ink bg-ink text-paper'
+                : 'border-slate-200 bg-white text-ink hover:bg-slate-100'
             }`}
           >
             {tab.label}
@@ -785,7 +785,7 @@ const LabF6Circular: React.FC<{ lang: Fiz103Lang }> = ({ lang }) => {
           <div key={ctrl.label} className="rounded-lg border border-slate-200 bg-white p-2.5">
             <div className="mb-1 flex items-center justify-between text-xs font-bold text-slate-600">
               <span>{ctrl.label}</span>
-              <span className="font-mono text-[#09251C]">{ctrl.val}</span>
+              <span className="font-mono text-ink">{ctrl.val}</span>
             </div>
             <input
               type="range"
@@ -794,7 +794,7 @@ const LabF6Circular: React.FC<{ lang: Fiz103Lang }> = ({ lang }) => {
               step={ctrl.step}
               value={ctrl.val}
               onChange={(e) => cSet(ctrl.set, e.target.value)}
-              className="w-full accent-[#09251C]"
+              className="w-full accent-ink"
             />
           </div>
         ))}
@@ -806,7 +806,7 @@ const LabF6Circular: React.FC<{ lang: Fiz103Lang }> = ({ lang }) => {
             <div className="font-bold text-slate-500">
               {isEn ? 'Ideal Frictionless Bank Angle θ' : 'Sürtünmesiz İdeal Viraj Açısı θ'}
             </div>
-            <div className="mt-1 font-mono text-lg font-extrabold text-[#A55704]">
+            <div className="mt-1 font-mono text-lg font-extrabold text-accent">
               {bankDeg.toFixed(1)}°
             </div>
             <div className="mt-1 text-slate-600">tanθ = v² / (gr) — {isEn ? 'mass independent!' : 'kütleden bağımsız!'}</div>
@@ -826,7 +826,7 @@ const LabF6Circular: React.FC<{ lang: Fiz103Lang }> = ({ lang }) => {
             <div className="font-bold text-slate-500">
               {isEn ? 'Normal Force at Hilltop (mg − mv²/r)' : 'Tepede Normal Kuvvet (mg − mv²/r)'}
             </div>
-            <div className={`mt-1 font-mono text-lg font-extrabold ${nHill <= 0 ? 'text-red-600' : 'text-[#09251C]'}`}>
+            <div className={`mt-1 font-mono text-lg font-extrabold ${nHill <= 0 ? 'text-red-600' : 'text-ink'}`}>
               {nHill <= 0
                 ? isEn
                   ? '0 N (AIRBORNE!)'
@@ -873,13 +873,13 @@ const LabF7WorkSpring: React.FC<{ lang: Fiz103Lang }> = ({ lang }) => {
   const uSpring = 0.5 * springK * springX * springX;
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-[#FAF6F0] p-4 sm:p-5 space-y-4">
+    <div className="rounded-xl border border-slate-200 bg-paper p-4 sm:p-5 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2 text-sm font-extrabold text-[#09251C]">
-          <Gauge className="h-4 w-4 text-[#A55704]" />
+        <div className="flex items-center gap-2 text-sm font-extrabold text-ink">
+          <Gauge className="h-4 w-4 text-accent" />
           {isEn ? 'Work, Spring Energy & Dot-Product Lab' : 'İş, Yay Potansiyel Enerjisi & Skaler Çarpım Labı'}
         </div>
-        <span className="rounded bg-[#09251C] px-2.5 py-0.5 font-mono text-xs font-bold text-[#F8EADC]">
+        <span className="rounded bg-ink px-2.5 py-0.5 font-mono text-xs font-bold text-paper">
           W_F = {wExt.toFixed(1)} J
         </span>
       </div>
@@ -895,7 +895,7 @@ const LabF7WorkSpring: React.FC<{ lang: Fiz103Lang }> = ({ lang }) => {
           <div key={ctrl.label} className="rounded-lg border border-slate-200 bg-white p-2.5">
             <div className="mb-1 flex items-center justify-between text-[11px] font-bold text-slate-600">
               <span>{ctrl.label}</span>
-              <span className="font-mono text-[#09251C]">{ctrl.val}</span>
+              <span className="font-mono text-ink">{ctrl.val}</span>
             </div>
             <input
               type="range"
@@ -904,7 +904,7 @@ const LabF7WorkSpring: React.FC<{ lang: Fiz103Lang }> = ({ lang }) => {
               step={ctrl.step}
               value={ctrl.val}
               onChange={(e) => cSet(ctrl.set, e.target.value)}
-              className="w-full accent-[#09251C]"
+              className="w-full accent-ink"
             />
           </div>
         ))}
@@ -941,7 +941,7 @@ const LabF7WorkSpring: React.FC<{ lang: Fiz103Lang }> = ({ lang }) => {
 
         <div className="rounded-lg border border-slate-200 bg-white p-3">
           <div className="font-bold text-slate-500">{isEn ? 'Stored Spring PE (U_s)' : 'Depolanan Yay Enerjisi (U_s)'}</div>
-          <div className="mt-1 font-mono text-lg font-extrabold text-[#A55704]">
+          <div className="mt-1 font-mono text-lg font-extrabold text-accent">
             +{uSpring.toFixed(2)} J
           </div>
           <div className="mt-0.5 text-slate-500">U_s = +½ k x²</div>
@@ -1002,9 +1002,9 @@ export const FIZ103InteractiveLabs: React.FC<FIZ103InteractiveLabsProps> = ({
           <button
             type="button"
             onClick={() => onPeekSlide(SERWAY_PDF_FILE, SERWAY_PDF_LABEL, s.n, module.id)}
-            className="inline-flex min-h-[36px] items-center gap-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs font-bold text-[#09251C] hover:bg-[#FAF6F0]"
+            className="inline-flex min-h-[36px] items-center gap-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs font-bold text-ink hover:bg-paper"
           >
-            <BookOpen className="h-3.5 w-3.5 text-[#A55704]" />
+            <BookOpen className="h-3.5 w-3.5 text-accent" />
             {isEn ? 'View PDF Page' : 'PDF Sayfasını Gör'}
           </button>
         ),
@@ -1026,12 +1026,12 @@ export const FIZ103InteractiveLabs: React.FC<FIZ103InteractiveLabsProps> = ({
             </ul>
 
             {s.keyFormula && (
-              <div className="rounded-xl border border-[#09251C] bg-[#09251C] p-3.5 text-[#F8EADC]">
-                <div className="mb-2 flex items-center gap-1.5 text-[11px] font-bold text-[#F3D2AF]">
+              <div className="rounded-xl border border-ink bg-ink p-3.5 text-paper">
+                <div className="mb-2 flex items-center gap-1.5 text-[11px] font-bold text-mint">
                   <Atom className="h-3.5 w-3.5" />
                   {isEn ? 'Critical Formula / Relation' : 'Kritik Formül / Özdeşlik'}
                 </div>
-                <WrappingFormulaList formula={s.keyFormula} className="text-[#F8EADC]" />
+                <WrappingFormulaList formula={s.keyFormula} className="text-paper" />
               </div>
             )}
           </div>
@@ -1059,7 +1059,7 @@ export const FIZ103InteractiveLabs: React.FC<FIZ103InteractiveLabsProps> = ({
   return (
     <div className="space-y-4">
       <div className="rounded-xl border border-slate-200 bg-white p-4 text-center sm:p-5">
-        <h2 className="text-base sm:text-lg font-extrabold text-[#09251C]">
+        <h2 className="text-base sm:text-lg font-extrabold text-ink">
           {bt(module.tag, lang)} · {isEn ? 'Interactive Physics Lab' : 'İnteraktif Konu Anlatımı'} ({module.pageRange})
         </h2>
         <p className="mt-1 text-xs sm:text-sm text-slate-600">

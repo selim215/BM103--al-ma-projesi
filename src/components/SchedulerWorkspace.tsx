@@ -41,6 +41,7 @@ import {
   Upload,
   User,
   X,
+  CalendarDays,
 } from 'lucide-react';
 import {
   DEFAULT_CENG_COURSES_DATA,
@@ -97,8 +98,6 @@ import { SehaFooter } from './SiteFooterAndScrollTop';
 import {
   GAZI_CAMPUS_PHOTO_FILE,
   GAZI_CAMPUS_PHOTO_URL,
-  GAZI_LOGO_FILE,
-  GAZI_LOGO_URL,
   handleR2ImageError,
 } from '../utils/pdfLoader';
 
@@ -143,7 +142,7 @@ const STORAGE_KEYS = {
 const COURSE_BLOCK_LIGHT = [
   'border-l-[#3F3F46] border-zinc-900/15 bg-white/75 backdrop-blur-md text-zinc-900 hover:border-zinc-900/35 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]',
   'border-l-[#0F766E] border-teal-700/20 bg-teal-50/75 backdrop-blur-md text-teal-950 hover:border-teal-600/45 shadow-[inset_0_1px_0_rgba(255,255,255,0.85)]',
-  'border-l-[#B45309] border-amber-700/25 bg-amber-50/80 backdrop-blur-md text-amber-950 hover:border-amber-600/50 shadow-[inset_0_1px_0_rgba(255,255,255,0.85)]',
+  'border-l-accent-dark border-amber-700/25 bg-amber-50/80 backdrop-blur-md text-amber-950 hover:border-amber-600/50 shadow-[inset_0_1px_0_rgba(255,255,255,0.85)]',
   'border-l-[#15803D] border-emerald-700/20 bg-emerald-50/75 backdrop-blur-md text-emerald-950 hover:border-emerald-600/45 shadow-[inset_0_1px_0_rgba(255,255,255,0.85)]',
   'border-l-[#9D174D] border-pink-700/20 bg-pink-50/75 backdrop-blur-md text-pink-950 hover:border-pink-600/45 shadow-[inset_0_1px_0_rgba(255,255,255,0.85)]',
   'border-l-[#6D28D9] border-violet-700/20 bg-violet-50/75 backdrop-blur-md text-violet-950 hover:border-violet-600/45 shadow-[inset_0_1px_0_rgba(255,255,255,0.85)]',
@@ -1670,11 +1669,11 @@ export const SchedulerWorkspace: React.FC<SchedulerWorkspaceProps> = ({
 
   const surfacePanel = darkMode
     ? 'border-white/[0.13] bg-[#1C1D22]/70 text-zinc-100 backdrop-blur-2xl backdrop-saturate-150 shadow-[0_14px_38px_-14px_rgba(0,0,0,0.75),inset_0_1px_0_rgba(255,255,255,0.14)]'
-    : 'border-[#09251C]/12 bg-white text-[#09251C] shadow-xs';
+    : 'border-ink/12 bg-white text-ink shadow-xs';
 
   const subtleSurface = darkMode
     ? 'border-white/[0.09] bg-white/[0.045] backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]'
-    : 'border-[#09251C]/10 bg-[#FAF6F0]';
+    : 'border-ink/10 bg-paper';
 
   const mutedText = darkMode ? 'text-zinc-400' : 'text-slate-600';
 
@@ -1732,7 +1731,7 @@ export const SchedulerWorkspace: React.FC<SchedulerWorkspaceProps> = ({
         } ${
           darkMode
             ? 'border-white/[0.12] bg-[#141519]/55 backdrop-blur-xl'
-            : 'border-[#09251C]/15 bg-white'
+            : 'border-ink/15 bg-white'
         }`}
       >
         <table
@@ -1747,7 +1746,7 @@ export const SchedulerWorkspace: React.FC<SchedulerWorkspaceProps> = ({
               className={
                 darkMode
                   ? 'border-b border-white/12 bg-zinc-900/80 text-zinc-200'
-                  : 'border-b-2 border-[#A55704] bg-[#09251C] text-[#F8EADC]'
+                  : 'border-b-4 border-mint bg-ink text-paper'
               }
             >
               <th
@@ -1786,7 +1785,7 @@ export const SchedulerWorkspace: React.FC<SchedulerWorkspaceProps> = ({
                 className={
                   darkMode
                     ? 'border-b border-white/[0.07] last:border-b-0'
-                    : 'border-b border-[#09251C]/[0.08] last:border-b-0'
+                    : 'border-b border-ink/[0.08] last:border-b-0'
                 }
               >
                 <td
@@ -1797,7 +1796,7 @@ export const SchedulerWorkspace: React.FC<SchedulerWorkspaceProps> = ({
                   } ${compactFullscreen ? 'py-1' : 'py-1.5 sm:py-2'} ${
                     darkMode
                       ? 'border-white/[0.09] bg-white/[0.03] text-zinc-400'
-                      : 'border-[#09251C]/[0.1] bg-[#F5ECE0] text-[#09251C]/75'
+                      : 'border-ink/[0.1] bg-paper-2 text-ink/75'
                   }`}
                 >
                   <span className={useFitLayout ? 'sm:hidden' : 'hidden'}>
@@ -1998,7 +1997,7 @@ export const SchedulerWorkspace: React.FC<SchedulerWorkspaceProps> = ({
       } ${
         darkMode
           ? 'bg-[#111216] text-zinc-100'
-          : 'bg-[#FAF6F0] text-[#09251C]'
+          : 'bg-paper text-ink'
       }`}
     >
       {/* Frosted Liquid Glass Ambient Backdrop (Dark Mode) */}
@@ -2034,7 +2033,7 @@ export const SchedulerWorkspace: React.FC<SchedulerWorkspaceProps> = ({
                 : 'border-amber-400 bg-amber-50 text-amber-950'
               : darkMode
               ? 'border-white/15 bg-[#1C1D22]/88 text-zinc-100'
-              : 'border-[#09251C]/15 bg-white text-[#09251C]'
+              : 'border-ink/15 bg-white text-ink'
           }`}
         >
           <Info className="h-4 w-4 shrink-0 text-amber-500" />
@@ -2054,8 +2053,8 @@ export const SchedulerWorkspace: React.FC<SchedulerWorkspaceProps> = ({
       <header
         className={`no-print relative z-30 shrink-0 border-b transition-colors ${
           darkMode
-            ? 'border-[#C86414]/45 bg-[#17181D]/78 text-zinc-100 backdrop-blur-2xl backdrop-saturate-150 shadow-[0_8px_28px_-12px_rgba(0,0,0,0.75),inset_0_-1px_0_rgba(255,255,255,0.08)]'
-            : 'border-b-2 border-[#A55704] bg-[#09251C] text-[#F8EADC]'
+            ? 'border-accent/45 bg-[#17181D]/78 text-zinc-100 backdrop-blur-2xl backdrop-saturate-150 shadow-[0_8px_28px_-12px_rgba(0,0,0,0.75),inset_0_-1px_0_rgba(255,255,255,0.08)]'
+            : 'border-b-4 border-mint bg-ink text-paper'
         }`}
       >
         <div
@@ -2077,7 +2076,7 @@ export const SchedulerWorkspace: React.FC<SchedulerWorkspaceProps> = ({
               type="button"
               onClick={onOpenCourseSelector}
               title="Ders seçimine geri dön"
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[#E58A3C]/75 bg-gradient-to-b from-[#C85E08] to-[#984204] px-2.5 py-1.5 text-[11px] font-extrabold text-[#FFF8F0] shadow-[0_6px_18px_-4px_rgba(165,87,4,0.55),inset_0_1px_0_rgba(255,255,255,0.28)] transition-all hover:from-[#D46A12] hover:to-[#A84A06] active:scale-[0.98] sm:px-3.5 sm:text-xs"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-accent-400/75 bg-gradient-to-b from-accent to-accent-dark px-2.5 py-1.5 text-[11px] font-extrabold text-paper shadow-[0_6px_18px_-4px_rgba(35, 64, 211,0.55),inset_0_1px_0_rgba(255,255,255,0.28)] transition-all hover:from-accent hover:to-accent-dark active:scale-[0.98] sm:px-3.5 sm:text-xs"
             >
               <ArrowLeft className="h-3.5 w-3.5 shrink-0" />
               <span className="hidden lg:inline">Derslere Dön</span>
@@ -2094,7 +2093,7 @@ export const SchedulerWorkspace: React.FC<SchedulerWorkspaceProps> = ({
                 className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-bold transition-colors ${
                   darkMode
                     ? 'border-white/15 bg-white/[0.08] text-zinc-200 hover:bg-white/[0.15]'
-                    : 'border-[#F3D2AF]/25 bg-[#0d3528] text-[#F8EADC] hover:border-[#F3D2AF]'
+                    : 'border-accent-100/25 bg-ink-3 text-paper hover:border-accent-100'
                 }`}
               >
                 <span>2026–2027 Güz · 1. Sınıf</span>
@@ -2107,7 +2106,7 @@ export const SchedulerWorkspace: React.FC<SchedulerWorkspaceProps> = ({
                   className={`absolute left-0 z-50 mt-2 w-80 rounded-2xl border p-2.5 shadow-2xl ${
                     darkMode
                       ? 'border-white/15 bg-[#1C1D22]/92 text-zinc-100 backdrop-blur-2xl'
-                      : 'border-[#09251C]/15 bg-white text-[#09251C]'
+                      : 'border-ink/15 bg-white text-ink'
                   }`}
                 >
                   <div className="px-2 py-1 text-[11px] font-bold tracking-wide uppercase opacity-60">
@@ -2118,7 +2117,7 @@ export const SchedulerWorkspace: React.FC<SchedulerWorkspaceProps> = ({
                     className={`flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-left text-xs font-bold ${
                       darkMode
                         ? 'bg-white/10 text-zinc-100'
-                        : 'bg-[#F5ECE0] text-[#09251C]'
+                        : 'bg-paper-2 text-ink'
                     }`}
                   >
                     <span>1. Sınıf Güz (30 AKTS · 7 Ders)</span>
@@ -2131,10 +2130,10 @@ export const SchedulerWorkspace: React.FC<SchedulerWorkspaceProps> = ({
                     className={`mt-2 flex w-full items-start gap-2.5 rounded-xl border p-2.5 text-left transition-colors ${
                       darkMode
                         ? 'border-white/10 bg-white/[0.05] hover:border-amber-400/60 hover:bg-white/[0.1]'
-                        : 'border-[#09251C]/12 bg-[#FAF6F0] hover:border-[#A55704]/60 hover:bg-[#F5ECE0]'
+                        : 'border-ink/12 bg-paper hover:border-accent/60 hover:bg-paper-2'
                     }`}
                   >
-                    <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#A55704]" />
+                    <Mail className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
                     <div className="min-w-0 flex-1">
                       <div className="text-xs font-extrabold leading-snug">
                         Farklı Bölüm / Sınıf Ekle
@@ -2144,7 +2143,7 @@ export const SchedulerWorkspace: React.FC<SchedulerWorkspaceProps> = ({
                       </p>
                       <span
                         className={`mt-1.5 inline-flex items-center gap-1 text-[11px] font-bold ${
-                          darkMode ? 'text-amber-400' : 'text-[#A55704]'
+                          darkMode ? 'text-amber-400' : 'text-accent'
                         }`}
                       >
                         <span>Mail sayfasını aç →</span>
@@ -2158,22 +2157,18 @@ export const SchedulerWorkspace: React.FC<SchedulerWorkspaceProps> = ({
 
           {/* Center Brand */}
           <div className="flex min-w-0 items-center gap-2 sm:gap-2.5">
-            <img
-              src={GAZI_LOGO_URL}
-              alt="Gazi Üniversitesi Logosu"
-              referrerPolicy="no-referrer"
-              onError={(e) => handleR2ImageError(e.currentTarget, GAZI_LOGO_FILE)}
-              className="h-8 w-8 shrink-0 rounded-full border border-white/15 bg-white/95 object-contain p-0.5 shadow-sm sm:h-10 sm:w-10"
-            />
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-mint text-ink sm:h-10 sm:w-10" aria-hidden="true">
+              <CalendarDays className="h-4 w-4 sm:h-5 sm:w-5" />
+            </span>
             <div className="min-w-0">
               <div
                 className={`truncate text-[9.5px] font-bold tracking-wider uppercase sm:text-[11px] ${
-                  darkMode ? 'text-amber-300' : 'text-[#F3D2AF]'
+                  darkMode ? 'text-amber-300' : 'text-mint'
                 }`}
               >
                 Gazi Üniversitesi · Bilgisayar Müh.
               </div>
-              <h1 className="font-nyt-headline truncate text-sm font-extrabold tracking-tight text-[#F8EADC] sm:text-xl">
+              <h1 className="font-nyt-headline truncate text-sm font-extrabold tracking-tight text-paper sm:text-xl">
                 Kendi Ders Programını Tasarla
               </h1>
             </div>
@@ -2187,12 +2182,12 @@ export const SchedulerWorkspace: React.FC<SchedulerWorkspaceProps> = ({
               className={`hidden lg:inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-bold transition-colors whitespace-nowrap ${
                 darkMode
                   ? 'border-sky-400/35 bg-sky-500/18 text-sky-100 hover:bg-sky-500/28'
-                  : 'border-[#F3D2AF]/25 bg-[#0d3528] text-[#F8EADC] hover:border-[#F3D2AF]'
+                  : 'border-accent-100/25 bg-ink-3 text-paper hover:border-accent-100'
               }`}
             >
               <Calendar
                 className={`h-3.5 w-3.5 ${
-                  darkMode ? 'text-sky-300' : 'text-[#F3D2AF]'
+                  darkMode ? 'text-sky-300' : 'text-mint'
                 }`}
               />
               <span>Ara Sınav &amp; Akademik Takvim</span>
@@ -2205,7 +2200,7 @@ export const SchedulerWorkspace: React.FC<SchedulerWorkspaceProps> = ({
               className={`hidden lg:inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-bold transition-colors ${
                 darkMode
                   ? 'border-amber-400/35 bg-amber-500/18 text-amber-100 hover:bg-amber-500/28'
-                  : 'border-[#F3D2AF]/25 bg-[#0d3528] text-[#F8EADC] hover:border-[#F3D2AF]'
+                  : 'border-accent-100/25 bg-ink-3 text-paper hover:border-accent-100'
               }`}
             >
               {darkMode ? (
@@ -2215,7 +2210,7 @@ export const SchedulerWorkspace: React.FC<SchedulerWorkspaceProps> = ({
                 </>
               ) : (
                 <>
-                  <Moon className="h-3.5 w-3.5 text-[#F3D2AF]" />
+                  <Moon className="h-3.5 w-3.5 text-mint" />
                   <span>Koyu</span>
                 </>
               )}
@@ -2240,7 +2235,7 @@ export const SchedulerWorkspace: React.FC<SchedulerWorkspaceProps> = ({
                   ? 'border-amber-400 bg-amber-400 text-zinc-950 shadow-sm'
                   : darkMode
                   ? 'border-emerald-400/35 bg-emerald-500/18 text-emerald-200 hover:bg-emerald-500/28'
-                  : 'border-[#F3D2AF]/25 bg-[#0d3528] text-[#F8EADC] hover:border-[#F3D2AF]'
+                  : 'border-accent-100/25 bg-ink-3 text-paper hover:border-accent-100'
               }`}
             >
               <span
@@ -2253,7 +2248,7 @@ export const SchedulerWorkspace: React.FC<SchedulerWorkspaceProps> = ({
                 ) : (
                   <Maximize2
                     className={`h-4 w-4 ${
-                      darkMode ? 'text-emerald-300' : 'text-[#F3D2AF]'
+                      darkMode ? 'text-emerald-300' : 'text-mint'
                     }`}
                   />
                 )}
@@ -2327,7 +2322,7 @@ export const SchedulerWorkspace: React.FC<SchedulerWorkspaceProps> = ({
                   className={`mt-5 inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-xs font-extrabold transition-colors ${
                     darkMode
                       ? 'bg-rose-500 text-white hover:bg-rose-400'
-                      : 'bg-[#09251C] text-[#F8EADC] hover:bg-[#103b2d]'
+                      : 'bg-ink text-paper hover:bg-ink-3'
                   }`}
                 >
                   <span>Tüm Filtreleri Sıfırla</span>
@@ -2359,7 +2354,7 @@ export const SchedulerWorkspace: React.FC<SchedulerWorkspaceProps> = ({
                     className={`no-print grid grid-cols-2 divide-y sm:grid-cols-4 sm:divide-x sm:divide-y-0 rounded-xl border ${
                       darkMode
                         ? 'divide-white/10 border-white/12 bg-white/[0.04]'
-                        : 'divide-[#09251C]/10 border-[#09251C]/12 bg-[#FAF6F0]'
+                        : 'divide-ink/10 border-ink/12 bg-paper'
                     }`}
                   >
                     <div className="p-2.5 sm:p-3.5">
@@ -2413,7 +2408,7 @@ export const SchedulerWorkspace: React.FC<SchedulerWorkspaceProps> = ({
                         className={`flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-lg border disabled:opacity-30 ${
                           darkMode
                             ? 'border-white/15 bg-white/[0.06] hover:border-white/35'
-                            : 'border-[#09251C]/15 bg-[#FAF6F0] text-[#09251C] hover:border-[#A55704]'
+                            : 'border-ink/15 bg-paper text-ink hover:border-accent'
                         }`}
                       >
                         <ChevronsLeft className="h-4 w-4" />
@@ -2428,7 +2423,7 @@ export const SchedulerWorkspace: React.FC<SchedulerWorkspaceProps> = ({
                         className={`flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-lg border disabled:opacity-30 ${
                           darkMode
                             ? 'border-white/15 bg-white/[0.06] hover:border-white/35'
-                            : 'border-[#09251C]/15 bg-[#FAF6F0] text-[#09251C] hover:border-[#A55704]'
+                            : 'border-ink/15 bg-paper text-ink hover:border-accent'
                         }`}
                       >
                         <ChevronLeft className="h-4 w-4" />
@@ -2446,7 +2441,7 @@ export const SchedulerWorkspace: React.FC<SchedulerWorkspaceProps> = ({
                           className={`h-8 sm:h-9 w-12 sm:w-14 rounded-lg border text-center font-mono text-xs font-extrabold tabular-nums outline-none ${
                             darkMode
                               ? 'border-white/15 bg-black/30 text-zinc-100 focus:border-amber-400'
-                              : 'border-[#09251C]/18 bg-white text-[#09251C] focus:border-[#09251C]'
+                              : 'border-ink/18 bg-white text-ink focus:border-ink'
                           }`}
                         />
                         <span className="font-mono text-xs opacity-65 tabular-nums">
@@ -2466,7 +2461,7 @@ export const SchedulerWorkspace: React.FC<SchedulerWorkspaceProps> = ({
                         className={`flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-lg border disabled:opacity-30 ${
                           darkMode
                             ? 'border-white/15 bg-white/[0.06] hover:border-white/35'
-                            : 'border-[#09251C]/15 bg-[#FAF6F0] text-[#09251C] hover:border-[#A55704]'
+                            : 'border-ink/15 bg-paper text-ink hover:border-accent'
                         }`}
                       >
                         <ChevronRight className="h-4 w-4" />
@@ -2481,7 +2476,7 @@ export const SchedulerWorkspace: React.FC<SchedulerWorkspaceProps> = ({
                         className={`flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-lg border disabled:opacity-30 ${
                           darkMode
                             ? 'border-white/15 bg-white/[0.06] hover:border-white/35'
-                            : 'border-[#09251C]/15 bg-[#FAF6F0] text-[#09251C] hover:border-[#A55704]'
+                            : 'border-ink/15 bg-paper text-ink hover:border-accent'
                         }`}
                       >
                         <ChevronsRight className="h-4 w-4" />
@@ -2549,10 +2544,10 @@ export const SchedulerWorkspace: React.FC<SchedulerWorkspaceProps> = ({
                         isCurrentSaved
                           ? darkMode
                             ? 'border-amber-400 bg-amber-500/25 text-amber-200'
-                            : 'border-[#A55704] bg-[#F8EADC] text-[#7C3F02]'
+                            : 'border-accent bg-accent-50 text-accent-deeper'
                           : darkMode
                           ? 'border-amber-400/35 bg-amber-500/12 text-amber-200 hover:border-amber-400 hover:bg-amber-500/22'
-                          : 'border-[#09251C]/15 bg-[#FAF6F0] text-[#09251C] hover:border-[#A55704]'
+                          : 'border-ink/15 bg-paper text-ink hover:border-accent'
                       }`}
                     >
                       <Bookmark
@@ -2576,7 +2571,7 @@ export const SchedulerWorkspace: React.FC<SchedulerWorkspaceProps> = ({
                         className={`inline-flex h-8 sm:h-9 items-center gap-1.5 rounded-lg px-2.5 sm:px-3.5 text-xs font-bold transition-colors ${
                           darkMode
                             ? 'bg-gradient-to-b from-emerald-500 to-emerald-600 text-white shadow-sm hover:from-emerald-400 hover:to-emerald-500'
-                            : 'bg-[#09251C] text-[#F8EADC] hover:bg-[#103b2d]'
+                            : 'bg-ink text-paper hover:bg-ink-3'
                         }`}
                       >
                         <Download className="h-3.5 w-3.5" />
@@ -2665,7 +2660,7 @@ export const SchedulerWorkspace: React.FC<SchedulerWorkspaceProps> = ({
                     <div className="flex min-w-[180px] flex-1 items-center gap-3">
                       <div
                         className={`h-2 flex-1 overflow-hidden rounded-full ${
-                          darkMode ? 'bg-white/10' : 'bg-[#09251C]/10'
+                          darkMode ? 'bg-white/10' : 'bg-ink/10'
                         }`}
                       >
                         <div
@@ -2673,7 +2668,7 @@ export const SchedulerWorkspace: React.FC<SchedulerWorkspaceProps> = ({
                             currentSchedule.score.compactnessClass === 'good'
                               ? darkMode
                                 ? 'bg-emerald-400'
-                                : 'bg-[#09251C]'
+                                : 'bg-ink'
                               : currentSchedule.score.compactnessClass === 'fair'
                               ? 'bg-amber-500'
                               : 'bg-red-600'
@@ -2700,7 +2695,7 @@ export const SchedulerWorkspace: React.FC<SchedulerWorkspaceProps> = ({
                           type="checkbox"
                           checked={fitToScreen}
                           onChange={() => setFitToScreen((v) => !v)}
-                          className="h-3.5 w-3.5 accent-[#B45309]"
+                          className="h-3.5 w-3.5 accent-accent-dark"
                         />
                         <span>Ekrana sığdır</span>
                       </label>
@@ -2710,7 +2705,7 @@ export const SchedulerWorkspace: React.FC<SchedulerWorkspaceProps> = ({
                           type="checkbox"
                           checked={showAllWeekdays}
                           onChange={() => setShowAllWeekdays((v) => !v)}
-                          className="h-3.5 w-3.5 accent-[#B45309]"
+                          className="h-3.5 w-3.5 accent-accent-dark"
                         />
                         <span>Boş gün sütunu</span>
                       </label>
@@ -2860,7 +2855,7 @@ export const SchedulerWorkspace: React.FC<SchedulerWorkspaceProps> = ({
                   className={`rounded-2xl border p-4 sm:p-5 xl:col-span-7 ${
                     darkMode
                       ? 'border-sky-400/25 bg-[#0D1E36]/75 text-sky-50 backdrop-blur-2xl backdrop-saturate-150 shadow-[0_14px_38px_-14px_rgba(0,0,0,0.75),inset_0_1px_0_rgba(125,211,252,0.14)]'
-                      : 'border-[#1E4F8A]/20 bg-white text-[#09251C] shadow-xs'
+                      : 'border-[#1E4F8A]/20 bg-white text-ink shadow-xs'
                   }`}
                 >
                   <div
@@ -2941,7 +2936,7 @@ export const SchedulerWorkspace: React.FC<SchedulerWorkspaceProps> = ({
                       <div className="flex items-center gap-2">
                         <span
                           aria-hidden="true"
-                          className="h-2.5 w-2.5 rotate-45 rounded-[2px] bg-[#A55704]"
+                          className="h-2.5 w-2.5 rotate-45 rounded-[2px] bg-accent"
                         />
                         <span className="text-sm font-extrabold">
                           Bu araç nasıldı?
@@ -2954,10 +2949,10 @@ export const SchedulerWorkspace: React.FC<SchedulerWorkspaceProps> = ({
                         className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-bold transition-colors ${
                           darkMode
                             ? 'border-amber-400/35 bg-amber-500/15 text-amber-200 hover:border-amber-400 hover:bg-amber-500/25'
-                            : 'border-[#09251C]/15 bg-[#FAF6F0] text-[#09251C] hover:border-[#A55704]'
+                            : 'border-ink/15 bg-paper text-ink hover:border-accent'
                         }`}
                       >
-                        <Mail className="h-3 w-3 text-[#A55704]" />
+                        <Mail className="h-3 w-3 text-accent" />
                         <span>Görüş &amp; Not Ekle</span>
                       </button>
                     </div>
@@ -2996,17 +2991,17 @@ export const SchedulerWorkspace: React.FC<SchedulerWorkspaceProps> = ({
                               active
                                 ? darkMode
                                   ? 'border-amber-400/70 bg-amber-500/25 text-amber-50 shadow-[inset_0_1px_0_rgba(255,255,255,0.22)]'
-                                  : 'border-[#09251C] bg-[#09251C] text-[#F8EADC]'
+                                  : 'border-ink bg-ink text-paper'
                                 : darkMode
                                 ? `border-white/10 bg-white/[0.05] text-zinc-300 ${
                                     lockedOut
                                       ? 'cursor-default opacity-60'
                                       : 'hover:border-white/25'
                                   }`
-                                : `border-[#09251C]/12 bg-[#FAF6F0] text-[#09251C] ${
+                                : `border-ink/12 bg-paper text-ink ${
                                     lockedOut
                                       ? 'cursor-default opacity-60'
-                                      : 'hover:border-[#09251C]/35 hover:bg-[#F5ECE0]'
+                                      : 'hover:border-ink/35 hover:bg-paper-2'
                                   }`
                             }`}
                           >
@@ -3015,7 +3010,7 @@ export const SchedulerWorkspace: React.FC<SchedulerWorkspaceProps> = ({
                                 active
                                   ? darkMode
                                     ? 'bg-amber-400/25 text-amber-200'
-                                    : 'bg-white/15 text-[#F3D2AF]'
+                                    : 'bg-white/15 text-mint'
                                   : darkMode
                                   ? 'bg-white/10'
                                   : 'bg-white shadow-2xs'
@@ -3057,7 +3052,7 @@ export const SchedulerWorkspace: React.FC<SchedulerWorkspaceProps> = ({
           className={`no-print fixed z-[65] w-[min(340px,calc(100vw-20px))] rounded-2xl border p-4 shadow-2xl ${
             darkMode
               ? 'border-white/15 bg-[#1C1D22]/88 text-zinc-100 backdrop-blur-2xl backdrop-saturate-150'
-              : 'border-[#09251C]/15 bg-white text-[#09251C]'
+              : 'border-ink/15 bg-white text-ink'
           }`}
         >
           <div className="flex items-start justify-between gap-2 border-b pb-2.5 border-current/10">
@@ -3166,7 +3161,7 @@ export const SchedulerWorkspace: React.FC<SchedulerWorkspaceProps> = ({
             className={`mt-3 flex w-full items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-xs font-extrabold transition-colors ${
               darkMode
                 ? 'bg-amber-500 text-zinc-950 hover:bg-amber-400'
-                : 'bg-[#09251C] text-[#F8EADC] hover:bg-[#103b2d]'
+                : 'bg-ink text-paper hover:bg-ink-3'
             }`}
           >
             <ArrowLeftRight className="h-3.5 w-3.5" />
@@ -3178,20 +3173,20 @@ export const SchedulerWorkspace: React.FC<SchedulerWorkspaceProps> = ({
       {/* Instant Email Composer Modal (Feedback & Curriculum Data + Device File Upload) */}
       {isFeedbackModalOpen && (
         <div
-          className="fixed inset-0 z-[80] flex items-center justify-center bg-zinc-950/65 p-3 backdrop-blur-sm sm:p-4"
+          className="sy-dialog-scrim fixed inset-0 z-[80] flex items-center justify-center bg-ink/40 p-3 backdrop-blur-md sm:p-4"
           onClick={() => !isSendingFeedback && setIsFeedbackModalOpen(false)}
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className={`max-h-[92dvh] w-full max-w-lg overflow-y-auto rounded-2xl border p-4 sm:p-5 shadow-2xl ${
+            className={`sy-dialog-panel max-h-[92dvh] w-full max-w-lg overflow-y-auto rounded-2xl border p-4 sm:p-5 shadow-2xl ${
               darkMode
                 ? 'border-white/15 bg-[#18191E]/92 text-zinc-100 backdrop-blur-2xl'
-                : 'border-[#09251C]/15 bg-[#FAF6F0] text-[#09251C]'
+                : 'border-ink/15 bg-paper text-ink'
             }`}
           >
             <div className="flex items-center justify-between border-b pb-3 border-current/10">
               <div className="flex items-center gap-2">
-                <Mail className="h-4 w-4 text-[#A55704]" />
+                <Mail className="h-4 w-4 text-accent" />
                 <h3 className="text-sm font-extrabold">
                   Görüş, Öneri ve Geri Bildirim
                 </h3>
@@ -3212,7 +3207,7 @@ export const SchedulerWorkspace: React.FC<SchedulerWorkspaceProps> = ({
               className={`mt-3 grid grid-cols-2 gap-1.5 rounded-lg border p-1 text-[11px] font-bold ${
                 darkMode
                   ? 'border-white/10 bg-black/25'
-                  : 'border-[#09251C]/15 bg-[#F5ECE0]'
+                  : 'border-ink/15 bg-paper-2'
               }`}
             >
               <button
@@ -3222,7 +3217,7 @@ export const SchedulerWorkspace: React.FC<SchedulerWorkspaceProps> = ({
                   mailComposerMode === 'curriculum'
                     ? darkMode
                       ? 'bg-sky-500 text-zinc-950'
-                      : 'bg-[#09251C] text-[#F8EADC]'
+                      : 'bg-ink text-paper'
                     : 'opacity-70 hover:opacity-100'
                 }`}
               >
@@ -3235,7 +3230,7 @@ export const SchedulerWorkspace: React.FC<SchedulerWorkspaceProps> = ({
                   mailComposerMode === 'feedback'
                     ? darkMode
                       ? 'bg-amber-500 text-zinc-950'
-                      : 'bg-[#09251C] text-[#F8EADC]'
+                      : 'bg-ink text-paper'
                     : 'opacity-70 hover:opacity-100'
                 }`}
               >
@@ -3258,7 +3253,7 @@ export const SchedulerWorkspace: React.FC<SchedulerWorkspaceProps> = ({
                 className={`mt-3 w-full rounded-lg border px-3 py-2 text-xs outline-none ${
                   darkMode
                     ? 'border-white/15 bg-black/25 text-zinc-100 placeholder:text-zinc-500 focus:border-amber-400'
-                    : 'border-[#09251C]/18 bg-white text-[#09251C] placeholder:text-slate-500 focus:border-[#09251C]'
+                    : 'border-ink/18 bg-white text-ink placeholder:text-slate-500 focus:border-ink'
                 }`}
               />
             )}
@@ -3273,7 +3268,7 @@ export const SchedulerWorkspace: React.FC<SchedulerWorkspaceProps> = ({
               className={`mt-2.5 w-full rounded-lg border px-3 py-2 text-xs outline-none ${
                 darkMode
                   ? 'border-white/15 bg-black/25 text-zinc-100 placeholder:text-zinc-500 focus:border-amber-400'
-                  : 'border-[#09251C]/18 bg-white text-[#09251C] placeholder:text-slate-500 focus:border-[#09251C]'
+                  : 'border-ink/18 bg-white text-ink placeholder:text-slate-500 focus:border-ink'
               }`}
             />
 
@@ -3291,10 +3286,10 @@ export const SchedulerWorkspace: React.FC<SchedulerWorkspaceProps> = ({
                       isSelected
                         ? darkMode
                           ? 'border-amber-400 bg-amber-500/25 text-amber-200'
-                          : 'border-[#09251C] bg-[#09251C] text-[#F8EADC]'
+                          : 'border-ink bg-ink text-paper'
                         : darkMode
                         ? 'border-white/15 bg-white/[0.06] text-zinc-300 hover:border-amber-400/50 hover:text-amber-200'
-                        : 'border-[#09251C]/18 bg-white text-[#09251C] hover:border-[#A55704]/60 hover:bg-[#F5ECE0]'
+                        : 'border-ink/18 bg-white text-ink hover:border-accent/60 hover:bg-paper-2'
                     }`}
                   >
                     {topic}
@@ -3311,7 +3306,7 @@ export const SchedulerWorkspace: React.FC<SchedulerWorkspaceProps> = ({
               className={`mt-2.5 w-full rounded-lg border p-3 text-xs outline-none ${
                 darkMode
                   ? 'border-white/15 bg-black/25 text-zinc-100 placeholder:text-zinc-500 focus:border-amber-400'
-                  : 'border-[#09251C]/18 bg-white text-[#09251C] placeholder:text-slate-500 focus:border-[#09251C]'
+                  : 'border-ink/18 bg-white text-ink placeholder:text-slate-500 focus:border-ink'
               }`}
             />
 
@@ -3355,14 +3350,14 @@ export const SchedulerWorkspace: React.FC<SchedulerWorkspaceProps> = ({
                       ? 'border-amber-400 bg-amber-500/15'
                       : darkMode
                       ? 'border-white/15 bg-white/[0.04] hover:border-amber-400/60'
-                      : 'border-[#09251C]/20 bg-white hover:border-[#A55704]'
+                      : 'border-ink/20 bg-white hover:border-accent'
                   }`}
                 >
                   <div
                     className={`flex h-9 w-9 items-center justify-center rounded-full ${
                       darkMode
                         ? 'bg-amber-500/15 text-amber-400'
-                        : 'bg-[#F8EADC] text-[#A55704]'
+                        : 'bg-accent-50 text-accent'
                     }`}
                   >
                     <Upload className="h-4 w-4" />
@@ -3383,11 +3378,11 @@ export const SchedulerWorkspace: React.FC<SchedulerWorkspaceProps> = ({
                         className={`flex items-center justify-between gap-2 rounded-lg border px-2.5 py-1.5 text-xs ${
                           darkMode
                             ? 'border-white/12 bg-white/[0.05] text-zinc-200'
-                            : 'border-[#09251C]/15 bg-white text-[#09251C]'
+                            : 'border-ink/15 bg-white text-ink'
                         }`}
                       >
                         <div className="flex min-w-0 items-center gap-2">
-                          <Paperclip className="h-3.5 w-3.5 shrink-0 text-[#A55704]" />
+                          <Paperclip className="h-3.5 w-3.5 shrink-0 text-accent" />
                           <span className="truncate font-semibold">
                             {file.name}
                           </span>
@@ -3423,7 +3418,7 @@ export const SchedulerWorkspace: React.FC<SchedulerWorkspaceProps> = ({
                 className={`rounded-lg border px-4 py-2 text-xs font-bold disabled:opacity-40 ${
                   darkMode
                     ? 'border-white/15 bg-white/10 text-zinc-300'
-                    : 'border-[#09251C]/20 bg-white text-[#09251C] hover:bg-[#F5ECE0]'
+                    : 'border-ink/20 bg-white text-ink hover:bg-paper-2'
                 }`}
               >
                 Kapat
@@ -3444,7 +3439,7 @@ export const SchedulerWorkspace: React.FC<SchedulerWorkspaceProps> = ({
                 className={`inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-xs font-extrabold disabled:opacity-40 ${
                   darkMode
                     ? 'bg-emerald-500 text-zinc-950 hover:bg-emerald-400'
-                    : 'bg-[#09251C] text-[#F8EADC] hover:bg-[#103b2d]'
+                    : 'bg-ink text-paper hover:bg-ink-3'
                 }`}
               >
                 {isSendingFeedback ? (
