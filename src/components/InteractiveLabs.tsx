@@ -17,7 +17,7 @@ const SlideRefButton: React.FC<{
   <button
     type="button"
     onClick={() => onPeekSlide(weekId, slideNum)}
-    className="inline-flex items-center gap-1.5 rounded-md border border-slate-200 bg-[#FAF6F0] px-2.5 py-1 text-xs font-semibold text-[#09251C] transition-colors hover:bg-[#09251C] hover:text-[#F8EADC] whitespace-nowrap shrink-0"
+    className="inline-flex items-center gap-1.5 rounded-md border border-slate-200 bg-paper px-2.5 py-1 text-xs font-semibold text-ink transition-colors hover:bg-ink hover:text-paper whitespace-nowrap shrink-0"
   >
     <BookOpen className="h-3.5 w-3.5" />
     PDF Sayfa {slideNum}
@@ -80,16 +80,16 @@ const LabW0: React.FC<{
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           <div className="space-y-3 text-sm text-slate-700">
             <div>
-              <div className="font-bold text-[#09251C]">Ders Sorumlusu</div>
+              <div className="font-bold text-ink">Ders Sorumlusu</div>
               <div>Doç. Dr. Feyza YILDIRIM OKAY · <code>feyzaokay@gazi.edu.tr</code> · Oda: 137</div>
             </div>
             <div>
-              <div className="font-bold text-[#09251C]">Dersin Asistanı</div>
+              <div className="font-bold text-ink">Dersin Asistanı</div>
               <div>Arş. Gör. Zeynep Sözen · <code>zeynepsozen@gazi.edu.tr</code> · Oda: Z-26</div>
             </div>
             <div>
-              <div className="font-bold text-[#09251C]">Ders Araçları Sınıf Kodu</div>
-              <code className="inline-block rounded bg-[#F8EADC] px-2.5 py-1 text-sm font-bold text-[#A55704]">
+              <div className="font-bold text-ink">Ders Araçları Sınıf Kodu</div>
+              <code className="inline-block rounded bg-accent-50 px-2.5 py-1 text-sm font-bold text-accent">
                 xkfuqz5g
               </code>
             </div>
@@ -98,7 +98,7 @@ const LabW0: React.FC<{
           <div className="overflow-x-auto">
             <table className="w-full border-collapse text-sm">
               <thead>
-                <tr className="bg-[#09251C] text-white">
+                <tr className="bg-ink text-white">
                   <th className="border border-slate-300 px-3 py-2 text-left">Ölçüt</th>
                   <th className="border border-slate-300 px-3 py-2 text-left">Pay / Şart</th>
                 </tr>
@@ -151,10 +151,10 @@ const LabW0: React.FC<{
                 key={idx}
                 type="button"
                 onClick={() => onJumpToWeek(item.targetWeek!)}
-                className="flex min-w-0 items-center justify-between rounded-lg border border-slate-200 bg-[#FAF6F0] px-3.5 py-2.5 text-left text-xs font-semibold text-[#09251C] transition-colors hover:border-[#09251C] hover:bg-white"
+                className="flex min-w-0 items-center justify-between rounded-lg border border-slate-200 bg-paper px-3.5 py-2.5 text-left text-xs font-semibold text-ink transition-colors hover:border-ink hover:bg-white"
               >
                 <span className="min-w-0">{idx + 1}. {item.title}</span>
-                <span className="ml-2 shrink-0 text-[11px] font-bold text-[#A55704]">{item.tag} →</span>
+                <span className="ml-2 shrink-0 text-[11px] font-bold text-accent">{item.tag} →</span>
               </button>
             ) : (
               <div
@@ -260,7 +260,7 @@ const LabW1: React.FC<{ onPeekSlide: (w: string, s: number) => void }> = ({ onPe
           headerRight: <SlideRefButton weekId="w2" slideNum={g.slide} onPeekSlide={onPeekSlide} />,
           content: (
             <div>
-        <div className="mb-4 flex flex-wrap justify-center gap-1.5 rounded-lg bg-[#F5ECE0] p-1.5">
+        <div className="mb-4 flex flex-wrap justify-center gap-1.5 rounded-lg bg-paper-2 p-1.5">
           {[
             { id: '0', label: 'Bilgisayar Öncesi' },
             { id: '1', label: '1. Kuşak (Vakum Tüp)' },
@@ -275,7 +275,7 @@ const LabW1: React.FC<{ onPeekSlide: (w: string, s: number) => void }> = ({ onPe
               onClick={() => setGenFilter(tab.id as '0' | '1' | '2' | '3' | '4' | '5')}
               className={`rounded-md px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap ${
                 genFilter === tab.id
-                  ? 'bg-white text-[#09251C] shadow-sm'
+                  ? 'bg-white text-ink shadow-sm'
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
@@ -285,7 +285,7 @@ const LabW1: React.FC<{ onPeekSlide: (w: string, s: number) => void }> = ({ onPe
         </div>
 
         <div className="rounded-xl border border-slate-200 bg-slate-50 p-5">
-          <h3 className="text-base font-bold text-[#09251C]">{g.title}</h3>
+          <h3 className="text-base font-bold text-ink">{g.title}</h3>
           <ul className="mt-2.5 list-disc space-y-1.5 pl-5 text-sm text-slate-700">
             {g.items.map((item, idx) => (
               <li key={idx}>{item}</li>
@@ -303,20 +303,20 @@ const LabW1: React.FC<{ onPeekSlide: (w: string, s: number) => void }> = ({ onPe
           content: (
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
           <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
-            <div className="text-sm font-bold text-[#09251C]">1. Girdi İşlemleri</div>
+            <div className="text-sm font-bold text-ink">1. Girdi İşlemleri</div>
             <p className="mt-1.5 text-sm text-slate-600">
               Klavye, fare, tarayıcı, mikrofon, kamera gibi birimlerle verilerin bilgisayara girilmesi.
             </p>
           </div>
           <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
-            <div className="text-sm font-bold text-[#09251C]">2. İşleme (CPU & Bellek)</div>
+            <div className="text-sm font-bold text-ink">2. İşleme (CPU & Bellek)</div>
             <p className="mt-1.5 text-sm text-slate-600">
               <strong>Aritmetik İşlemler</strong> (çarpma, toplama, çıkarma, bölme, üs) +{' '}
               <strong>Koordinasyon ve Kontrol</strong> + <strong>Veri Saklama</strong> (RAM, HDD/SSD).
             </p>
           </div>
           <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
-            <div className="text-sm font-bold text-[#09251C]">3. Çıktı İşlemleri</div>
+            <div className="text-sm font-bold text-ink">3. Çıktı İşlemleri</div>
             <p className="mt-1.5 text-sm text-slate-600">
               Ekran (Monitör), Yazıcı, Çizici (Plotter), Hoparlör, Sunu Cihazı ile rapor/grafik/ses görüntüsü oluşturma.
             </p>
@@ -332,10 +332,10 @@ const LabW1: React.FC<{ onPeekSlide: (w: string, s: number) => void }> = ({ onPe
           content: (
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
           <div className="min-w-0 overflow-x-auto">
-            <h3 className="mb-2 text-sm font-bold text-[#A55704]">Donanım (Hardware)</h3>
+            <h3 className="mb-2 text-sm font-bold text-accent">Donanım (Hardware)</h3>
             <table className="w-full border-collapse text-sm">
               <thead>
-                <tr className="bg-[#09251C] text-white">
+                <tr className="bg-ink text-white">
                   <th className="border border-slate-300 px-3 py-2 text-left">Kategori</th>
                   <th className="border border-slate-300 px-3 py-2 text-left">Birimler ve Kritik Notlar</th>
                 </tr>
@@ -364,10 +364,10 @@ const LabW1: React.FC<{ onPeekSlide: (w: string, s: number) => void }> = ({ onPe
           </div>
 
           <div className="min-w-0 overflow-x-auto">
-            <h3 className="mb-2 text-sm font-bold text-[#09251C]">Yazılım (Software)</h3>
+            <h3 className="mb-2 text-sm font-bold text-ink">Yazılım (Software)</h3>
             <table className="w-full border-collapse text-sm">
               <thead>
-                <tr className="bg-[#09251C] text-white">
+                <tr className="bg-ink text-white">
                   <th className="border border-slate-300 px-3 py-2 text-left">Kategori</th>
                   <th className="border border-slate-300 px-3 py-2 text-left">Örnekler (PDF Sayfalarından)</th>
                 </tr>
@@ -469,7 +469,7 @@ const LabW2: React.FC<{ onPeekSlide: (w: string, s: number) => void }> = ({ onPe
           headerRight: <SlideRefButton weekId="w3" slideNum={7} onPeekSlide={onPeekSlide} />,
           content: (
             <div>
-        <div className="mb-4 flex flex-wrap justify-center gap-1.5 rounded-lg bg-[#F5ECE0] p-1.5">
+        <div className="mb-4 flex flex-wrap justify-center gap-1.5 rounded-lg bg-paper-2 p-1.5">
           {(['AND', 'OR', 'NOT', 'NAND', 'NOR', 'XOR', 'XNOR'] as GateType[]).map((g) => (
             <button
               key={g}
@@ -477,8 +477,8 @@ const LabW2: React.FC<{ onPeekSlide: (w: string, s: number) => void }> = ({ onPe
               onClick={() => setGateType(g)}
               className={`rounded-md px-3.5 py-1.5 font-mono text-xs font-bold transition-colors whitespace-nowrap ${
                 gateType === g
-                  ? 'bg-[#09251C] text-white'
-                  : 'text-slate-700 hover:bg-white hover:text-[#09251C]'
+                  ? 'bg-ink text-white'
+                  : 'text-slate-700 hover:bg-white hover:text-ink'
               }`}
             >
               {g}
@@ -490,7 +490,7 @@ const LabW2: React.FC<{ onPeekSlide: (w: string, s: number) => void }> = ({ onPe
           <div>
             <div className="mb-3 text-sm">
               <strong>Denklem:</strong>{' '}
-              <code className="rounded bg-white px-2 py-0.5 font-mono font-bold text-[#09251C]">
+              <code className="rounded bg-white px-2 py-0.5 font-mono font-bold text-ink">
                 {gateEquations[gateType]}
               </code>
             </div>
@@ -504,7 +504,7 @@ const LabW2: React.FC<{ onPeekSlide: (w: string, s: number) => void }> = ({ onPe
                   className={`h-10 w-14 rounded-lg border-2 font-mono text-base font-extrabold transition-colors ${
                     gateA
                       ? 'border-emerald-700 bg-emerald-700 text-white'
-                      : 'border-[#09251C] bg-white text-[#09251C]'
+                      : 'border-ink bg-white text-ink'
                   }`}
                 >
                   {gateA}
@@ -520,7 +520,7 @@ const LabW2: React.FC<{ onPeekSlide: (w: string, s: number) => void }> = ({ onPe
                     className={`h-10 w-14 rounded-lg border-2 font-mono text-base font-extrabold transition-colors ${
                       gateB
                         ? 'border-emerald-700 bg-emerald-700 text-white'
-                        : 'border-[#09251C] bg-white text-[#09251C]'
+                        : 'border-ink bg-white text-ink'
                     }`}
                   >
                     {gateB}
@@ -562,7 +562,7 @@ const LabW2: React.FC<{ onPeekSlide: (w: string, s: number) => void }> = ({ onPe
                 stroke={gateA ? '#047857' : '#64748b'}
                 strokeWidth="3"
               />
-              <text x="6" y="25" fontSize="12" fontWeight="bold" fill="#09251C">
+              <text x="6" y="25" fontSize="12" fontWeight="bold" fill="#14183A">
                 A={gateA}
               </text>
               {!isNot && (
@@ -575,7 +575,7 @@ const LabW2: React.FC<{ onPeekSlide: (w: string, s: number) => void }> = ({ onPe
                     stroke={gateB ? '#047857' : '#64748b'}
                     strokeWidth="3"
                   />
-                  <text x="6" y="81" fontSize="12" fontWeight="bold" fill="#09251C">
+                  <text x="6" y="81" fontSize="12" fontWeight="bold" fill="#14183A">
                     B={gateB}
                   </text>
                 </>
@@ -586,18 +586,18 @@ const LabW2: React.FC<{ onPeekSlide: (w: string, s: number) => void }> = ({ onPe
                 width="96"
                 height="64"
                 rx="12"
-                fill="#F8EADC"
-                stroke="#09251C"
+                fill="#EEF0FB"
+                stroke="#14183A"
                 strokeWidth="2.5"
               />
-              <text x="120" y="53" textAnchor="middle" fontSize="15" fontWeight="bold" fill="#09251C">
+              <text x="120" y="53" textAnchor="middle" fontSize="15" fontWeight="bold" fill="#14183A">
                 {gateType}
               </text>
               {(gateType === 'NOT' ||
                 gateType === 'NAND' ||
                 gateType === 'NOR' ||
                 gateType === 'XNOR') && (
-                <circle cx="174" cy="48" r="5" fill="#fff" stroke="#A55704" strokeWidth="2.5" />
+                <circle cx="174" cy="48" r="5" fill="#fff" stroke="#2340D3" strokeWidth="2.5" />
               )}
               <line
                 x1="179"
@@ -622,7 +622,7 @@ const LabW2: React.FC<{ onPeekSlide: (w: string, s: number) => void }> = ({ onPe
           <div className="overflow-x-auto">
             <table className="w-full border-collapse bg-white font-mono text-sm tabular-nums">
               <thead>
-                <tr className="bg-[#09251C] text-white">
+                <tr className="bg-ink text-white">
                   <th className="border border-slate-300 px-3 py-2 text-left">A</th>
                   {!isNot && <th className="border border-slate-300 px-3 py-2 text-left">B</th>}
                   <th className="border border-slate-300 px-3 py-2 text-left">Çıkış Z</th>
@@ -660,8 +660,8 @@ const LabW2: React.FC<{ onPeekSlide: (w: string, s: number) => void }> = ({ onPe
           content: (
 
         <div className="rounded-xl border border-slate-200 bg-slate-50 p-5">
-          <label className="block text-sm font-bold text-[#09251C]" htmlFor="dec-slider">
-            Onluk (Decimal) Değer: <span className="font-mono text-[#A55704]">{decVal}</span> (0–15 arası)
+          <label className="block text-sm font-bold text-ink" htmlFor="dec-slider">
+            Onluk (Decimal) Değer: <span className="font-mono text-accent">{decVal}</span> (0–15 arası)
           </label>
           <input
             id="dec-slider"
@@ -670,20 +670,20 @@ const LabW2: React.FC<{ onPeekSlide: (w: string, s: number) => void }> = ({ onPe
             max={15}
             value={decVal}
             onChange={(e) => setDecVal(parseInt(e.target.value, 10))}
-            className="my-3 w-full max-w-md accent-[#09251C]"
+            className="my-3 w-full max-w-md accent-ink"
           />
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
             <div className="flex items-center justify-between rounded-lg border border-slate-200 bg-white px-4 py-2.5 font-mono text-sm tabular-nums">
               <span className="text-slate-600">Onluk (Base 10)</span>
-              <strong className="text-[#09251C]">{decVal}</strong>
+              <strong className="text-ink">{decVal}</strong>
             </div>
             <div className="flex items-center justify-between rounded-lg border border-slate-200 bg-white px-4 py-2.5 font-mono text-sm tabular-nums">
               <span className="text-slate-600">İkilik (Base 2)</span>
-              <strong className="text-[#09251C]">{bin4}</strong>
+              <strong className="text-ink">{bin4}</strong>
             </div>
             <div className="flex items-center justify-between rounded-lg border border-slate-200 bg-white px-4 py-2.5 font-mono text-sm tabular-nums">
               <span className="text-slate-600">Sekizlik / Onaltılık</span>
-              <strong className="text-[#09251C]">
+              <strong className="text-ink">
                 {oct} / {hex}
               </strong>
             </div>
@@ -798,7 +798,7 @@ const LabW3: React.FC<{ onPeekSlide: (w: string, s: number) => void }> = ({ onPe
           <div className="min-w-0 overflow-x-auto">
             <table className="w-full border-collapse text-sm">
               <thead>
-                <tr className="bg-[#09251C] text-white">
+                <tr className="bg-ink text-white">
                   <th className="border border-slate-300 px-3 py-2 text-left">Sembol Adı</th>
                   <th className="border border-slate-300 px-3 py-2 text-left">İşlevi (Sayfa 9)</th>
                 </tr>
@@ -827,7 +827,7 @@ const LabW3: React.FC<{ onPeekSlide: (w: string, s: number) => void }> = ({ onPe
           <div className="min-w-0 overflow-x-auto">
             <table className="w-full border-collapse text-sm">
               <thead>
-                <tr className="bg-[#09251C] text-white">
+                <tr className="bg-ink text-white">
                   <th className="border border-slate-300 px-3 py-2 text-left">Sembol Adı</th>
                   <th className="border border-slate-300 px-3 py-2 text-left">İşlevi (Sayfa 9)</th>
                 </tr>
@@ -862,7 +862,7 @@ const LabW3: React.FC<{ onPeekSlide: (w: string, s: number) => void }> = ({ onPe
           headerRight: <SlideRefButton weekId="w4" slideNum={tr.slide} onPeekSlide={onPeekSlide} />,
           content: (
             <div>
-        <div className="mb-4 flex flex-wrap justify-center gap-1.5 rounded-lg bg-[#F5ECE0] p-1.5">
+        <div className="mb-4 flex flex-wrap justify-center gap-1.5 rounded-lg bg-paper-2 p-1.5">
           {[
             { id: 'sum20', label: '1–20 Toplamı' },
             { id: 'fact', label: 'N! Faktöriyel' },
@@ -877,7 +877,7 @@ const LabW3: React.FC<{ onPeekSlide: (w: string, s: number) => void }> = ({ onPe
               }}
               className={`rounded-md px-3.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap ${
                 algoExample === ex.id
-                  ? 'bg-white text-[#09251C] shadow-sm'
+                  ? 'bg-white text-ink shadow-sm'
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
@@ -888,7 +888,7 @@ const LabW3: React.FC<{ onPeekSlide: (w: string, s: number) => void }> = ({ onPe
 
         <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 sm:p-5">
           <div className="mb-3 flex flex-col sm:flex-row flex-wrap items-center justify-between gap-3">
-            <strong className="text-center sm:text-left text-sm text-[#09251C]">{tr.title}</strong>
+            <strong className="text-center sm:text-left text-sm text-ink">{tr.title}</strong>
             <div className="flex flex-wrap items-center justify-center gap-2">
               <button
                 type="button"
@@ -902,7 +902,7 @@ const LabW3: React.FC<{ onPeekSlide: (w: string, s: number) => void }> = ({ onPe
               <button
                 type="button"
                 onClick={() => setAlgoStep((s) => (s + 1) % tr.steps.length)}
-                className="inline-flex items-center gap-1 rounded-lg bg-[#09251C] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#0f3a2c] whitespace-nowrap"
+                className="inline-flex items-center gap-1 rounded-lg bg-ink px-3 py-1.5 text-xs font-semibold text-white hover:bg-ink-2 whitespace-nowrap"
               >
                 Sonraki Adım
                 <ChevronRight className="h-3.5 w-3.5" />
@@ -926,7 +926,7 @@ const LabW3: React.FC<{ onPeekSlide: (w: string, s: number) => void }> = ({ onPe
                 onClick={() => setAlgoStep(idx)}
                 className={`block w-full rounded-lg border px-3.5 py-2 text-left font-mono text-xs transition-colors ${
                   idx === safeStep
-                    ? 'border-[#09251C] bg-[#09251C] font-bold text-white'
+                    ? 'border-ink bg-ink font-bold text-white'
                     : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300'
                 }`}
               >
@@ -983,7 +983,7 @@ const LabW4: React.FC<{ onPeekSlide: (w: string, s: number) => void }> = ({ onPe
           headerRight: <SlideRefButton weekId="w6" slideNum={17} onPeekSlide={onPeekSlide} />,
           content: (
             <div>
-        <div className="mb-4 flex flex-wrap justify-center gap-1.5 rounded-lg bg-[#F5ECE0] p-1.5">
+        <div className="mb-4 flex flex-wrap justify-center gap-1.5 rounded-lg bg-paper-2 p-1.5">
           {[
             { id: 'emirsel', label: 'Emirsel' },
             { id: 'bildirimsel', label: 'Bildirimsel (SQL)' },
@@ -996,7 +996,7 @@ const LabW4: React.FC<{ onPeekSlide: (w: string, s: number) => void }> = ({ onPe
               onClick={() => setParadigm(p.id as 'emirsel' | 'bildirimsel' | 'fonksiyonel' | 'oop')}
               className={`rounded-md px-3.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap ${
                 paradigm === p.id
-                  ? 'bg-white text-[#09251C] shadow-sm'
+                  ? 'bg-white text-ink shadow-sm'
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
@@ -1006,7 +1006,7 @@ const LabW4: React.FC<{ onPeekSlide: (w: string, s: number) => void }> = ({ onPe
         </div>
 
         <div className="rounded-xl border border-slate-200 bg-slate-50 p-5">
-          <div className="mb-2 text-sm font-bold text-[#09251C]">{pc.title}</div>
+          <div className="mb-2 text-sm font-bold text-ink">{pc.title}</div>
           <pre className="overflow-x-auto rounded-lg bg-slate-900 p-4 font-mono text-xs leading-relaxed text-slate-100">
             {pc.code}
           </pre>
@@ -1027,13 +1027,13 @@ const LabW4: React.FC<{ onPeekSlide: (w: string, s: number) => void }> = ({ onPe
               Derlenen Programın Yolculuğu (Sayfa 37)
             </div>
             <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
-              <span className="rounded-lg bg-[#09251C] px-3 py-1.5 text-white">1. Editör (toplama.c)</span>
+              <span className="rounded-lg bg-ink px-3 py-1.5 text-white">1. Editör (toplama.c)</span>
               <span className="text-slate-400">→</span>
-              <span className="rounded-lg bg-[#09251C] px-3 py-1.5 text-white">2. Derleyici (toplama.o)</span>
+              <span className="rounded-lg bg-ink px-3 py-1.5 text-white">2. Derleyici (toplama.o)</span>
               <span className="text-slate-400">→</span>
-              <span className="rounded-lg bg-[#09251C] px-3 py-1.5 text-white">3. Bağlayıcı / Linker (+ Kütüphane) → toplama.exe</span>
+              <span className="rounded-lg bg-ink px-3 py-1.5 text-white">3. Bağlayıcı / Linker (+ Kütüphane) → toplama.exe</span>
               <span className="text-slate-400">→</span>
-              <span className="rounded-lg bg-[#09251C] px-3 py-1.5 text-white">4. Hata Ayıklayıcı (Debugger)</span>
+              <span className="rounded-lg bg-ink px-3 py-1.5 text-white">4. Hata Ayıklayıcı (Debugger)</span>
             </div>
           </div>
 
@@ -1093,7 +1093,7 @@ const LabW4: React.FC<{ onPeekSlide: (w: string, s: number) => void }> = ({ onPe
                   'Çok Biçimlilik (Sayfa 47): for (Animal a : hayvanlar) a.makeSound(); → Dog: "Hav hav!" | Cat: "Miyav!" (Doğru davranışı nesnenin kendisi seçer).'
                 )
               }
-              className="rounded-lg bg-[#09251C] px-3.5 py-2 font-mono text-xs font-bold text-white transition-colors hover:bg-[#0f3a2c] whitespace-nowrap"
+              className="rounded-lg bg-ink px-3.5 py-2 font-mono text-xs font-bold text-white transition-colors hover:bg-ink-2 whitespace-nowrap"
             >
               hayvanlar.makeSound();
             </button>
@@ -1166,7 +1166,7 @@ const LabW5: React.FC<{ onPeekSlide: (w: string, s: number) => void }> = ({ onPe
                 setProcState('calisir');
                 setProcLog("3. Prosesin tekrar sırası gelmiş, CPU'yu kullanabilir (Hazır → Çalışır).");
               }}
-              className="rounded-lg bg-[#09251C] px-3 py-2 text-xs font-semibold text-white hover:bg-[#0f3a2c] disabled:cursor-not-allowed disabled:opacity-40 whitespace-nowrap"
+              className="rounded-lg bg-ink px-3 py-2 text-xs font-semibold text-white hover:bg-ink-2 disabled:cursor-not-allowed disabled:opacity-40 whitespace-nowrap"
             >
               3: Sırası Geldi (Hazır → Çalışır)
             </button>
@@ -1242,7 +1242,7 @@ const LabW5: React.FC<{ onPeekSlide: (w: string, s: number) => void }> = ({ onPe
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           <div>
-            <div className="mb-2 text-sm font-bold text-[#09251C]">
+            <div className="mb-2 text-sm font-bold text-ink">
               4 Coffman Koşulu (Hepsi aynı anda oluşursa Deadlock meydana gelir):
             </div>
             <ol className="list-decimal space-y-1.5 pl-5 text-sm text-slate-700">
@@ -1262,7 +1262,7 @@ const LabW5: React.FC<{ onPeekSlide: (w: string, s: number) => void }> = ({ onPe
           </div>
 
           <div className="rounded-xl border border-slate-200 bg-slate-50 p-5">
-            <div className="text-sm font-bold text-[#09251C]">Sayfa 43 Kilitlenme Senaryosu</div>
+            <div className="text-sm font-bold text-ink">Sayfa 43 Kilitlenme Senaryosu</div>
             <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-slate-700">
               <li>
                 <strong>Resource 1</strong> → <em>Assigned to</em> → <strong>Process 1</strong>
@@ -1416,7 +1416,7 @@ const LabW6: React.FC<{ onPeekSlide: (w: string, s: number) => void }> = ({ onPe
                 type="button"
                 onClick={() => setVmStep((s) => Math.min(5, s + 1))}
                 disabled={vmStep >= 5}
-                className="inline-flex items-center gap-1 rounded-lg bg-[#09251C] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#0f3a2c] disabled:opacity-40 whitespace-nowrap"
+                className="inline-flex items-center gap-1 rounded-lg bg-ink px-3 py-1.5 text-xs font-semibold text-white hover:bg-ink-2 disabled:opacity-40 whitespace-nowrap"
               >
                 Sonraki Döngü Adımı
                 <ChevronRight className="h-3.5 w-3.5" />
@@ -1510,7 +1510,7 @@ const LabW6: React.FC<{ onPeekSlide: (w: string, s: number) => void }> = ({ onPe
           headerRight: <SlideRefButton weekId="w7" slideNum={20} onPeekSlide={onPeekSlide} />,
           content: (
             <div>
-        <div className="mb-4 flex flex-wrap justify-center gap-1.5 rounded-lg bg-[#F5ECE0] p-1.5">
+        <div className="mb-4 flex flex-wrap justify-center gap-1.5 rounded-lg bg-paper-2 p-1.5">
           {Object.keys(addrModes).map((m) => (
             <button
               key={m}
@@ -1518,7 +1518,7 @@ const LabW6: React.FC<{ onPeekSlide: (w: string, s: number) => void }> = ({ onPe
               onClick={() => setBusMode(m)}
               className={`rounded-md px-3.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap ${
                 busMode === m
-                  ? 'bg-white text-[#09251C] shadow-sm'
+                  ? 'bg-white text-ink shadow-sm'
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
@@ -1527,9 +1527,9 @@ const LabW6: React.FC<{ onPeekSlide: (w: string, s: number) => void }> = ({ onPe
           ))}
         </div>
 
-        <div className="rounded-xl border border-slate-200 bg-[#FAF6F0] p-4 text-sm">
-          <strong className="text-[#09251C]">{busMode} Adresleme:</strong>{' '}
-          <code className="mx-1 rounded bg-white px-2 py-0.5 font-mono font-bold text-[#A55704]">
+        <div className="rounded-xl border border-slate-200 bg-paper p-4 text-sm">
+          <strong className="text-ink">{busMode} Adresleme:</strong>{' '}
+          <code className="mx-1 rounded bg-white px-2 py-0.5 font-mono font-bold text-accent">
             {addrModes[busMode].cmd}
           </code>{' '}
           — {addrModes[busMode].desc}
@@ -1700,7 +1700,7 @@ const LabW8: React.FC<{ onPeekSlide: (w: string, s: number) => void }> = ({ onPe
           headerRight: <SlideRefButton weekId="w8" slideNum={19} onPeekSlide={onPeekSlide} />,
           content: (
             <div className="space-y-5">
-              <div className="flex flex-wrap justify-center gap-1.5 rounded-lg bg-[#F5ECE0] p-1.5">
+              <div className="flex flex-wrap justify-center gap-1.5 rounded-lg bg-paper-2 p-1.5">
                 {(['Bus', 'Ring', 'Star', 'Tree', 'Mesh'] as const).map((t) => (
                   <button
                     key={t}
@@ -1708,7 +1708,7 @@ const LabW8: React.FC<{ onPeekSlide: (w: string, s: number) => void }> = ({ onPe
                     onClick={() => setSelectedTopo(t)}
                     className={`rounded-md px-3.5 py-1.5 text-xs font-bold transition-colors whitespace-nowrap ${
                       selectedTopo === t
-                        ? 'bg-[#09251C] text-[#F8EADC] shadow-sm'
+                        ? 'bg-ink text-paper shadow-sm'
                         : 'text-slate-700 hover:bg-white'
                     }`}
                   >
@@ -1717,10 +1717,10 @@ const LabW8: React.FC<{ onPeekSlide: (w: string, s: number) => void }> = ({ onPe
                 ))}
               </div>
 
-              <div className="rounded-xl border border-slate-200 bg-[#FAF6F0] p-4 space-y-2.5 text-sm">
+              <div className="rounded-xl border border-slate-200 bg-paper p-4 space-y-2.5 text-sm">
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2">
-                  <strong className="text-base text-[#09251C]">{activeTopo.trName} Topolojisi</strong>
-                  <span className="rounded bg-[#F8EADC] px-2.5 py-0.5 text-xs font-bold text-[#A55704]">
+                  <strong className="text-base text-ink">{activeTopo.trName} Topolojisi</strong>
+                  <span className="rounded bg-accent-50 px-2.5 py-0.5 text-xs font-bold text-accent">
                     {activeTopo.cableCost}
                   </span>
                 </div>
@@ -1732,26 +1732,26 @@ const LabW8: React.FC<{ onPeekSlide: (w: string, s: number) => void }> = ({ onPe
                     <span className="font-bold">Dezavantaj:</span> {activeTopo.cons}
                   </div>
                   <div className="rounded-lg border border-slate-200 bg-white p-2.5 text-slate-800">
-                    <span className="font-bold text-[#09251C]">Arıza Etkisi:</span> {activeTopo.singleFault}
+                    <span className="font-bold text-ink">Arıza Etkisi:</span> {activeTopo.singleFault}
                   </div>
                   <div className="rounded-lg border border-slate-200 bg-white p-2.5 text-slate-800">
-                    <span className="font-bold text-[#A55704]">Tipik Kullanım:</span> {activeTopo.usage}
+                    <span className="font-bold text-accent">Tipik Kullanım:</span> {activeTopo.usage}
                   </div>
                 </div>
               </div>
 
-              <div className="rounded-xl border border-[#09251C]/15 bg-white p-4">
+              <div className="rounded-xl border border-ink/15 bg-white p-4">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
-                    <div className="text-xs font-bold uppercase tracking-wide text-[#A55704]">
+                    <div className="text-xs font-bold uppercase tracking-wide text-accent">
                       Tam Örgü (Full Mesh) Formülü: n(n−1) / 2
                     </div>
-                    <div className="text-sm font-bold text-[#09251C]">
-                      Düğüm Sayısı (n): <span className="font-mono text-[#A55704]">{meshNodes}</span>
+                    <div className="text-sm font-bold text-ink">
+                      Düğüm Sayısı (n): <span className="font-mono text-accent">{meshNodes}</span>
                     </div>
                   </div>
-                  <div className="rounded-lg bg-[#09251C] px-4 py-2 text-center text-[#F8EADC]">
-                    <div className="text-[10px] uppercase tracking-wide text-[#F3D2AF]">Gerekli Kablo / Hat</div>
+                  <div className="rounded-lg bg-ink px-4 py-2 text-center text-paper">
+                    <div className="text-[10px] uppercase tracking-wide text-mint">Gerekli Kablo / Hat</div>
                     <div className="font-mono text-xl font-extrabold tabular-nums">
                       {meshNodes}×{meshNodes - 1}/2 = {meshLinks}
                     </div>
@@ -1764,7 +1764,7 @@ const LabW8: React.FC<{ onPeekSlide: (w: string, s: number) => void }> = ({ onPe
                   value={meshNodes}
                   onChange={(e) => setMeshNodes(Number(e.target.value))}
                   aria-label="Tam örgü düğüm sayısı"
-                  className="mt-3 w-full accent-[#A55704]"
+                  className="mt-3 w-full accent-accent"
                 />
                 <div className="mt-1 flex justify-between font-mono text-[11px] text-slate-500">
                   <span>n=3 (3 hat)</span>
@@ -1784,10 +1784,10 @@ const LabW8: React.FC<{ onPeekSlide: (w: string, s: number) => void }> = ({ onPe
           content: (
             <div className="space-y-5">
               <div>
-                <div className="mb-2 text-xs font-bold text-[#09251C]">
+                <div className="mb-2 text-xs font-bold text-ink">
                   Ağ Cihazı Seçin (Neye Bakar? Ne Yapar?)
                 </div>
-                <div className="flex flex-wrap gap-1.5 rounded-lg bg-[#F5ECE0] p-1.5">
+                <div className="flex flex-wrap gap-1.5 rounded-lg bg-paper-2 p-1.5">
                   {(['NIC', 'Repeater', 'Hub', 'Bridge', 'Switch', 'Router', 'Modem'] as const).map((d) => (
                     <button
                       key={d}
@@ -1795,7 +1795,7 @@ const LabW8: React.FC<{ onPeekSlide: (w: string, s: number) => void }> = ({ onPe
                       onClick={() => setSelectedDevice(d)}
                       className={`rounded-md px-3 py-1.5 text-xs font-bold transition-colors whitespace-nowrap ${
                         selectedDevice === d
-                          ? 'bg-[#09251C] text-[#F8EADC] shadow-sm'
+                          ? 'bg-ink text-paper shadow-sm'
                           : 'text-slate-700 hover:bg-white'
                       }`}
                     >
@@ -1803,25 +1803,25 @@ const LabW8: React.FC<{ onPeekSlide: (w: string, s: number) => void }> = ({ onPe
                     </button>
                   ))}
                 </div>
-                <div className="mt-3 rounded-xl border border-slate-200 bg-[#FAF6F0] p-4 text-xs sm:text-sm space-y-1.5">
+                <div className="mt-3 rounded-xl border border-slate-200 bg-paper p-4 text-xs sm:text-sm space-y-1.5">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="font-extrabold text-[#09251C]">{selectedDevice} — {activeDev.layerScope}</span>
-                    <span className="rounded bg-[#09251C] px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#F8EADC]">
+                    <span className="font-extrabold text-ink">{selectedDevice} — {activeDev.layerScope}</span>
+                    <span className="rounded bg-ink px-2.5 py-0.5 font-mono text-[11px] font-bold text-paper">
                       Baktığı Bilgi: {activeDev.looksAt}
                     </span>
                   </div>
                   <p className="text-slate-800">{activeDev.action}</p>
-                  <p className="text-xs font-medium text-[#A55704]">Not: {activeDev.note}</p>
+                  <p className="text-xs font-medium text-accent">Not: {activeDev.note}</p>
                 </div>
               </div>
 
               <div className="rounded-xl border border-slate-200 bg-white p-4">
                 <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <div className="text-xs font-bold uppercase tracking-wide text-[#A55704]">
+                    <div className="text-xs font-bold uppercase tracking-wide text-accent">
                       DNS Çözümleme Simülatörü (Sayfa 42)
                     </div>
-                    <div className="text-sm font-bold text-[#09251C]">
+                    <div className="text-sm font-bold text-ink">
                       www.hosting.com.tr → 185.87.252.100
                     </div>
                   </div>
@@ -1839,7 +1839,7 @@ const LabW8: React.FC<{ onPeekSlide: (w: string, s: number) => void }> = ({ onPe
                       type="button"
                       disabled={dnsStep >= dnsSteps.length - 1}
                       onClick={() => setDnsStep((s) => Math.min(dnsSteps.length - 1, s + 1))}
-                      className="inline-flex items-center gap-1 rounded-lg bg-[#09251C] px-2.5 py-1.5 text-xs font-semibold text-[#F8EADC] hover:bg-[#0f3a2c] disabled:opacity-40"
+                      className="inline-flex items-center gap-1 rounded-lg bg-ink px-2.5 py-1.5 text-xs font-semibold text-paper hover:bg-ink-2 disabled:opacity-40"
                     >
                       İleri
                       <ChevronRight className="h-3.5 w-3.5" />
@@ -1863,7 +1863,7 @@ const LabW8: React.FC<{ onPeekSlide: (w: string, s: number) => void }> = ({ onPe
                       onClick={() => setDnsStep(idx)}
                       className={`rounded px-2.5 py-1 font-mono text-xs font-bold ${
                         idx === dnsStep
-                          ? 'bg-[#A55704] text-[#F8EADC]'
+                          ? 'bg-accent text-paper'
                           : idx < dnsStep
                           ? 'bg-emerald-100 text-emerald-900'
                           : 'bg-slate-100 text-slate-600'
@@ -1874,8 +1874,8 @@ const LabW8: React.FC<{ onPeekSlide: (w: string, s: number) => void }> = ({ onPe
                   ))}
                 </div>
 
-                <div className="rounded-lg border border-[#09251C]/15 bg-[#FAF6F0] p-3 text-sm">
-                  <div className="font-bold text-[#09251C]">{dnsSteps[dnsStep].title}</div>
+                <div className="rounded-lg border border-ink/15 bg-paper p-3 text-sm">
+                  <div className="font-bold text-ink">{dnsSteps[dnsStep].title}</div>
                   <p className="mt-1 text-xs leading-relaxed text-slate-700">{dnsSteps[dnsStep].detail}</p>
                 </div>
               </div>
@@ -1971,9 +1971,9 @@ const LabW9: React.FC<{ onPeekSlide: (w: string, s: number) => void }> = ({ onPe
           headerRight: <SlideRefButton weekId="w9" slideNum={17} onPeekSlide={onPeekSlide} />,
           content: (
             <div className="space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-[#FAF6F0] p-3.5">
+              <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-paper p-3.5">
                 <div className="flex flex-wrap items-center gap-2">
-                  <label className="text-xs font-bold text-[#09251C]" htmlFor="w9-dec-input">
+                  <label className="text-xs font-bold text-ink" htmlFor="w9-dec-input">
                     Onlu Sayı (0–4095):
                   </label>
                   <input
@@ -1983,7 +1983,7 @@ const LabW9: React.FC<{ onPeekSlide: (w: string, s: number) => void }> = ({ onPe
                     max={4095}
                     value={safeDec}
                     onChange={(e) => setDecValue(Number(e.target.value))}
-                    className="w-24 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 font-mono text-sm font-bold text-[#09251C]"
+                    className="w-24 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 font-mono text-sm font-bold text-ink"
                   />
                 </div>
                 <div className="flex flex-wrap gap-1.5">
@@ -1994,8 +1994,8 @@ const LabW9: React.FC<{ onPeekSlide: (w: string, s: number) => void }> = ({ onPe
                       onClick={() => setDecValue(preset)}
                       className={`rounded-md border px-2.5 py-1 font-mono text-xs font-bold transition-colors ${
                         safeDec === preset
-                          ? 'border-[#09251C] bg-[#09251C] text-[#F8EADC]'
-                          : 'border-slate-200 bg-white text-slate-700 hover:bg-[#F8EADC]'
+                          ? 'border-ink bg-ink text-paper'
+                          : 'border-slate-200 bg-white text-slate-700 hover:bg-accent-50'
                       }`}
                     >
                       {preset}₁₀
@@ -2005,34 +2005,34 @@ const LabW9: React.FC<{ onPeekSlide: (w: string, s: number) => void }> = ({ onPe
               </div>
 
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-                <div className="rounded-xl border border-[#09251C]/20 bg-white p-3.5">
+                <div className="rounded-xl border border-ink/20 bg-white p-3.5">
                   <div className="text-[11px] font-bold uppercase text-slate-500">İkili (Taban 2)</div>
-                  <div className="mt-1 break-all font-mono text-lg font-extrabold text-[#09251C]">{binStr}₂</div>
+                  <div className="mt-1 break-all font-mono text-lg font-extrabold text-ink">{binStr}₂</div>
                 </div>
-                <div className="rounded-xl border border-[#09251C]/20 bg-white p-3.5">
+                <div className="rounded-xl border border-ink/20 bg-white p-3.5">
                   <div className="text-[11px] font-bold uppercase text-slate-500">Sekizli (3’lü Grup)</div>
-                  <div className="mt-1 font-mono text-lg font-extrabold text-[#A55704]">{octStr}₈</div>
+                  <div className="mt-1 font-mono text-lg font-extrabold text-accent">{octStr}₈</div>
                   <div className="mt-1 font-mono text-[11px] text-slate-500">{octGroups.join(' · ')}</div>
                 </div>
-                <div className="rounded-xl border border-[#09251C]/20 bg-white p-3.5">
+                <div className="rounded-xl border border-ink/20 bg-white p-3.5">
                   <div className="text-[11px] font-bold uppercase text-slate-500">Onaltılı (4’lü Grup)</div>
-                  <div className="mt-1 font-mono text-lg font-extrabold text-[#09251C]">0x{hexStr}</div>
+                  <div className="mt-1 font-mono text-lg font-extrabold text-ink">0x{hexStr}</div>
                   <div className="mt-1 font-mono text-[11px] text-slate-500">{hexGroups.join(' · ')}</div>
                 </div>
               </div>
 
               <div className="rounded-xl border border-slate-200 bg-white p-4">
-                <div className="mb-2 text-xs font-bold text-[#09251C]">
+                <div className="mb-2 text-xs font-bold text-ink">
                   Adım Adım 2’ye Bölme (Kalanlar aşağıdan yukarı: ilk kalan LSB, son kalan MSB)
                 </div>
                 <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3 md:grid-cols-4 font-mono text-xs">
                   {divSteps.map((st, idx) => (
                     <div
                       key={idx}
-                      className="flex items-center justify-between rounded-md border border-slate-200 bg-[#FAF6F0] px-2.5 py-1.5"
+                      className="flex items-center justify-between rounded-md border border-slate-200 bg-paper px-2.5 py-1.5"
                     >
                       <span>{st.n} ÷ 2 = {st.q}</span>
-                      <span className="rounded bg-[#09251C] px-1.5 py-0.5 font-bold text-[#F8EADC]">
+                      <span className="rounded bg-ink px-1.5 py-0.5 font-bold text-paper">
                         {st.r} {idx === 0 ? '(LSB)' : idx === divSteps.length - 1 ? '(MSB)' : ''}
                       </span>
                     </div>
@@ -2049,10 +2049,10 @@ const LabW9: React.FC<{ onPeekSlide: (w: string, s: number) => void }> = ({ onPe
           headerRight: <SlideRefButton weekId="w9" slideNum={31} onPeekSlide={onPeekSlide} />,
           content: (
             <div className="space-y-5">
-              <div className="rounded-xl border border-slate-200 bg-[#FAF6F0] p-4 space-y-3">
+              <div className="rounded-xl border border-slate-200 bg-paper p-4 space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="text-sm font-bold text-[#09251C]">
-                    8-Bit İşaretli Değer: <span className="font-mono text-lg text-[#A55704]">{clampedSigned}</span>
+                  <div className="text-sm font-bold text-ink">
+                    8-Bit İşaretli Değer: <span className="font-mono text-lg text-accent">{clampedSigned}</span>
                   </div>
                   <div className="flex flex-wrap gap-1.5">
                     {[-35, 35, -104, -115, -128, 127].map((v) => (
@@ -2062,8 +2062,8 @@ const LabW9: React.FC<{ onPeekSlide: (w: string, s: number) => void }> = ({ onPe
                         onClick={() => setSignedVal(v)}
                         className={`rounded-md border px-2 py-1 font-mono text-xs font-bold ${
                           clampedSigned === v
-                            ? 'border-[#09251C] bg-[#09251C] text-[#F8EADC]'
-                            : 'border-slate-200 bg-white text-slate-700 hover:bg-[#F8EADC]'
+                            ? 'border-ink bg-ink text-paper'
+                            : 'border-slate-200 bg-white text-slate-700 hover:bg-accent-50'
                         }`}
                       >
                         {v}
@@ -2078,22 +2078,22 @@ const LabW9: React.FC<{ onPeekSlide: (w: string, s: number) => void }> = ({ onPe
                   value={clampedSigned}
                   onChange={(e) => setSignedVal(Number(e.target.value))}
                   aria-label="8 bit işaretli tam sayı"
-                  className="w-full accent-[#09251C]"
+                  className="w-full accent-ink"
                 />
                 <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3 text-xs">
                   <div className="rounded-lg border border-slate-200 bg-white p-3">
                     <div className="font-bold text-slate-500">İşaret-Büyüklük</div>
-                    <div className="mt-1 font-mono text-sm font-extrabold text-[#09251C]">{signMag8}</div>
+                    <div className="mt-1 font-mono text-sm font-extrabold text-ink">{signMag8}</div>
                     <div className="mt-0.5 text-[11px] text-slate-500">+0 ve −0 iki sıfır vardır</div>
                   </div>
-                  <div className="rounded-lg border border-[#A55704]/35 bg-white p-3">
-                    <div className="font-bold text-[#A55704]">İkinin Tümleyeni</div>
-                    <div className="mt-1 font-mono text-sm font-extrabold text-[#09251C]">{twosComp8}</div>
+                  <div className="rounded-lg border border-accent/35 bg-white p-3">
+                    <div className="font-bold text-accent">İkinin Tümleyeni</div>
+                    <div className="mt-1 font-mono text-sm font-extrabold text-ink">{twosComp8}</div>
                     <div className="mt-0.5 text-[11px] text-slate-500">Tek sıfır · Aralık −128..127</div>
                   </div>
                   <div className="rounded-lg border border-slate-200 bg-white p-3">
                     <div className="font-bold text-slate-500">Fazlalık-128 (Excess)</div>
-                    <div className="mt-1 font-mono text-sm font-extrabold text-[#09251C]">{excess128}</div>
+                    <div className="mt-1 font-mono text-sm font-extrabold text-ink">{excess128}</div>
                     <div className="mt-0.5 text-[11px] text-slate-500">{clampedSigned} + 128 = {clampedSigned + 128}</div>
                   </div>
                 </div>
@@ -2101,7 +2101,7 @@ const LabW9: React.FC<{ onPeekSlide: (w: string, s: number) => void }> = ({ onPe
 
               <div className="rounded-xl border border-slate-200 bg-white p-4">
                 <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-                  <div className="text-xs font-bold uppercase tracking-wide text-[#09251C]">
+                  <div className="text-xs font-bold uppercase tracking-wide text-ink">
                     4-Bit İkinin Tümleyeni Toplama & Taşma Testi (Aralık: −8 .. +7)
                   </div>
                   <button
@@ -2110,13 +2110,13 @@ const LabW9: React.FC<{ onPeekSlide: (w: string, s: number) => void }> = ({ onPe
                       setAddA(5);
                       setAddB(4);
                     }}
-                    className="rounded border border-slate-300 bg-[#FAF6F0] px-2 py-0.5 text-[11px] font-bold text-[#A55704] hover:bg-[#F8EADC]"
+                    className="rounded border border-slate-300 bg-paper px-2 py-0.5 text-[11px] font-bold text-accent hover:bg-accent-50"
                   >
                     Ders Örneği (5 + 4)
                   </button>
                 </div>
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                  <div className="flex items-center justify-between rounded-lg border border-slate-200 bg-[#FAF6F0] px-3 py-2 text-xs">
+                  <div className="flex items-center justify-between rounded-lg border border-slate-200 bg-paper px-3 py-2 text-xs">
                     <span className="font-bold">A (−8..7):</span>
                     <input
                       type="range"
@@ -2125,11 +2125,11 @@ const LabW9: React.FC<{ onPeekSlide: (w: string, s: number) => void }> = ({ onPe
                       value={addA}
                       onChange={(e) => setAddA(Number(e.target.value))}
                       aria-label="A sayısı"
-                      className="mx-2 flex-1 accent-[#09251C]"
+                      className="mx-2 flex-1 accent-ink"
                     />
-                    <span className="font-mono font-bold text-[#09251C]">{addA} ({to4Bit(addA)})</span>
+                    <span className="font-mono font-bold text-ink">{addA} ({to4Bit(addA)})</span>
                   </div>
-                  <div className="flex items-center justify-between rounded-lg border border-slate-200 bg-[#FAF6F0] px-3 py-2 text-xs">
+                  <div className="flex items-center justify-between rounded-lg border border-slate-200 bg-paper px-3 py-2 text-xs">
                     <span className="font-bold">B (−8..7):</span>
                     <input
                       type="range"
@@ -2138,9 +2138,9 @@ const LabW9: React.FC<{ onPeekSlide: (w: string, s: number) => void }> = ({ onPe
                       value={addB}
                       onChange={(e) => setAddB(Number(e.target.value))}
                       aria-label="B sayısı"
-                      className="mx-2 flex-1 accent-[#09251C]"
+                      className="mx-2 flex-1 accent-ink"
                     />
-                    <span className="font-mono font-bold text-[#09251C]">{addB} ({to4Bit(addB)})</span>
+                    <span className="font-mono font-bold text-ink">{addB} ({to4Bit(addB)})</span>
                   </div>
                 </div>
                 <div
@@ -2170,9 +2170,9 @@ const LabW9: React.FC<{ onPeekSlide: (w: string, s: number) => void }> = ({ onPe
           headerRight: <SlideRefButton weekId="w9" slideNum={58} onPeekSlide={onPeekSlide} />,
           content: (
             <div className="space-y-4">
-              <div className="rounded-xl border border-slate-200 bg-[#FAF6F0] p-4 space-y-3">
+              <div className="rounded-xl border border-slate-200 bg-paper p-4 space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <label htmlFor="w9-rle-input" className="text-xs font-bold text-[#09251C]">
+                  <label htmlFor="w9-rle-input" className="text-xs font-bold text-ink">
                     Sıkıştırılacak Metin (Yalnızca harf/rakam, en fazla 32):
                   </label>
                   <div className="flex flex-wrap gap-1.5">
@@ -2183,8 +2183,8 @@ const LabW9: React.FC<{ onPeekSlide: (w: string, s: number) => void }> = ({ onPe
                         onClick={() => setRleInput(sample)}
                         className={`rounded-md border px-2 py-1 font-mono text-[11px] font-bold ${
                           cleanRleInput === sample
-                            ? 'border-[#09251C] bg-[#09251C] text-[#F8EADC]'
-                            : 'border-slate-200 bg-white text-slate-700 hover:bg-[#F8EADC]'
+                            ? 'border-ink bg-ink text-paper'
+                            : 'border-slate-200 bg-white text-slate-700 hover:bg-accent-50'
                         }`}
                       >
                         {sample}
@@ -2197,7 +2197,7 @@ const LabW9: React.FC<{ onPeekSlide: (w: string, s: number) => void }> = ({ onPe
                   type="text"
                   value={rleInput}
                   onChange={(e) => setRleInput(e.target.value)}
-                  className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-mono text-sm font-bold text-[#09251C]"
+                  className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-mono text-sm font-bold text-ink"
                 />
               </div>
 
@@ -2208,7 +2208,7 @@ const LabW9: React.FC<{ onPeekSlide: (w: string, s: number) => void }> = ({ onPe
                 </div>
                 <div className="rounded-xl border border-slate-200 bg-white p-3.5">
                   <div className="text-[11px] font-bold uppercase text-slate-500">RLE Çıktısı ({rleEncoded.length} kar.)</div>
-                  <div className="mt-1 break-all font-mono text-sm font-extrabold text-[#A55704]">{rleEncoded}</div>
+                  <div className="mt-1 break-all font-mono text-sm font-extrabold text-accent">{rleEncoded}</div>
                 </div>
                 <div
                   className={`rounded-xl border p-3.5 ${

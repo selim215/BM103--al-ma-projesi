@@ -128,15 +128,15 @@ export const BM101ExamCenter: React.FC<BM101ExamCenterProps> = ({ onPeekSlide })
     return (
       <div className="space-y-6">
         <section className="rounded-xl border border-slate-200 bg-white p-6">
-          <h1 className="text-xl font-extrabold text-[#09251C]">
+          <h1 className="text-xl font-extrabold text-ink">
             BM101 Vize Sınav Merkezi — Hocanın 3 Soruluk Sınav Formatına Özel Senaryolar
           </h1>
           <p className="mt-1.5 text-sm text-slate-600">
             Her vize senaryosu tam olarak{' '}
-            <strong className="text-[#09251C]">3 sorudan</strong> oluşur:{' '}
-            <strong className="text-[#09251C]">1)</strong> Kod verip ekran çıktısı sorma (30p) ·{' '}
-            <strong className="text-[#09251C]">2)</strong> C programı / fonksiyonu yazma (40p) ·{' '}
-            <strong className="text-[#09251C]">3)</strong> Kod çalışırken verilen adımda bellekteki &amp; Call Stack&apos;teki değerleri sorma (30p).
+            <strong className="text-ink">3 sorudan</strong> oluşur:{' '}
+            <strong className="text-ink">1)</strong> Kod verip ekran çıktısı sorma (30p) ·{' '}
+            <strong className="text-ink">2)</strong> C programı / fonksiyonu yazma (40p) ·{' '}
+            <strong className="text-ink">3)</strong> Kod çalışırken verilen adımda bellekteki &amp; Call Stack&apos;teki değerleri sorma (30p).
           </p>
         </section>
 
@@ -146,14 +146,14 @@ export const BM101ExamCenter: React.FC<BM101ExamCenterProps> = ({ onPeekSlide })
             return (
               <article
                 key={sc.id}
-                className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-6 hover:border-[#09251C]"
+                className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-6 hover:border-ink"
               >
                 <div>
                   <div className="mb-2 flex items-center justify-between gap-2 text-xs font-bold">
-                    <span className="text-[#A55704]">{sc.badge}</span>
+                    <span className="text-accent">{sc.badge}</span>
                     <span className="font-mono text-slate-500">{sc.durationMin} Dk</span>
                   </div>
-                  <h2 className="text-lg font-extrabold text-[#09251C]">{sc.title}</h2>
+                  <h2 className="text-lg font-extrabold text-ink">{sc.title}</h2>
                   <div className="mt-2 text-xs font-semibold text-slate-700">{sc.formatSummary}</div>
                   <p className="mt-2 text-sm leading-relaxed text-slate-600">{sc.desc}</p>
                 </div>
@@ -168,7 +168,7 @@ export const BM101ExamCenter: React.FC<BM101ExamCenterProps> = ({ onPeekSlide })
                   <button
                     type="button"
                     onClick={() => startExam(sc)}
-                    className="w-full rounded-lg bg-[#09251C] px-4 py-2.5 text-sm font-bold text-[#F8EADC] hover:bg-[#0f3a2c]"
+                    className="w-full rounded-lg bg-ink px-4 py-2.5 text-sm font-bold text-paper hover:bg-ink-2"
                   >
                     {past !== undefined ? 'Senaryoyu Tekrar Çöz' : '3 Soruluk Vizeye Başla'}
                   </button>
@@ -244,14 +244,14 @@ export const BM101ExamCenter: React.FC<BM101ExamCenterProps> = ({ onPeekSlide })
       <section className="rounded-xl border border-slate-200 bg-white p-4 sm:p-5">
         <div className="flex flex-col items-center justify-between gap-4 sm:flex-row sm:flex-wrap">
           <div className="text-center sm:text-left">
-            <div className="text-xs font-bold text-[#A55704]">{activeScenario.badge}</div>
-            <h1 className="text-lg font-extrabold text-[#09251C]">{activeScenario.title}</h1>
+            <div className="text-xs font-bold text-accent">{activeScenario.badge}</div>
+            <h1 className="text-lg font-extrabold text-ink">{activeScenario.title}</h1>
             <div className="text-xs text-slate-500">{activeScenario.formatSummary}</div>
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-2.5">
             {!submitted ? (
-              <div className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-[#FAF6F0] px-3 py-1.5 font-mono text-sm font-bold text-[#09251C]">
+              <div className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-paper px-3 py-1.5 font-mono text-sm font-bold text-ink">
                 <Clock className="h-4 w-4" />
                 {formatTime(timeLeftSec)}
               </div>
@@ -273,7 +273,7 @@ export const BM101ExamCenter: React.FC<BM101ExamCenterProps> = ({ onPeekSlide })
               <button
                 type="button"
                 onClick={handleFinish}
-                className="rounded-lg bg-[#A55704] px-4 py-2 text-xs font-bold text-[#F8EADC] hover:bg-[#894603]"
+                className="rounded-lg bg-accent px-4 py-2 text-xs font-bold text-paper hover:bg-accent-dark"
               >
                 Sınavı Bitir &amp; Çözümleri Aç
               </button>
@@ -281,7 +281,7 @@ export const BM101ExamCenter: React.FC<BM101ExamCenterProps> = ({ onPeekSlide })
               <button
                 type="button"
                 onClick={() => startExam(activeScenario)}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-[#09251C] px-3.5 py-2 text-xs font-bold text-[#F8EADC] hover:bg-[#0f3a2c]"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-ink px-3.5 py-2 text-xs font-bold text-paper hover:bg-ink-2"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 Baştan Başla
@@ -300,7 +300,7 @@ export const BM101ExamCenter: React.FC<BM101ExamCenterProps> = ({ onPeekSlide })
                 <CheckCircle2 className="h-4 w-4 shrink-0" />
                 <span>{passedCount} / 3 Başarılı</span>
               </span>
-              <span className="font-mono text-[#09251C] tabular-nums">
+              <span className="font-mono text-ink tabular-nums">
                 {totalScore} / 100 Puan
               </span>
             </>
@@ -318,10 +318,10 @@ export const BM101ExamCenter: React.FC<BM101ExamCenterProps> = ({ onPeekSlide })
       {/* SORU 1: Kod -> Ekran Çıktısı */}
       {activeQIdx === 0 && (
       <article className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs">
-        <div className="h-[3px] w-full bg-[#A55704]" aria-hidden="true" />
+        <div className="h-[3px] w-full bg-accent" aria-hidden="true" />
 
         <div className="space-y-4 p-4 sm:p-6">
-          <div className="rounded-xl border border-slate-200 bg-[#FAF6F0] p-4 sm:p-5">
+          <div className="rounded-xl border border-slate-200 bg-paper p-4 sm:p-5">
             <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold uppercase tracking-wide text-slate-500">
               <span>{activeScenario.q1Output.points} Puan</span>
               {submitted && (
@@ -338,7 +338,7 @@ export const BM101ExamCenter: React.FC<BM101ExamCenterProps> = ({ onPeekSlide })
                         activeScenario.q1Output.slideNum
                       )
                     }
-                    className="inline-flex items-center gap-1 text-[#09251C] hover:underline"
+                    className="inline-flex items-center gap-1 text-ink hover:underline"
                   >
                     <BookOpen className="h-3 w-3" />
                     {activeScenario.q1Output.srcLabel}
@@ -346,7 +346,7 @@ export const BM101ExamCenter: React.FC<BM101ExamCenterProps> = ({ onPeekSlide })
                 </div>
               )}
             </div>
-            <h2 className="text-[15px] font-extrabold text-[#09251C] sm:text-base">
+            <h2 className="text-[15px] font-extrabold text-ink sm:text-base">
               {activeScenario.q1Output.title}
             </h2>
             <p className="mt-1.5 text-sm font-medium text-slate-800">{activeScenario.q1Output.prompt}</p>
@@ -365,7 +365,7 @@ export const BM101ExamCenter: React.FC<BM101ExamCenterProps> = ({ onPeekSlide })
                 value={q1Input}
                 onChange={(e) => setQ1Input(e.target.value)}
                 placeholder={'Örnek:\nmain-1: g=5 p=3\nislem: ...'}
-                className="w-full rounded-xl border border-slate-300 bg-[#FAF6F0] p-3 font-mono text-xs text-slate-900 focus:border-[#09251C] focus:bg-white focus:outline-none"
+                className="w-full rounded-xl border border-slate-300 bg-paper p-3 font-mono text-xs text-slate-900 focus:border-ink focus:bg-white focus:outline-none"
               />
             </div>
           </div>
@@ -396,10 +396,10 @@ export const BM101ExamCenter: React.FC<BM101ExamCenterProps> = ({ onPeekSlide })
       {/* SORU 2: Program Yazma */}
       {activeQIdx === 1 && (
       <article className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs">
-        <div className="h-[3px] w-full bg-[#A55704]" aria-hidden="true" />
+        <div className="h-[3px] w-full bg-accent" aria-hidden="true" />
 
         <div className="space-y-4 p-4 sm:p-6">
-          <div className="rounded-xl border border-slate-200 bg-[#FAF6F0] p-4 sm:p-5">
+          <div className="rounded-xl border border-slate-200 bg-paper p-4 sm:p-5">
             <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold uppercase tracking-wide text-slate-500">
               <span>{activeScenario.q2Coding.points} Puan</span>
               {submitted && (
@@ -416,7 +416,7 @@ export const BM101ExamCenter: React.FC<BM101ExamCenterProps> = ({ onPeekSlide })
                         activeScenario.q2Coding.slideNum
                       )
                     }
-                    className="inline-flex items-center gap-1 text-[#09251C] hover:underline"
+                    className="inline-flex items-center gap-1 text-ink hover:underline"
                   >
                     <BookOpen className="h-3 w-3" />
                     {activeScenario.q2Coding.srcLabel}
@@ -424,7 +424,7 @@ export const BM101ExamCenter: React.FC<BM101ExamCenterProps> = ({ onPeekSlide })
                 </div>
               )}
             </div>
-            <h2 className="text-[15px] font-extrabold text-[#09251C] sm:text-base">
+            <h2 className="text-[15px] font-extrabold text-ink sm:text-base">
               {activeScenario.q2Coding.title}
             </h2>
             <p className="mt-1.5 whitespace-pre-line text-sm font-medium text-slate-800">
@@ -432,8 +432,8 @@ export const BM101ExamCenter: React.FC<BM101ExamCenterProps> = ({ onPeekSlide })
             </p>
           </div>
 
-          <div className="rounded-lg border border-slate-200 bg-[#FAF6F0] p-3 text-xs text-slate-700">
-            <div className="font-bold text-[#09251C]">Kısıtlar ve Örnek G/Ç:</div>
+          <div className="rounded-lg border border-slate-200 bg-paper p-3 text-xs text-slate-700">
+            <div className="font-bold text-ink">Kısıtlar ve Örnek G/Ç:</div>
             <ul className="mt-1 list-disc space-y-0.5 pl-4">
               {activeScenario.q2Coding.constraints.map((c, i) => (
                 <li key={i}>{c}</li>
@@ -450,7 +450,7 @@ export const BM101ExamCenter: React.FC<BM101ExamCenterProps> = ({ onPeekSlide })
             value={q2Input}
             onChange={(e) => setQ2Input(e.target.value)}
             placeholder={'#include <stdio.h>\n\n// C kodunuzu buraya yazınız...'}
-            className="w-full rounded-xl border border-slate-300 bg-[#FAF6F0] p-3 font-mono text-xs text-slate-900 focus:border-[#09251C] focus:bg-white focus:outline-none"
+            className="w-full rounded-xl border border-slate-300 bg-paper p-3 font-mono text-xs text-slate-900 focus:border-ink focus:bg-white focus:outline-none"
           />
 
           {submitted && (
@@ -507,10 +507,10 @@ export const BM101ExamCenter: React.FC<BM101ExamCenterProps> = ({ onPeekSlide })
       {/* SORU 3: Çalışma Anında Bellek & Call Stack Değerleri */}
       {activeQIdx === 2 && (
       <article className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs">
-        <div className="h-[3px] w-full bg-[#A55704]" aria-hidden="true" />
+        <div className="h-[3px] w-full bg-accent" aria-hidden="true" />
 
         <div className="space-y-4 p-4 sm:p-6">
-          <div className="rounded-xl border border-slate-200 bg-[#FAF6F0] p-4 sm:p-5">
+          <div className="rounded-xl border border-slate-200 bg-paper p-4 sm:p-5">
             <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold uppercase tracking-wide text-slate-500">
               <span>{activeScenario.q3Memory.points} Puan</span>
               {submitted && (
@@ -527,7 +527,7 @@ export const BM101ExamCenter: React.FC<BM101ExamCenterProps> = ({ onPeekSlide })
                         activeScenario.q3Memory.slideNum
                       )
                     }
-                    className="inline-flex items-center gap-1 text-[#09251C] hover:underline"
+                    className="inline-flex items-center gap-1 text-ink hover:underline"
                   >
                     <BookOpen className="h-3 w-3" />
                     {activeScenario.q3Memory.srcLabel}
@@ -535,7 +535,7 @@ export const BM101ExamCenter: React.FC<BM101ExamCenterProps> = ({ onPeekSlide })
                 </div>
               )}
             </div>
-            <h2 className="text-[15px] font-extrabold text-[#09251C] sm:text-base">
+            <h2 className="text-[15px] font-extrabold text-ink sm:text-base">
               {activeScenario.q3Memory.title}
             </h2>
             <p className="mt-1.5 text-sm font-medium text-slate-800">{activeScenario.q3Memory.prompt}</p>
@@ -550,7 +550,7 @@ export const BM101ExamCenter: React.FC<BM101ExamCenterProps> = ({ onPeekSlide })
             </pre>
 
             <div className="space-y-2.5 lg:col-span-6">
-              <div className="text-xs font-bold text-[#09251C]">
+              <div className="text-xs font-bold text-ink">
                 Bu Andaki Bellek Hücre Değerlerini Yazınız:
               </div>
               {activeScenario.q3Memory.expectedSlots.map((slot, sIdx) => {
@@ -569,12 +569,12 @@ export const BM101ExamCenter: React.FC<BM101ExamCenterProps> = ({ onPeekSlide })
                         ? matched
                           ? 'border-emerald-400 bg-emerald-50'
                           : 'border-red-300 bg-red-50/60'
-                        : 'border-slate-200 bg-[#FAF6F0]'
+                        : 'border-slate-200 bg-paper'
                     }`}
                   >
                     <div className="mb-1 flex items-center justify-between">
-                      <span className="font-bold text-[#09251C]">
-                        {slot.scope} → <span className="font-mono text-[#A55704]">{slot.variable}</span>
+                      <span className="font-bold text-ink">
+                        {slot.scope} → <span className="font-mono text-accent">{slot.variable}</span>
                       </span>
                       {submitted && (
                         <span className="font-mono font-bold text-emerald-900">
@@ -590,7 +590,7 @@ export const BM101ExamCenter: React.FC<BM101ExamCenterProps> = ({ onPeekSlide })
                         setQ3Inputs((prev) => ({ ...prev, [sIdx]: e.target.value }))
                       }
                       placeholder="Bu andaki değeri yazınız..."
-                      className="w-full rounded border border-slate-300 bg-white px-2.5 py-1 font-mono text-xs text-slate-900 focus:border-[#09251C] focus:outline-none"
+                      className="w-full rounded border border-slate-300 bg-white px-2.5 py-1 font-mono text-xs text-slate-900 focus:border-ink focus:outline-none"
                     />
                     {submitted && (
                       <div className="mt-1 text-[11px] text-slate-700">{slot.note}</div>
@@ -602,9 +602,9 @@ export const BM101ExamCenter: React.FC<BM101ExamCenterProps> = ({ onPeekSlide })
           </div>
 
           {submitted && (
-            <div className="grid grid-cols-1 gap-4 rounded-xl border border-[#A55704]/30 bg-[#FAF6F0] p-4 lg:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 rounded-xl border border-accent/30 bg-paper p-4 lg:grid-cols-2">
               <div>
-                <div className="mb-2 flex items-center gap-1.5 text-xs font-extrabold text-[#09251C]">
+                <div className="mb-2 flex items-center gap-1.5 text-xs font-extrabold text-ink">
                   <Layers className="h-3.5 w-3.5" />
                   Bu Andaki Call Stack Sıralaması (Alttan Üste)
                 </div>
@@ -612,7 +612,7 @@ export const BM101ExamCenter: React.FC<BM101ExamCenterProps> = ({ onPeekSlide })
                   {activeScenario.q3Memory.expectedStackOrder.map((st, idx) => (
                     <div
                       key={idx}
-                      className="rounded border border-[#A55704]/35 bg-white px-3 py-1.5 font-mono text-xs font-bold text-[#09251C]"
+                      className="rounded border border-accent/35 bg-white px-3 py-1.5 font-mono text-xs font-bold text-ink"
                     >
                       {st}
                     </div>
@@ -621,13 +621,13 @@ export const BM101ExamCenter: React.FC<BM101ExamCenterProps> = ({ onPeekSlide })
               </div>
 
               <div>
-                <div className="mb-2 text-xs font-extrabold text-[#09251C]">
+                <div className="mb-2 text-xs font-extrabold text-ink">
                   Adım Adım Bellek Zaman Çizelgesi
                 </div>
                 <div className="space-y-1.5 text-xs text-slate-800">
                   {activeScenario.q3Memory.timelineSteps.map((ts) => (
                     <div key={ts.step} className="rounded border border-slate-200 bg-white p-2">
-                      <span className="font-mono font-bold text-[#A55704]">
+                      <span className="font-mono font-bold text-accent">
                         Adım {ts.step} ({ts.line}):
                       </span>{' '}
                       {ts.action} → <span className="font-mono font-semibold">{ts.memorySummary}</span>
@@ -647,7 +647,7 @@ export const BM101ExamCenter: React.FC<BM101ExamCenterProps> = ({ onPeekSlide })
           type="button"
           disabled={activeQIdx <= 0}
           onClick={() => setActiveQIdx((q) => Math.max(0, q - 1))}
-          className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-bold text-[#09251C] hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
+          className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-bold text-ink hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
         >
           <ChevronLeft className="h-4 w-4" />
           {activeQIdx > 0 ? `Soru ${activeQIdx}'e Dön` : 'Önceki Soru'}
@@ -657,7 +657,7 @@ export const BM101ExamCenter: React.FC<BM101ExamCenterProps> = ({ onPeekSlide })
           <button
             type="button"
             onClick={handleFinish}
-            className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-lg bg-[#A55704] px-4 py-2 text-xs font-bold text-[#F8EADC] hover:bg-[#894603]"
+            className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-lg bg-accent px-4 py-2 text-xs font-bold text-paper hover:bg-accent-dark"
           >
             Sınavı Bitir &amp; Puanla
           </button>
@@ -667,7 +667,7 @@ export const BM101ExamCenter: React.FC<BM101ExamCenterProps> = ({ onPeekSlide })
           type="button"
           disabled={activeQIdx >= 2}
           onClick={() => setActiveQIdx((q) => Math.min(2, q + 1))}
-          className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-lg bg-[#09251C] px-4 py-2 text-xs font-bold text-[#F8EADC] hover:bg-[#0f3a2c] disabled:cursor-not-allowed disabled:opacity-40"
+          className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-lg bg-ink px-4 py-2 text-xs font-bold text-paper hover:bg-ink-2 disabled:cursor-not-allowed disabled:opacity-40"
         >
           {activeQIdx < 2 ? `Soru ${activeQIdx + 2}'ye Geç` : 'Sonraki Soru'}
           <ChevronRight className="h-4 w-4" />

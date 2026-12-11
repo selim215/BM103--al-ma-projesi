@@ -57,7 +57,7 @@ export const MenuToRightArrowButton: React.FC<MenuToRightArrowButtonProps> = ({
   tone = 'dark',
 }) => {
   const isLight = tone === 'light';
-  const barColor = isLight ? 'bg-zinc-800' : 'bg-[#F8EADC]';
+  const barColor = isLight ? 'bg-zinc-800' : 'bg-accent-50';
   return (
     <button
       type="button"
@@ -67,11 +67,11 @@ export const MenuToRightArrowButton: React.FC<MenuToRightArrowButtonProps> = ({
       className={`lg:hidden relative inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D97706] ${
         isLight
           ? isOpen
-            ? 'scale-[1.03] border-[#C86414]/60 bg-[#A55704]/15 shadow-sm'
+            ? 'scale-[1.03] border-accent/60 bg-accent/15 shadow-sm'
             : 'border-zinc-900/15 bg-white/70 hover:border-zinc-900/30 hover:bg-white/95'
           : isOpen
-          ? 'scale-[1.03] border-[#F3D2AF]/55 bg-[#A55704]/35 shadow-sm'
-          : 'border-[#F3D2AF]/25 bg-white/10 hover:border-[#F3D2AF]/45 hover:bg-white/15'
+          ? 'scale-[1.03] border-accent-100/55 bg-accent/35 shadow-sm'
+          : 'border-accent-100/25 bg-white/10 hover:border-accent-100/45 hover:bg-white/15'
       }`}
     >
       <span className="relative block h-4 w-4" aria-hidden="true">
@@ -289,7 +289,7 @@ export const MobileCourseDrawer: React.FC<MobileCourseDrawerProps> = ({
       {/* Backdrop: click anywhere outside drawer to close */}
       <div
         onClick={onClose}
-        className={`absolute inset-0 touch-none bg-[#09251C]/55 backdrop-blur-[2px] transition-opacity duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        className={`absolute inset-0 touch-none bg-ink/55 backdrop-blur-[2px] transition-opacity duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
           isOpen ? 'opacity-100' : 'opacity-0'
         }`}
       />
@@ -297,13 +297,13 @@ export const MobileCourseDrawer: React.FC<MobileCourseDrawerProps> = ({
       {/* Slide-out Left Panel */}
       <nav
         aria-label={`${courseCode} Yan Menü`}
-        className={`relative flex h-full min-h-0 max-h-full w-[min(86vw,350px)] flex-col overflow-hidden border-r-2 border-[#A55704] bg-[#FAF6F0] text-[#09251C] shadow-2xl transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+        className={`relative flex h-full min-h-0 max-h-full w-[min(86vw,350px)] flex-col overflow-hidden border-r-2 border-accent bg-paper text-ink shadow-2xl transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
           isOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
         {/* Top Quick Navigation Actions */}
-        <div className="shrink-0 border-b border-[#09251C]/12 bg-[#F5ECE0] px-4 py-3">
-          <div className="text-[11px] font-bold tracking-wide text-[#09251C]/65">
+        <div className="shrink-0 border-b border-ink/12 bg-paper-2 px-4 py-3">
+          <div className="text-[11px] font-bold tracking-wide text-ink/65">
             {courseFullTitle}
           </div>
           <div className="mt-2 grid grid-cols-2 gap-2">
@@ -315,8 +315,8 @@ export const MobileCourseDrawer: React.FC<MobileCourseDrawerProps> = ({
               }}
               className={`inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-lg border px-2.5 py-2 text-xs font-extrabold transition-colors ${
                 isOnHomeOverview
-                  ? 'border-[#09251C] bg-[#09251C] text-[#F8EADC]'
-                  : 'border-[#09251C]/20 bg-white text-[#09251C] hover:bg-[#09251C]/5'
+                  ? 'border-ink bg-ink text-paper'
+                  : 'border-ink/20 bg-white text-ink hover:bg-ink/5'
               }`}
             >
               <Home className="h-3.5 w-3.5 shrink-0" />
@@ -328,7 +328,7 @@ export const MobileCourseDrawer: React.FC<MobileCourseDrawerProps> = ({
                 onClose();
                 onSwitchCourse();
               }}
-              className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-lg border border-[#A55704]/40 bg-white px-2.5 py-2 text-xs font-extrabold text-[#7C3F02] transition-colors hover:bg-[#F8EADC]"
+              className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-lg border border-accent/40 bg-white px-2.5 py-2 text-xs font-extrabold text-accent-deeper transition-colors hover:bg-accent-50"
             >
               <ArrowLeftRight className="h-3.5 w-3.5 shrink-0" />
               <span>Ders Değiştir</span>
@@ -343,8 +343,8 @@ export const MobileCourseDrawer: React.FC<MobileCourseDrawerProps> = ({
         >
           {/* Top-level Resources (Çıkmış Vizeler, Çalışma Soruları, Lecture Notes, A4 Özetler, Video Dersler...) */}
           <section>
-            <div className="mb-2 flex items-center gap-1.5 px-1 text-[11px] font-extrabold uppercase tracking-wider text-[#09251C]/65">
-              <Layers className="h-3.5 w-3.5 text-[#A55704]" />
+            <div className="mb-2 flex items-center gap-1.5 px-1 text-[11px] font-extrabold uppercase tracking-wider text-ink/65">
+              <Layers className="h-3.5 w-3.5 text-accent" />
               <span>Ders Kaynakları &amp; Araçlar</span>
             </div>
             <div className="space-y-1.5">
@@ -358,16 +358,16 @@ export const MobileCourseDrawer: React.FC<MobileCourseDrawerProps> = ({
                   }}
                   className={`flex min-h-[44px] w-full items-center justify-between gap-2.5 rounded-xl border px-3 py-2.5 text-left transition-colors ${
                     item.isActive && !isOnHomeOverview
-                      ? 'border-[#A55704] bg-[#09251C] text-[#F8EADC] shadow-xs'
-                      : 'border-[#09251C]/12 bg-white text-[#09251C] hover:border-[#A55704]/40 hover:bg-[#F5ECE0]/60'
+                      ? 'border-accent bg-ink text-paper shadow-xs'
+                      : 'border-ink/12 bg-white text-ink hover:border-accent/40 hover:bg-paper-2/60'
                   }`}
                 >
                   <span className="flex min-w-0 items-center gap-2.5">
                     <span
                       className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ${
                         item.isActive && !isOnHomeOverview
-                          ? 'bg-white/15 text-[#F3D2AF]'
-                          : 'bg-[#F5ECE0] text-[#09251C]'
+                          ? 'bg-white/15 text-mint'
+                          : 'bg-paper-2 text-ink'
                       }`}
                     >
                       {item.icon}
@@ -380,7 +380,7 @@ export const MobileCourseDrawer: React.FC<MobileCourseDrawerProps> = ({
                         <span
                           className={`block truncate text-[10px] ${
                             item.isActive && !isOnHomeOverview
-                              ? 'text-[#F8EADC]/75'
+                              ? 'text-paper/75'
                               : 'text-slate-500'
                           }`}
                         >
@@ -392,8 +392,8 @@ export const MobileCourseDrawer: React.FC<MobileCourseDrawerProps> = ({
                   <ChevronRight
                     className={`h-4 w-4 shrink-0 ${
                       item.isActive && !isOnHomeOverview
-                        ? 'text-[#F3D2AF]'
-                        : 'text-[#09251C]/40'
+                        ? 'text-mint'
+                        : 'text-ink/40'
                     }`}
                   />
                 </button>
@@ -403,8 +403,8 @@ export const MobileCourseDrawer: React.FC<MobileCourseDrawerProps> = ({
 
           {/* Module-by-Module Accordions including Interactive Lab & Module Subtabs */}
           <section>
-            <div className="mb-2 flex items-center gap-1.5 px-1 text-[11px] font-extrabold uppercase tracking-wider text-[#09251C]/65">
-              <FlaskConical className="h-3.5 w-3.5 text-[#A55704]" />
+            <div className="mb-2 flex items-center gap-1.5 px-1 text-[11px] font-extrabold uppercase tracking-wider text-ink/65">
+              <FlaskConical className="h-3.5 w-3.5 text-accent" />
               <span>Modül Modül Konular &amp; Laboratuvar</span>
             </div>
 
@@ -416,7 +416,7 @@ export const MobileCourseDrawer: React.FC<MobileCourseDrawerProps> = ({
                   <React.Fragment key={mod.id}>
                     {mod.dividerTitle && (
                       <div className="pt-2 pb-1">
-                        <div className="border-t border-dashed border-[#A55704]/50 pt-2 text-[10px] font-extrabold uppercase tracking-wide text-[#A55704]">
+                        <div className="border-t border-dashed border-accent/50 pt-2 text-[10px] font-extrabold uppercase tracking-wide text-accent">
                           {mod.dividerTitle}
                         </div>
                         {mod.dividerHint && (
@@ -428,8 +428,8 @@ export const MobileCourseDrawer: React.FC<MobileCourseDrawerProps> = ({
                     <div
                       className={`overflow-hidden rounded-xl border transition-colors ${
                         mod.isActive
-                          ? 'border-[#A55704]/55 bg-white shadow-xs'
-                          : 'border-[#09251C]/12 bg-white/85'
+                          ? 'border-accent/55 bg-white shadow-xs'
+                          : 'border-ink/12 bg-white/85'
                       }`}
                     >
                       <button
@@ -438,22 +438,22 @@ export const MobileCourseDrawer: React.FC<MobileCourseDrawerProps> = ({
                           setExpandedModuleId((prev) => (prev === mod.id ? '' : mod.id))
                         }
                         aria-expanded={isExpanded}
-                        className="flex min-h-[48px] w-full items-start justify-between gap-2 px-3 py-2.5 text-left transition-colors hover:bg-[#FAF6F0]/70"
+                        className="flex min-h-[48px] w-full items-start justify-between gap-2 px-3 py-2.5 text-left transition-colors hover:bg-paper/70"
                       >
                         <span className="flex min-w-0 items-start gap-2">
                           <span
                             className={`mt-0.5 shrink-0 whitespace-nowrap rounded px-2 py-0.5 text-[10px] font-extrabold ${
                               mod.isActive
-                                ? 'bg-[#A55704] text-[#F8EADC]'
+                                ? 'bg-accent text-paper'
                                 : mod.isCompleted
                                 ? 'bg-emerald-700 text-white'
-                                : 'bg-[#09251C] text-[#F8EADC]'
+                                : 'bg-ink text-paper'
                             }`}
                           >
                             {mod.tag}
                           </span>
                           <span className="min-w-0">
-                            <span className="flex items-center gap-1.5 text-xs font-extrabold leading-snug text-[#09251C]">
+                            <span className="flex items-center gap-1.5 text-xs font-extrabold leading-snug text-ink">
                               <span>{mod.title}</span>
                               {mod.isCompleted && (
                                 <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-600" />
@@ -468,7 +468,7 @@ export const MobileCourseDrawer: React.FC<MobileCourseDrawerProps> = ({
                               <span
                                 className={`mt-1 inline-block rounded px-1.5 py-0.5 text-[9px] font-bold ${
                                   mod.badgeTone === 'amber'
-                                    ? 'bg-[#F3D2AF]/75 text-[#7C3F02]'
+                                    ? 'bg-accent-100/75 text-accent-deeper'
                                     : 'bg-slate-200 text-slate-700'
                                 }`}
                               >
@@ -478,14 +478,14 @@ export const MobileCourseDrawer: React.FC<MobileCourseDrawerProps> = ({
                           </span>
                         </span>
                         <ChevronDown
-                          className={`mt-1 h-4 w-4 shrink-0 text-[#09251C]/55 transition-transform duration-200 ${
+                          className={`mt-1 h-4 w-4 shrink-0 text-ink/55 transition-transform duration-200 ${
                             isExpanded ? 'rotate-180' : ''
                           }`}
                         />
                       </button>
 
                       {isExpanded && (
-                        <div className="space-y-1 border-t border-[#09251C]/10 bg-[#FAF6F0]/65 px-2.5 py-2">
+                        <div className="space-y-1 border-t border-ink/10 bg-paper/65 px-2.5 py-2">
                           {mod.actions.map((act) => {
                             const isInteractive = act.kind === 'interactive';
                             return (
@@ -498,10 +498,10 @@ export const MobileCourseDrawer: React.FC<MobileCourseDrawerProps> = ({
                                 }}
                                 className={`flex min-h-[40px] w-full items-center justify-between gap-2 rounded-lg border px-2.5 py-2 text-left text-xs font-bold transition-colors ${
                                   act.isActive
-                                    ? 'border-[#09251C] bg-[#09251C] text-[#F8EADC]'
+                                    ? 'border-ink bg-ink text-paper'
                                     : isInteractive
-                                    ? 'border-[#A55704]/35 bg-[#F8EADC]/80 text-[#7C3F02] hover:bg-[#F3D2AF]/70'
-                                    : 'border-[#09251C]/10 bg-white text-[#09251C] hover:border-[#A55704]/35 hover:bg-white'
+                                    ? 'border-accent/35 bg-accent-50/80 text-accent-deeper hover:bg-accent-100/70'
+                                    : 'border-ink/10 bg-white text-ink hover:border-accent/35 hover:bg-white'
                                 }`}
                               >
                                 <span className="flex min-w-0 items-center gap-2">

@@ -174,16 +174,16 @@ export const ExamCenter: React.FC<ExamCenterProps> = ({ onPeekSlideBySource }) =
     return (
       <div className="space-y-6">
         <section className="rounded-xl border border-slate-200 bg-white p-6">
-          <h1 className="text-xl font-extrabold text-[#09251C]">
+          <h1 className="text-xl font-extrabold text-ink">
             Vize Sınav Merkezi — Hocanın Soru Metodlarına Özel 3 Vize Senaryosu
           </h1>
           <p className="mt-1.5 text-sm text-slate-600">
             Üç senaryonun tamamı dersin vize metodolojisine uygun olarak{' '}
-            <strong className="text-[#09251C]">Doğru / Yanlış</strong>,{' '}
-            <strong className="text-[#09251C]">Test</strong> ve{' '}
-            <strong className="text-[#09251C]">Klasik</strong> bölümlerinden oluşur. Tarih ezberi yerine{' '}
-            <strong className="text-[#09251C]">ilkler</strong>, işlem yerine{' '}
-            <strong className="text-[#09251C]">sözel Minterm/Maxterm</strong> ve hem sözel hem sayısal sorular içerir.
+            <strong className="text-ink">Doğru / Yanlış</strong>,{' '}
+            <strong className="text-ink">Test</strong> ve{' '}
+            <strong className="text-ink">Klasik</strong> bölümlerinden oluşur. Tarih ezberi yerine{' '}
+            <strong className="text-ink">ilkler</strong>, işlem yerine{' '}
+            <strong className="text-ink">sözel Minterm/Maxterm</strong> ve hem sözel hem sayısal sorular içerir.
           </p>
         </section>
 
@@ -194,16 +194,16 @@ export const ExamCenter: React.FC<ExamCenterProps> = ({ onPeekSlideBySource }) =
             return (
               <article
                 key={sc.id}
-                className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-6 transition-colors hover:border-[#09251C]"
+                className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-6 transition-colors hover:border-ink"
               >
                 <div>
                   <div className="mb-2 flex items-center justify-between gap-2 text-xs font-bold">
-                    <span className="text-[#A55704]">{sc.badge}</span>
+                    <span className="text-accent">{sc.badge}</span>
                     <span className="font-mono text-slate-500 tabular-nums">
                       {sc.questions.length} Soru · {sc.durationMin} Dk
                     </span>
                   </div>
-                  <h2 className="text-lg font-extrabold text-[#09251C]">{sc.title}</h2>
+                  <h2 className="text-lg font-extrabold text-ink">{sc.title}</h2>
                   <div className="mt-2 text-xs font-semibold text-slate-700">
                     {sc.formatSummary} · Toplam {totalPts} Puan
                   </div>
@@ -222,7 +222,7 @@ export const ExamCenter: React.FC<ExamCenterProps> = ({ onPeekSlideBySource }) =
                   <button
                     type="button"
                     onClick={() => startScenario(sc)}
-                    className="w-full rounded-lg bg-[#09251C] px-4 py-2.5 text-sm font-bold text-[#F8EADC] transition-colors hover:bg-[#0f3a2c] whitespace-nowrap"
+                    className="w-full rounded-lg bg-ink px-4 py-2.5 text-sm font-bold text-paper transition-colors hover:bg-ink-2 whitespace-nowrap"
                   >
                     {past ? 'Sınavı Yeniden Başlat' : 'Sınava Başla'}
                   </button>
@@ -363,8 +363,8 @@ export const ExamCenter: React.FC<ExamCenterProps> = ({ onPeekSlideBySource }) =
       <section className="rounded-xl border border-slate-200 bg-white p-4 sm:p-5">
         <div className="flex flex-col items-center justify-between gap-4 sm:flex-row sm:flex-wrap">
           <div className="text-center sm:text-left">
-            <div className="text-xs font-bold text-[#A55704]">{activeScenario.badge}</div>
-            <h1 className="text-lg font-extrabold text-[#09251C]">{activeScenario.title}</h1>
+            <div className="text-xs font-bold text-accent">{activeScenario.badge}</div>
+            <h1 className="text-lg font-extrabold text-ink">{activeScenario.title}</h1>
             <div className="mt-0.5 text-xs font-medium text-slate-500">
               {activeScenario.formatSummary}
             </div>
@@ -376,7 +376,7 @@ export const ExamCenter: React.FC<ExamCenterProps> = ({ onPeekSlideBySource }) =
                 className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 font-mono text-sm font-bold tabular-nums ${
                   timeLeftSec <= 120
                     ? 'border-red-300 bg-red-50 text-red-800'
-                    : 'border-slate-200 bg-[#FAF6F0] text-[#09251C]'
+                    : 'border-slate-200 bg-paper text-ink'
                 }`}
               >
                 <Clock className="h-4 w-4" />
@@ -400,7 +400,7 @@ export const ExamCenter: React.FC<ExamCenterProps> = ({ onPeekSlideBySource }) =
               <button
                 type="button"
                 onClick={handleSubmitExam}
-                className="rounded-lg bg-[#A55704] px-4 py-2 text-xs font-bold text-[#F8EADC] hover:bg-[#894603] whitespace-nowrap"
+                className="rounded-lg bg-accent px-4 py-2 text-xs font-bold text-paper hover:bg-accent-dark whitespace-nowrap"
               >
                 Sınavı Bitir ({answeredCount}/{totalQ})
               </button>
@@ -408,7 +408,7 @@ export const ExamCenter: React.FC<ExamCenterProps> = ({ onPeekSlideBySource }) =
               <button
                 type="button"
                 onClick={() => startScenario(activeScenario)}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-[#09251C] px-3.5 py-2 text-xs font-bold text-[#F8EADC] hover:bg-[#0f3a2c] whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-ink px-3.5 py-2 text-xs font-bold text-paper hover:bg-ink-2 whitespace-nowrap"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 Tekrar Çöz
@@ -453,7 +453,7 @@ export const ExamCenter: React.FC<ExamCenterProps> = ({ onPeekSlideBySource }) =
             <div className="flex flex-wrap items-center justify-center gap-5 font-mono text-sm tabular-nums">
               <div className="text-center sm:text-left">
                 <span className="font-sans text-xs text-slate-500">Toplam Puan</span>
-                <div className="text-2xl font-extrabold text-[#09251C]">
+                <div className="text-2xl font-extrabold text-ink">
                   {totalEarned} / {totalPoints}
                 </div>
               </div>
@@ -467,7 +467,7 @@ export const ExamCenter: React.FC<ExamCenterProps> = ({ onPeekSlideBySource }) =
               </div>
               <div className="text-center sm:text-left">
                 <span className="font-sans text-xs text-slate-500">Klasik (Tam / Yarım / 0)</span>
-                <div className="text-lg font-bold text-[#09251C]">
+                <div className="text-lg font-bold text-ink">
                   {classicFull} / {classicPartial} / {classicZero}
                 </div>
               </div>
@@ -476,7 +476,7 @@ export const ExamCenter: React.FC<ExamCenterProps> = ({ onPeekSlideBySource }) =
             <button
               type="button"
               onClick={() => setViewAllReview((v) => !v)}
-              className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-[#FAF6F0] px-3.5 py-2 text-xs font-bold text-[#09251C] hover:bg-[#F8EADC] whitespace-nowrap"
+              className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-paper px-3.5 py-2 text-xs font-bold text-ink hover:bg-accent-50 whitespace-nowrap"
             >
               <ListChecks className="h-4 w-4" />
               {viewAllReview ? 'Tek Tek Soru Görünümü' : 'Tüm Çözümleri Listele'}
@@ -507,7 +507,7 @@ export const ExamCenter: React.FC<ExamCenterProps> = ({ onPeekSlideBySource }) =
                       Soru {idx + 1} / {totalQ}
                     </span>
                     <span className="text-slate-300">·</span>
-                    <span className="text-[#09251C]">{getKindLabel(item.kind)}</span>
+                    <span className="text-ink">{getKindLabel(item.kind)}</span>
                     <span className="text-slate-300">·</span>
                     <span className={isFull ? 'text-emerald-800' : isPartial ? 'text-amber-800' : 'text-red-800'}>
                       {earnedPts} / {item.points} Puan
@@ -516,14 +516,14 @@ export const ExamCenter: React.FC<ExamCenterProps> = ({ onPeekSlideBySource }) =
                   <button
                     type="button"
                     onClick={() => onPeekSlideBySource(item.src)}
-                    className="inline-flex max-w-full items-center gap-1 rounded border border-slate-200 bg-white px-2.5 py-1 text-left text-xs font-semibold text-[#09251C] hover:bg-[#FAF6F0] [overflow-wrap:anywhere]"
+                    className="inline-flex max-w-full items-center gap-1 rounded border border-slate-200 bg-white px-2.5 py-1 text-left text-xs font-semibold text-ink hover:bg-paper [overflow-wrap:anywhere]"
                   >
                     <BookOpen className="h-3.5 w-3.5 shrink-0" />
                     {item.src}
                   </button>
                 </div>
 
-                <div className="mb-3 whitespace-pre-line text-[15px] font-bold text-[#09251C] [overflow-wrap:anywhere]">
+                <div className="mb-3 whitespace-pre-line text-[15px] font-bold text-ink [overflow-wrap:anywhere]">
                   {item.q}
                 </div>
 
@@ -586,10 +586,10 @@ export const ExamCenter: React.FC<ExamCenterProps> = ({ onPeekSlideBySource }) =
         </div>
       ) : (
         <article className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs">
-          <div className="h-[3px] w-full bg-[#A55704]" aria-hidden="true" />
+          <div className="h-[3px] w-full bg-accent" aria-hidden="true" />
 
           <div className="space-y-5 p-4 sm:p-6">
-            <div className="rounded-xl border border-slate-200 bg-[#FAF6F0] p-4 sm:p-5">
+            <div className="rounded-xl border border-slate-200 bg-paper p-4 sm:p-5">
               <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold uppercase tracking-wide text-slate-500">
                 <span>
                   {getKindLabel(q.kind)} · {q.points} Puan
@@ -598,7 +598,7 @@ export const ExamCenter: React.FC<ExamCenterProps> = ({ onPeekSlideBySource }) =
                   <button
                     type="button"
                     onClick={() => onPeekSlideBySource(q.src)}
-                    className="inline-flex max-w-full items-center gap-1 text-left text-[#09251C] hover:underline [overflow-wrap:anywhere]"
+                    className="inline-flex max-w-full items-center gap-1 text-left text-ink hover:underline [overflow-wrap:anywhere]"
                   >
                     <BookOpen className="h-3 w-3 shrink-0" />
                     {q.src}
@@ -607,7 +607,7 @@ export const ExamCenter: React.FC<ExamCenterProps> = ({ onPeekSlideBySource }) =
                   <span>Kaynak sınav sonunda açılır</span>
                 )}
               </div>
-              <h2 className="whitespace-pre-line text-[15px] font-semibold leading-relaxed text-[#09251C] [overflow-wrap:anywhere] sm:text-base">
+              <h2 className="whitespace-pre-line text-[15px] font-semibold leading-relaxed text-ink [overflow-wrap:anywhere] sm:text-base">
                 {q.q}
               </h2>
             </div>
@@ -631,7 +631,7 @@ export const ExamCenter: React.FC<ExamCenterProps> = ({ onPeekSlideBySource }) =
                       setClassicAnswers((prev) => ({ ...prev, [currentQ]: e.target.value }))
                     }
                     placeholder="Cevabınızı buraya yazınız..."
-                    className="w-full rounded-lg border border-slate-300 bg-[#FAF6F0]/60 p-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#09251C] focus:bg-white focus:outline-none"
+                    className="w-full rounded-lg border border-slate-300 bg-paper/60 p-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-ink focus:bg-white focus:outline-none"
                   />
                 </div>
               )
@@ -642,8 +642,8 @@ export const ExamCenter: React.FC<ExamCenterProps> = ({ onPeekSlideBySource }) =
                   const showOk = submitted && oIdx === q.ans;
                   const showBad = submitted && isChosen && oIdx !== q.ans;
                   let btnClass =
-                    'border-slate-200 bg-white text-slate-900 hover:border-[#09251C] hover:bg-slate-50';
-                  let badgeClass = 'bg-slate-100 text-[#09251C]';
+                    'border-slate-200 bg-white text-slate-900 hover:border-ink hover:bg-slate-50';
+                  let badgeClass = 'bg-slate-100 text-ink';
 
                   if (submitted) {
                     if (showOk) {
@@ -657,8 +657,8 @@ export const ExamCenter: React.FC<ExamCenterProps> = ({ onPeekSlideBySource }) =
                       badgeClass = 'bg-slate-200 text-slate-600';
                     }
                   } else if (isChosen) {
-                    btnClass = 'border-[#09251C] bg-[#F8EADC]/60 font-semibold text-[#09251C] ring-1 ring-[#09251C]';
-                    badgeClass = 'bg-[#09251C] text-[#F8EADC]';
+                    btnClass = 'border-ink bg-accent-50/60 font-semibold text-ink ring-1 ring-ink';
+                    badgeClass = 'bg-ink text-paper';
                   }
 
                   return (
@@ -694,7 +694,7 @@ export const ExamCenter: React.FC<ExamCenterProps> = ({ onPeekSlideBySource }) =
             )}
 
             {submitted && (
-              <div className="flex items-start gap-2 rounded-xl border border-slate-200 bg-[#FAF6F0] px-4 py-3 text-sm text-slate-800">
+              <div className="flex items-start gap-2 rounded-xl border border-slate-200 bg-paper px-4 py-3 text-sm text-slate-800">
                 {getQuestionEarnedPoints(q, currentQ, choiceAnswers, classicGrades) === q.points ? (
                   <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700" />
                 ) : q.kind === 'classic' ? (
@@ -713,7 +713,7 @@ export const ExamCenter: React.FC<ExamCenterProps> = ({ onPeekSlideBySource }) =
                 type="button"
                 disabled={currentQ <= 0}
                 onClick={() => setCurrentQ((c) => Math.max(0, c - 1))}
-                className="inline-flex min-h-[42px] items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-bold text-[#09251C] hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40 whitespace-nowrap"
+                className="inline-flex min-h-[42px] items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-bold text-ink hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40 whitespace-nowrap"
               >
                 <ArrowLeft className="h-4 w-4" />
                 {currentQ > 0 ? `Soru ${currentQ}'e Dön` : 'Önceki Soru'}
@@ -747,7 +747,7 @@ export const ExamCenter: React.FC<ExamCenterProps> = ({ onPeekSlideBySource }) =
                 <button
                   type="button"
                   onClick={handleSubmitExam}
-                  className="inline-flex min-h-[42px] items-center rounded-lg bg-[#A55704] px-4 py-2 text-xs font-bold text-[#F8EADC] hover:bg-[#894603] whitespace-nowrap"
+                  className="inline-flex min-h-[42px] items-center rounded-lg bg-accent px-4 py-2 text-xs font-bold text-paper hover:bg-accent-dark whitespace-nowrap"
                 >
                   Sınavı Bitir ve Puanla
                 </button>
@@ -756,7 +756,7 @@ export const ExamCenter: React.FC<ExamCenterProps> = ({ onPeekSlideBySource }) =
                   type="button"
                   disabled={currentQ >= totalQ - 1}
                   onClick={() => setCurrentQ((c) => Math.min(totalQ - 1, c + 1))}
-                  className="inline-flex min-h-[42px] items-center gap-1.5 rounded-lg bg-[#09251C] px-4 py-2 text-xs font-bold text-[#F8EADC] hover:bg-[#0f3a2c] disabled:cursor-not-allowed disabled:opacity-40 whitespace-nowrap"
+                  className="inline-flex min-h-[42px] items-center gap-1.5 rounded-lg bg-ink px-4 py-2 text-xs font-bold text-paper hover:bg-ink-2 disabled:cursor-not-allowed disabled:opacity-40 whitespace-nowrap"
                 >
                   {currentQ < totalQ - 1 ? `Soru ${currentQ + 2}'ye Geç` : 'Sonraki Soru'}
                   <ArrowRight className="h-4 w-4" />

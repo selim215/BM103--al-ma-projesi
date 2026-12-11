@@ -31,10 +31,10 @@ export const YoutubeVideoLink: React.FC<YoutubeVideoLinkProps> = ({
 }) => {
   const styles =
     variant === 'hero'
-      ? 'border border-[#F3D2AF]/30 bg-white/10 text-[#F8EADC] hover:bg-white/20 px-3.5 py-2 text-xs font-bold rounded-lg'
+      ? 'border border-accent-100/30 bg-white/10 text-paper hover:bg-white/20 px-3.5 py-2 text-xs font-bold rounded-lg'
       : variant === 'compact'
-      ? 'border border-red-200 bg-red-50/90 text-[#09251C] hover:border-red-300 hover:bg-red-100 px-2.5 py-1 text-[11px] font-bold rounded'
-      : 'border border-red-200 bg-white text-[#09251C] hover:border-red-300 hover:bg-red-50 px-2.5 py-1 text-[11px] font-bold rounded';
+      ? 'border border-red-200 bg-red-50/90 text-ink hover:border-red-300 hover:bg-red-100 px-2.5 py-1 text-[11px] font-bold rounded'
+      : 'border border-red-200 bg-white text-ink hover:border-red-300 hover:bg-red-50 px-2.5 py-1 text-[11px] font-bold rounded';
 
   return (
     <a

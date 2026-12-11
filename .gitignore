@@ -6,3 +6,8 @@ coverage/
 *.log
 .env*
 !.env.example
+
+# Local design-tool state and npm lockfile (project uses bun.lock)
+.taste-skill/
+.impeccable/mocks/
+package-lock.json

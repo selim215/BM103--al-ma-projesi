@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import { withSheetPresence } from './shell/Presence';
 import { X, BookOpen, CheckCircle2, Code2, ExternalLink } from 'lucide-react';
 import { BM101_WEEKS } from '../data/bm101Weeks';
 import { PdfSlidePreview } from './PdfSlidePreview';
@@ -17,7 +18,7 @@ interface BM101SlidePeekModalProps {
   onOpenFullReader: (weekId: string, slideIdx: number) => void;
 }
 
-export const BM101SlidePeekModal: React.FC<BM101SlidePeekModalProps> = ({
+const BM101SlidePeekModalInner: React.FC<BM101SlidePeekModalProps> = ({
   peek,
   onClose,
   onOpenFullReader,
@@ -63,7 +64,7 @@ export const BM101SlidePeekModal: React.FC<BM101SlidePeekModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#09251C]/65 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-ink/65 p-4 backdrop-blur-sm"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
@@ -73,9 +74,9 @@ export const BM101SlidePeekModal: React.FC<BM101SlidePeekModalProps> = ({
         className="flex max-h-[90vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between gap-4 border-b-2 border-[#A55704] bg-[#09251C] px-5 py-3.5 text-[#F8EADC]">
+        <div className="flex items-center justify-between gap-4 border-b-2 border-accent bg-ink px-5 py-3.5 text-paper">
           <div className="min-w-0">
-            <div className="text-[11px] font-semibold text-[#F3D2AF]">
+            <div className="text-[11px] font-semibold text-mint">
               {peek.pdfLabel} · PDF Sayfa {peek.slideNum}
             </div>
             <h3 id="bm101-peek-title" className="truncate text-base font-bold">
@@ -86,7 +87,7 @@ export const BM101SlidePeekModal: React.FC<BM101SlidePeekModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Kapat"
-            className="shrink-0 rounded-lg p-1.5 text-[#F3D2AF] transition-colors hover:bg-white/10 hover:text-[#F8EADC]"
+            className="shrink-0 rounded-lg p-1.5 text-mint transition-colors hover:bg-white/10 hover:text-paper"
           >
             <X className="h-5 w-5" />
           </button>
@@ -105,8 +106,8 @@ export const BM101SlidePeekModal: React.FC<BM101SlidePeekModalProps> = ({
           <div className="space-y-4">
             {matchedSlide ? (
               <>
-                <div className="rounded-xl border border-slate-200 bg-[#FAF6F0] p-4">
-                  <div className="mb-1.5 text-xs font-extrabold uppercase tracking-wide text-[#09251C]">
+                <div className="rounded-xl border border-slate-200 bg-paper p-4">
+                  <div className="mb-1.5 text-xs font-extrabold uppercase tracking-wide text-ink">
                     Slayt Açıklaması
                   </div>
                   <p className="text-sm leading-relaxed text-slate-700">
@@ -130,7 +131,7 @@ export const BM101SlidePeekModal: React.FC<BM101SlidePeekModalProps> = ({
 
                 {matchedSlide.codeSnippet && (
                   <div className="rounded-xl border border-slate-800 bg-slate-900 p-4 text-slate-100">
-                    <div className="mb-2 flex items-center gap-1.5 text-xs font-bold text-[#F3D2AF]">
+                    <div className="mb-2 flex items-center gap-1.5 text-xs font-bold text-mint">
                       <Code2 className="h-3.5 w-3.5" />
                       İlgili C Kodu
                     </div>
@@ -141,14 +142,14 @@ export const BM101SlidePeekModal: React.FC<BM101SlidePeekModalProps> = ({
                 )}
               </>
             ) : (
-              <div className="rounded-xl border border-slate-200 bg-[#FAF6F0] p-4 text-sm leading-relaxed text-slate-700">
+              <div className="rounded-xl border border-slate-200 bg-paper p-4 text-sm leading-relaxed text-slate-700">
                 Bu PDF sayfasının birebir orijinal görünümü solda yer almaktadır. Hafta içi slayt okuyucudan ilgili dersin özet ve çözümlerini inceleyebilirsiniz.
               </div>
             )}
           </div>
         </div>
 
-        <div className="flex flex-col items-center justify-between gap-3 border-t border-slate-200 bg-[#FAF6F0] px-4 py-3 sm:flex-row sm:px-5">
+        <div className="flex flex-col items-center justify-between gap-3 border-t border-slate-200 bg-paper px-4 py-3 sm:flex-row sm:px-5">
           <span className="text-center text-xs text-slate-500 sm:text-left">
             Kaynak: {peek.pdfLabel} (Yalnızca BM101 arşivi)
           </span>
@@ -157,9 +158,9 @@ export const BM101SlidePeekModal: React.FC<BM101SlidePeekModalProps> = ({
               href={resolvePdfOpenUrl(peek.pdfFile, peek.slideNum)}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-1.5 text-xs font-bold text-[#09251C] hover:bg-[#F8EADC]"
+              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-1.5 text-xs font-bold text-ink hover:bg-accent-50"
             >
-              <ExternalLink className="h-3.5 w-3.5 text-[#A55704]" />
+              <ExternalLink className="h-3.5 w-3.5 text-accent" />
               Yeni Sekmede Aç
             </a>
             <button
@@ -176,7 +177,7 @@ export const BM101SlidePeekModal: React.FC<BM101SlidePeekModalProps> = ({
                   onClose();
                   onOpenFullReader(matchedWeek.id, matchedIdx);
                 }}
-                className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg bg-[#09251C] px-3.5 py-1.5 text-xs font-bold text-[#F8EADC] hover:bg-[#0f3a2c]"
+                className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg bg-ink px-3.5 py-1.5 text-xs font-bold text-paper hover:bg-ink-2"
               >
                 <BookOpen className="h-3.5 w-3.5" />
                 Slayt Okuyucuda Aç
@@ -188,3 +189,5 @@ export const BM101SlidePeekModal: React.FC<BM101SlidePeekModalProps> = ({
     </div>
   );
 };
+
+export const BM101SlidePeekModal = withSheetPresence(BM101SlidePeekModalInner, (p) => Boolean(p.peek), 'dialog');

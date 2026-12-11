@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { withSheetPresence } from './shell/Presence';
 import {
   AlertTriangle,
   Check,
@@ -31,7 +32,7 @@ interface SchedulerSectionModalProps {
   ) => void;
 }
 
-export const SchedulerSectionModal: React.FC<SchedulerSectionModalProps> = ({
+const SchedulerSectionModalInner: React.FC<SchedulerSectionModalProps> = ({
   open,
   modalData,
   courseData,
@@ -179,7 +180,7 @@ export const SchedulerSectionModal: React.FC<SchedulerSectionModalProps> = ({
         className={`flex max-h-[88vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border shadow-2xl ${
           darkMode
             ? 'border-white/[0.15] bg-[#18191E]/90 text-zinc-100 backdrop-blur-2xl backdrop-saturate-150'
-            : 'border-[#09251C]/15 bg-[#FAF6F0] text-[#09251C]'
+            : 'border-ink/15 bg-paper text-ink'
         }`}
       >
         {/* Header */}
@@ -187,13 +188,13 @@ export const SchedulerSectionModal: React.FC<SchedulerSectionModalProps> = ({
           className={`flex items-start justify-between gap-4 border-b px-5 py-4 ${
             darkMode
               ? 'border-white/10 bg-white/[0.05]'
-              : 'border-b-2 border-[#A55704] bg-[#09251C] text-[#F8EADC]'
+              : 'border-b-2 border-accent bg-ink text-paper'
           }`}
         >
           <div>
             <div
               className={`flex items-center gap-2 text-xs font-bold tracking-wide uppercase ${
-                darkMode ? 'opacity-75' : 'text-[#F3D2AF]'
+                darkMode ? 'opacity-75' : 'text-mint'
               }`}
             >
               <Layers className="h-3.5 w-3.5 text-[#D97706]" />
@@ -215,7 +216,7 @@ export const SchedulerSectionModal: React.FC<SchedulerSectionModalProps> = ({
             className={`flex h-8 w-8 items-center justify-center rounded-lg border transition-colors ${
               darkMode
                 ? 'border-white/15 bg-white/10 text-zinc-100 hover:bg-white/20'
-                : 'border-[#F3D2AF]/25 bg-[#0d3528] text-[#F8EADC] hover:border-[#F3D2AF]'
+                : 'border-accent-100/25 bg-ink-3 text-paper hover:border-accent-100'
             }`}
           >
             <X className="h-4 w-4" />
@@ -227,7 +228,7 @@ export const SchedulerSectionModal: React.FC<SchedulerSectionModalProps> = ({
           className={`flex flex-wrap gap-1.5 border-b px-5 py-3 ${
             darkMode
               ? 'border-white/10 bg-black/20'
-              : 'border-[#09251C]/12 bg-[#F5ECE0]'
+              : 'border-ink/12 bg-paper-2'
           }`}
         >
           {courses.map((c) => {
@@ -241,10 +242,10 @@ export const SchedulerSectionModal: React.FC<SchedulerSectionModalProps> = ({
                   active
                     ? darkMode
                       ? 'border-amber-400/60 bg-amber-500 text-zinc-950'
-                      : 'border-[#09251C] bg-[#09251C] text-[#F8EADC]'
+                      : 'border-ink bg-ink text-paper'
                     : darkMode
                     ? 'border-white/12 bg-white/[0.06] text-zinc-300 hover:border-white/30'
-                    : 'border-[#09251C]/15 bg-white text-[#09251C] hover:bg-[#FAF6F0]'
+                    : 'border-ink/15 bg-white text-ink hover:bg-paper'
                 }`}
               >
                 {c.code}
@@ -259,7 +260,7 @@ export const SchedulerSectionModal: React.FC<SchedulerSectionModalProps> = ({
             className={`flex gap-2 border-b px-5 py-2.5 ${
               darkMode
                 ? 'border-white/10 bg-white/[0.03]'
-                : 'border-[#09251C]/10 bg-white'
+                : 'border-ink/10 bg-white'
             }`}
           >
             {availableComps.map((comp) => {
@@ -274,10 +275,10 @@ export const SchedulerSectionModal: React.FC<SchedulerSectionModalProps> = ({
                   }}
                   className={`rounded-md px-3 py-1.5 text-xs font-bold transition-colors ${
                     active
-                      ? 'bg-[#A55704] text-[#F8EADC] shadow-xs'
+                      ? 'bg-accent text-paper shadow-xs'
                       : darkMode
                       ? 'bg-white/10 text-zinc-300 hover:bg-white/15'
-                      : 'border border-[#09251C]/15 bg-[#FAF6F0] text-[#09251C] hover:bg-[#F5ECE0]'
+                      : 'border border-ink/15 bg-paper text-ink hover:bg-paper-2'
                   }`}
                 >
                   {comp === 'lab' ? 'Laboratuvar Şubeleri' : 'Teori Şubeleri'}
@@ -300,14 +301,14 @@ export const SchedulerSectionModal: React.FC<SchedulerSectionModalProps> = ({
                   isCurrent
                     ? darkMode
                       ? 'border-emerald-400/40 bg-emerald-950/25 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]'
-                      : 'border-[#09251C]/35 bg-[#F5ECE0] shadow-xs'
+                      : 'border-ink/35 bg-paper-2 shadow-xs'
                     : hasConflict
                     ? darkMode
                       ? 'border-red-500/40 bg-red-950/25'
                       : 'border-red-300 bg-red-50/80'
                     : darkMode
                     ? 'border-white/10 bg-white/[0.05]'
-                    : 'border-[#09251C]/12 bg-white'
+                    : 'border-ink/12 bg-white'
                 }`}
               >
                 <div className="min-w-0 flex-1 space-y-1.5">
@@ -320,7 +321,7 @@ export const SchedulerSectionModal: React.FC<SchedulerSectionModalProps> = ({
                         className={`inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-[11px] font-bold ${
                           darkMode
                             ? 'border-emerald-400/35 bg-emerald-500/20 text-emerald-200'
-                            : 'border-[#09251C]/20 bg-[#09251C] text-[#F8EADC]'
+                            : 'border-ink/20 bg-ink text-paper'
                         }`}
                       >
                         <Check className="h-3 w-3" /> Aktif Şube
@@ -384,7 +385,7 @@ export const SchedulerSectionModal: React.FC<SchedulerSectionModalProps> = ({
                       className={`w-full rounded-lg border px-4 py-2 text-xs font-bold opacity-60 sm:w-auto ${
                         darkMode
                           ? 'border-white/15 bg-white/10 text-zinc-300'
-                          : 'border-[#09251C]/15 bg-[#FAF6F0] text-slate-600'
+                          : 'border-ink/15 bg-paper text-slate-600'
                       }`}
                     >
                       Seçili
@@ -410,7 +411,7 @@ export const SchedulerSectionModal: React.FC<SchedulerSectionModalProps> = ({
                           ? 'border border-red-500/60 bg-red-600 text-white hover:bg-red-700'
                           : darkMode
                           ? 'bg-emerald-500 text-zinc-950 hover:bg-emerald-400'
-                          : 'bg-[#09251C] text-[#F8EADC] hover:bg-[#103b2d]'
+                          : 'bg-ink text-paper hover:bg-ink-3'
                       }`}
                     >
                       {hasConflict ? 'Çakışmayı Çöz & Seç' : 'Bu Şubeyi Seç'}
@@ -426,12 +427,12 @@ export const SchedulerSectionModal: React.FC<SchedulerSectionModalProps> = ({
       {/* Two-step Conflict Confirmation Dialog */}
       {confirmTarget && (
         <div
-          className="fixed inset-0 z-[80] flex items-center justify-center bg-zinc-950/75 p-4 backdrop-blur-sm"
+          className="sy-dialog-scrim fixed inset-0 z-[80] flex items-center justify-center bg-ink/45 p-4 backdrop-blur-md"
           onClick={() => setConfirmTarget(null)}
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className={`w-full max-w-md rounded-2xl border p-5 backdrop-blur-2xl shadow-2xl ${
+            className={`sy-dialog-panel w-full max-w-md rounded-2xl border p-5 backdrop-blur-2xl shadow-2xl ${
               darkMode
                 ? 'border-red-500/40 bg-[#18191E]/92 text-zinc-100'
                 : 'border-red-300 bg-white/95 text-zinc-900'
@@ -506,3 +507,5 @@ export const SchedulerSectionModal: React.FC<SchedulerSectionModalProps> = ({
     </div>
   );
 };
+
+export const SchedulerSectionModal = withSheetPresence(SchedulerSectionModalInner, (p) => Boolean(p.open), 'dialog');

@@ -43,7 +43,7 @@ export const FIZ103ModuleSlideReader: React.FC<FIZ103ModuleSlideReaderProps> = (
     <section className="rounded-xl border border-slate-200 bg-white p-4 sm:p-6">
       <div className="mb-4 flex flex-col items-center gap-3 border-b border-slate-200 pb-4 text-center sm:flex-row sm:items-center sm:justify-between sm:text-left">
         <div className="min-w-0">
-          <h2 className="text-lg font-bold text-[#09251C]">
+          <h2 className="text-lg font-bold text-ink">
             {bt(module.tag, lang)} — {isEn ? 'Serway Textbook (PDF + Side-by-Side Notes)' : 'Serway Ders Kitabı (PDF + Yan Yana Açıklama)'}
           </h2>
           <p className="text-xs text-slate-500">
@@ -55,9 +55,9 @@ export const FIZ103ModuleSlideReader: React.FC<FIZ103ModuleSlideReaderProps> = (
             href={chapterOpenUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[38px] items-center gap-1.5 whitespace-nowrap rounded-lg border border-slate-300 bg-[#FAF6F0] px-3 py-1.5 text-xs font-bold text-[#09251C] hover:bg-[#F8EADC]"
+            className="inline-flex min-h-[38px] items-center gap-1.5 whitespace-nowrap rounded-lg border border-slate-300 bg-paper px-3 py-1.5 text-xs font-bold text-ink hover:bg-accent-50"
           >
-            <ExternalLink className="h-3.5 w-3.5 text-[#A55704]" />
+            <ExternalLink className="h-3.5 w-3.5 text-accent" />
             {isEn ? 'Open PDF' : "PDF'i Aç"}
           </a>
           <button
@@ -73,7 +73,7 @@ export const FIZ103ModuleSlideReader: React.FC<FIZ103ModuleSlideReaderProps> = (
             type="button"
             disabled={safeIdx >= module.slides.length - 1}
             onClick={() => onChangeSlideIdx(safeIdx + 1)}
-            className="inline-flex min-h-[38px] items-center gap-1 whitespace-nowrap rounded-lg bg-[#09251C] px-3.5 py-1.5 text-xs font-semibold text-[#F8EADC] hover:bg-[#0f3a2c] disabled:cursor-not-allowed disabled:opacity-40"
+            className="inline-flex min-h-[38px] items-center gap-1 whitespace-nowrap rounded-lg bg-ink px-3.5 py-1.5 text-xs font-semibold text-paper hover:bg-ink-2 disabled:cursor-not-allowed disabled:opacity-40"
           >
             {isEn ? 'Next' : 'Sonraki'}
             <ChevronRight className="h-3.5 w-3.5" />
@@ -91,7 +91,7 @@ export const FIZ103ModuleSlideReader: React.FC<FIZ103ModuleSlideReaderProps> = (
               onClick={() => onChangeSlideIdx(idx)}
               className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 font-mono text-xs font-semibold tabular-nums transition-colors ${
                 idx === safeIdx
-                  ? 'border-[#09251C] bg-[#09251C] text-[#F8EADC]'
+                  ? 'border-ink bg-ink text-paper'
                   : s.isMidtermCutoff
                   ? 'border-amber-400 bg-amber-50 text-amber-950 hover:bg-amber-100'
                   : s.isExcludedFromMidterm
@@ -117,10 +117,10 @@ export const FIZ103ModuleSlideReader: React.FC<FIZ103ModuleSlideReaderProps> = (
         })}
       </div>
 
-      <div className="overflow-hidden rounded-xl border border-[#09251C]">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b-4 border-[#A55704] bg-[#09251C] px-5 py-3.5 text-[#F8EADC]">
+      <div className="overflow-hidden rounded-xl border border-ink">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b-4 border-accent bg-ink px-5 py-3.5 text-paper">
           <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold text-[#F3D2AF]">
+            <div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold text-mint">
               <span>
                 {bt(module.chapterLabel, lang)} · {SERWAY_PDF_LABEL} · {isEn ? 'Page' : 'Sayfa'} {slide.n}
               </span>
@@ -147,7 +147,7 @@ export const FIZ103ModuleSlideReader: React.FC<FIZ103ModuleSlideReaderProps> = (
               <MathText text={bt(slide.t, lang)} />
             </strong>
           </div>
-          <span className="shrink-0 font-mono text-xs text-[#F3D2AF]/85">
+          <span className="shrink-0 font-mono text-xs text-mint/85">
             {isEn ? `p.${slide.n}` : `s.${slide.n}`} / {SERWAY_TOTAL_PAGES}
           </span>
         </div>
@@ -169,9 +169,9 @@ export const FIZ103ModuleSlideReader: React.FC<FIZ103ModuleSlideReaderProps> = (
           </div>
 
           <div className="min-w-0 space-y-4 lg:col-span-5">
-            <div className="rounded-xl border border-slate-200 bg-[#FAF6F0] p-4">
-              <div className="mb-1.5 flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wide text-[#09251C]">
-                <FileText className="h-3.5 w-3.5 text-[#A55704]" />
+            <div className="rounded-xl border border-slate-200 bg-paper p-4">
+              <div className="mb-1.5 flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wide text-ink">
+                <FileText className="h-3.5 w-3.5 text-accent" />
                 {isEn ? 'Concept Notes & Explanation' : 'Not & Kavram Açıklaması'}
               </div>
               <div className="text-sm leading-relaxed text-slate-800">
@@ -196,12 +196,12 @@ export const FIZ103ModuleSlideReader: React.FC<FIZ103ModuleSlideReaderProps> = (
             </div>
 
             {slide.keyFormula && (
-              <div className="rounded-xl border border-[#09251C] bg-[#09251C] p-4 text-[#F8EADC]">
-                <div className="mb-2 flex items-center gap-1.5 text-xs font-bold text-[#F3D2AF]">
+              <div className="rounded-xl border border-ink bg-ink p-4 text-paper">
+                <div className="mb-2 flex items-center gap-1.5 text-xs font-bold text-mint">
                   <Atom className="h-3.5 w-3.5" />
                   {isEn ? 'Critical Formula / Relation' : 'Kritik Formül / Özdeşlik'}
                 </div>
-                <WrappingFormulaList formula={slide.keyFormula} className="text-[#F8EADC]" />
+                <WrappingFormulaList formula={slide.keyFormula} className="text-paper" />
               </div>
             )}
           </div>
@@ -264,7 +264,7 @@ export const FIZ103AllSlidesView: React.FC<FIZ103AllSlidesViewProps> = ({
       <div className="rounded-xl border border-slate-200 bg-white p-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h1 className="text-xl font-extrabold text-[#09251C]">
+            <h1 className="text-xl font-extrabold text-ink">
               {isEn
                 ? 'FIZ103 Serway Textbook Archive (246 Pages · Ch. 1–7)'
                 : 'FIZ103 Serway Kitap Arşivi (246 Sayfa · Bölüm 1–7)'}
@@ -280,8 +280,8 @@ export const FIZ103AllSlidesView: React.FC<FIZ103AllSlidesViewProps> = ({
             onClick={() => setRawBrowserOpen((v) => !v)}
             className={`rounded-lg border px-3.5 py-2 text-xs font-bold transition-colors ${
               rawBrowserOpen
-                ? 'border-[#09251C] bg-[#09251C] text-[#F8EADC]'
-                : 'border-slate-300 bg-[#FAF6F0] text-[#09251C] hover:bg-[#F5ECE0]'
+                ? 'border-ink bg-ink text-paper'
+                : 'border-slate-300 bg-paper text-ink hover:bg-paper-2'
             }`}
           >
             {rawBrowserOpen
@@ -308,8 +308,8 @@ export const FIZ103AllSlidesView: React.FC<FIZ103AllSlidesViewProps> = ({
                     }}
                     className={`rounded-lg px-3 py-1.5 text-xs font-bold transition-colors ${
                       m.id === activeModule.id
-                        ? 'bg-[#09251C] text-[#F8EADC]'
-                        : 'bg-[#F5ECE0] text-[#09251C] hover:bg-[#F3D2AF]/50'
+                        ? 'bg-ink text-paper'
+                        : 'bg-paper-2 text-ink hover:bg-accent-100/50'
                     }`}
                   >
                     {bt(m.tag, lang)} ({m.pageRange})
@@ -323,13 +323,13 @@ export const FIZ103AllSlidesView: React.FC<FIZ103AllSlidesViewProps> = ({
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder={isEn ? 'Search (Newton, Projectile, Work)...' : 'Ara (Boyut, Eğik Atış, Yay, Sürtünme)...'}
-                  className="w-full rounded-lg border border-slate-300 bg-slate-50 py-1.5 pl-9 pr-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#09251C] focus:bg-white focus:outline-none"
+                  className="w-full rounded-lg border border-slate-300 bg-slate-50 py-1.5 pl-9 pr-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-ink focus:bg-white focus:outline-none"
                 />
               </div>
             </div>
 
             {searchQuery.trim() !== '' && (
-              <div className="mt-4 rounded-lg border border-slate-200 bg-[#FAF6F0] p-4">
+              <div className="mt-4 rounded-lg border border-slate-200 bg-paper p-4">
                 <div className="mb-2 text-xs font-bold text-slate-600">
                   {isEn ? 'Results' : 'Sonuçlar'} ({searchResults.length})
                 </div>
@@ -348,9 +348,9 @@ export const FIZ103AllSlidesView: React.FC<FIZ103AllSlidesViewProps> = ({
                           onSelectSlideIdx(res.slideIdx);
                           setSearchQuery('');
                         }}
-                        className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-left text-xs font-semibold text-[#09251C] hover:border-[#09251C]"
+                        className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-left text-xs font-semibold text-ink hover:border-ink"
                       >
-                        <span className="text-[#A55704]">
+                        <span className="text-accent">
                           {bt(res.mod.tag, lang)} {isEn ? `p.${res.page}` : `s.${res.page}`}:
                         </span>{' '}
                         <MathText text={res.title} />
@@ -384,7 +384,7 @@ export const FIZ103AllSlidesView: React.FC<FIZ103AllSlidesViewProps> = ({
                       key={jump.page}
                       type="button"
                       onClick={() => setRawPageNum(jump.page)}
-                      className="rounded border border-slate-300 bg-slate-50 px-2 py-1 text-[11px] font-bold text-[#09251C] hover:bg-slate-100"
+                      className="rounded border border-slate-300 bg-slate-50 px-2 py-1 text-[11px] font-bold text-ink hover:bg-slate-100"
                     >
                       {jump.label}
                     </button>
@@ -397,7 +397,7 @@ export const FIZ103AllSlidesView: React.FC<FIZ103AllSlidesViewProps> = ({
                   type="button"
                   disabled={rawPageNum <= 1}
                   onClick={() => setRawPageNum((p) => Math.max(1, p - 1))}
-                  className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-[#09251C] disabled:opacity-40"
+                  className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-ink disabled:opacity-40"
                 >
                   &lt; {isEn ? 'Prev' : 'Önceki'}
                 </button>
@@ -410,13 +410,13 @@ export const FIZ103AllSlidesView: React.FC<FIZ103AllSlidesViewProps> = ({
                     const val = parseInt(e.target.value, 10) || 1;
                     setRawPageNum(Math.min(Math.max(1, val), SERWAY_TOTAL_PAGES));
                   }}
-                  className="w-20 rounded-lg border border-slate-300 px-2 py-2 text-center font-mono text-sm font-bold text-[#09251C]"
+                  className="w-20 rounded-lg border border-slate-300 px-2 py-2 text-center font-mono text-sm font-bold text-ink"
                 />
                 <button
                   type="button"
                   disabled={rawPageNum >= SERWAY_TOTAL_PAGES}
                   onClick={() => setRawPageNum((p) => Math.min(SERWAY_TOTAL_PAGES, p + 1))}
-                  className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-[#09251C] disabled:opacity-40"
+                  className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-ink disabled:opacity-40"
                 >
                   {isEn ? 'Next' : 'Sonraki'} &gt;
                 </button>
@@ -424,9 +424,9 @@ export const FIZ103AllSlidesView: React.FC<FIZ103AllSlidesViewProps> = ({
                   href={resolvePdfOpenUrl(SERWAY_PDF_FILE, rawPageNum)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-[#FAF6F0] px-3 py-2 text-xs font-bold text-[#09251C] hover:bg-[#F8EADC]"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-paper px-3 py-2 text-xs font-bold text-ink hover:bg-accent-50"
                 >
-                  <ExternalLink className="h-3.5 w-3.5 text-[#A55704]" />
+                  <ExternalLink className="h-3.5 w-3.5 text-accent" />
                   {isEn ? 'Open PDF' : "PDF'i Aç"}
                 </a>
               </div>

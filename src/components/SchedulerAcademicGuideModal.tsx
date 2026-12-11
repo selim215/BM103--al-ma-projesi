@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { withSheetPresence } from './shell/Presence';
 import {
   BookOpen,
   Calendar,
@@ -55,7 +56,7 @@ const TodayTimelineDivider: React.FC<{
   </div>
 );
 
-export const SchedulerAcademicGuideModal: React.FC<
+const SchedulerAcademicGuideModalInner: React.FC<
   SchedulerAcademicGuideModalProps
 > = ({ open, darkMode, courses, initialTab = 'midterms', onClose }) => {
   const [tab, setTab] = useState<GuideTab>(initialTab);
@@ -111,7 +112,7 @@ export const SchedulerAcademicGuideModal: React.FC<
         className={`flex max-h-[88vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border shadow-2xl ${
           darkMode
             ? 'border-white/[0.15] bg-[#18191E]/90 text-zinc-100 backdrop-blur-2xl backdrop-saturate-150'
-            : 'border-[#09251C]/15 bg-[#FAF6F0] text-[#09251C]'
+            : 'border-ink/15 bg-paper text-ink'
         }`}
       >
         {/* Header */}
@@ -119,13 +120,13 @@ export const SchedulerAcademicGuideModal: React.FC<
           className={`flex items-start justify-between gap-4 border-b px-5 py-4 ${
             darkMode
               ? 'border-white/10 bg-white/[0.05]'
-              : 'border-b-2 border-[#A55704] bg-[#09251C] text-[#F8EADC]'
+              : 'border-b-2 border-accent bg-ink text-paper'
           }`}
         >
           <div>
             <div
               className={`flex items-center gap-2 text-xs font-bold tracking-wide uppercase ${
-                darkMode ? 'opacity-75' : 'text-[#F3D2AF]'
+                darkMode ? 'opacity-75' : 'text-mint'
               }`}
             >
               <GraduationCap className="h-4 w-4 text-[#D97706]" />
@@ -142,7 +143,7 @@ export const SchedulerAcademicGuideModal: React.FC<
             className={`flex h-8 w-8 items-center justify-center rounded-lg border transition-colors ${
               darkMode
                 ? 'border-white/15 bg-white/10 text-zinc-100 hover:bg-white/20'
-                : 'border-[#F3D2AF]/25 bg-[#0d3528] text-[#F8EADC] hover:border-[#F3D2AF]'
+                : 'border-accent-100/25 bg-ink-3 text-paper hover:border-accent-100'
             }`}
           >
             <X className="h-4 w-4" />
@@ -154,7 +155,7 @@ export const SchedulerAcademicGuideModal: React.FC<
           className={`flex flex-wrap gap-2 border-b px-5 py-3 ${
             darkMode
               ? 'border-white/10 bg-black/20'
-              : 'border-[#09251C]/12 bg-[#F5ECE0]'
+              : 'border-ink/12 bg-paper-2'
           }`}
         >
           {[
@@ -185,10 +186,10 @@ export const SchedulerAcademicGuideModal: React.FC<
                   active
                     ? darkMode
                       ? 'border-amber-400/60 bg-amber-500 text-zinc-950'
-                      : 'border-[#09251C] bg-[#09251C] text-[#F8EADC]'
+                      : 'border-ink bg-ink text-paper'
                     : darkMode
                     ? 'border-white/12 bg-white/[0.06] text-zinc-300 hover:border-white/30'
-                    : 'border-[#09251C]/15 bg-white text-[#09251C] hover:bg-[#FAF6F0]'
+                    : 'border-ink/15 bg-white text-ink hover:bg-paper'
                 }`}
               >
                 <Icon className="h-3.5 w-3.5" />
@@ -214,7 +215,7 @@ export const SchedulerAcademicGuideModal: React.FC<
                 className={`overflow-x-auto rounded-xl border ${
                   darkMode
                     ? 'border-white/12 bg-white/[0.04]'
-                    : 'border-[#09251C]/15 bg-white'
+                    : 'border-ink/15 bg-white'
                 }`}
               >
                 <table className="w-full min-w-[600px] border-collapse text-left text-xs">
@@ -223,7 +224,7 @@ export const SchedulerAcademicGuideModal: React.FC<
                       className={
                         darkMode
                           ? 'border-b border-white/12 bg-white/[0.06] text-zinc-200'
-                          : 'border-b-2 border-[#A55704] bg-[#09251C] text-[#F8EADC]'
+                          : 'border-b-2 border-accent bg-ink text-paper'
                       }
                     >
                       <th className="px-4 py-3 font-bold">Ders</th>
@@ -302,7 +303,7 @@ export const SchedulerAcademicGuideModal: React.FC<
                   href="https://gazi.edu.tr/view/page/298956/2026-2027-egitim-ogretim-yili-akademik-takvimi"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 font-bold text-[#B45309] hover:underline dark:text-amber-400"
+                  className="inline-flex items-center gap-1 font-bold text-accent-dark hover:underline dark:text-amber-400"
                 >
                   <span>Resmî Sayfa</span>
                   <ExternalLink className="h-3 w-3" />
@@ -363,7 +364,7 @@ export const SchedulerAcademicGuideModal: React.FC<
                                   }`
                                 : darkMode
                                 ? 'border-zinc-700 bg-zinc-800'
-                                : 'border-white bg-[#A55704]/70'
+                                : 'border-white bg-accent/70'
                             }`}
                           >
                             {ev.isPast && !ev.isCurrent && (
@@ -381,10 +382,10 @@ export const SchedulerAcademicGuideModal: React.FC<
                                 : ev.highlight
                                 ? darkMode
                                   ? 'border-amber-500/40 bg-amber-950/15'
-                                  : 'border-[#A55704]/40 bg-amber-50/70'
+                                  : 'border-accent/40 bg-amber-50/70'
                                 : darkMode
                                 ? 'border-white/10 bg-white/[0.05]'
-                                : 'border-[#09251C]/12 bg-white'
+                                : 'border-ink/12 bg-white'
                             } ${ev.isPast && !ev.isCurrent ? 'opacity-65' : ''}`}
                           >
                             {/* Today Line slicing cleanly across the midpoint of the active event */}
@@ -482,7 +483,7 @@ export const SchedulerAcademicGuideModal: React.FC<
                       className={`flex items-center justify-between rounded-xl border px-3 py-2.5 text-xs ${
                         darkMode
                           ? 'border-white/10 bg-white/[0.05]'
-                          : 'border-[#09251C]/12 bg-white'
+                          : 'border-ink/12 bg-white'
                       }`}
                     >
                       <div className="min-w-0 pr-2">
@@ -512,14 +513,14 @@ export const SchedulerAcademicGuideModal: React.FC<
                       className={`flex items-start gap-2.5 rounded-xl border p-3 text-xs leading-relaxed ${
                         darkMode
                           ? 'border-white/10 bg-white/[0.05]'
-                          : 'border-[#09251C]/12 bg-white'
+                          : 'border-ink/12 bg-white'
                       }`}
                     >
                       <span
                         className={`flex h-5 w-5 shrink-0 items-center justify-center rounded font-mono text-[11px] font-extrabold ${
                           darkMode
                             ? 'bg-amber-500 text-zinc-950'
-                            : 'bg-[#09251C] text-[#F8EADC]'
+                            : 'bg-ink text-paper'
                         }`}
                       >
                         {idx + 1}
@@ -536,3 +537,5 @@ export const SchedulerAcademicGuideModal: React.FC<
     </div>
   );
 };
+
+export const SchedulerAcademicGuideModal = withSheetPresence(SchedulerAcademicGuideModalInner, (p) => Boolean(p.open), 'dialog');

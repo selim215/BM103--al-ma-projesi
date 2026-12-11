@@ -610,7 +610,7 @@ function triggerFileDownload(blob: Blob, filename: string) {
 const CANVAS_COURSE_PALETTE = [
   { bg: '#E8F0FE', border: '#1E40AF', text: '#1E3A8A', muted: '#3B5998' },
   { bg: '#E6F4EA', border: '#15803D', text: '#0F5132', muted: '#2E7D32' },
-  { bg: '#FEF3C7', border: '#B45309', text: '#78350F', muted: '#92400E' },
+  { bg: '#FEF3C7', border: '#1A31A8', text: '#78350F', muted: '#172C93' },
   { bg: '#E0F2FE', border: '#0369A1', text: '#0C4A6E', muted: '#0284C7' },
   { bg: '#FCE7F3', border: '#BE185D', text: '#831843', muted: '#9D174D' },
   { bg: '#F3E8FF', border: '#6D28D9', text: '#4C1D95', muted: '#6D28D9' },
@@ -666,7 +666,7 @@ export function exportScheduleAsImage(
   ctx.scale(dpr, dpr);
 
   // Canvas Background
-  ctx.fillStyle = darkMode ? '#0B111E' : '#FAF7F2';
+  ctx.fillStyle = darkMode ? '#0B111E' : '#FBFAF6';
   ctx.fillRect(0, 0, width, height);
 
   // Header
@@ -714,7 +714,7 @@ export function exportScheduleAsImage(
     const si = minIdx + r;
     const ry = tableY + thH + r * rowH;
 
-    ctx.strokeStyle = darkMode ? '#1E293B' : '#ECE6DA';
+    ctx.strokeStyle = darkMode ? '#1E293B' : '#F3F2EC';
     ctx.beginPath();
     ctx.moveTo(tableX, ry);
     ctx.lineTo(tableX + tableW, ry);
@@ -728,7 +728,7 @@ export function exportScheduleAsImage(
 
   for (let c = 0; c <= daysToRender.length; c++) {
     const vx = tableX + timeColW + c * dayColW;
-    ctx.strokeStyle = darkMode ? '#1E293B' : '#ECE6DA';
+    ctx.strokeStyle = darkMode ? '#1E293B' : '#F3F2EC';
     ctx.beginPath();
     ctx.moveTo(vx, tableY);
     ctx.lineTo(vx, tableY + tableH);

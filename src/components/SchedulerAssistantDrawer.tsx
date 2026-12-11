@@ -91,11 +91,11 @@ export const SchedulerAssistantDrawer: React.FC<
           className={`flex items-center gap-2 rounded-2xl border px-4 py-3 text-xs font-extrabold transition-transform hover:-translate-y-0.5 ${
             darkMode
               ? 'border-amber-400/35 bg-[#1C1D22]/85 text-zinc-100 backdrop-blur-2xl backdrop-saturate-150 shadow-[0_14px_30px_-8px_rgba(0,0,0,0.7),inset_0_1px_0_rgba(255,255,255,0.18)] hover:border-amber-400/60 hover:bg-zinc-800/90'
-              : 'border-[#A55704]/45 bg-[#09251C] text-[#F8EADC] shadow-lg hover:bg-[#103b2d]'
+              : 'border-accent/45 bg-ink text-paper shadow-lg hover:bg-ink-3'
           }`}
         >
           <MessageSquare
-            className={`h-4 w-4 ${darkMode ? 'text-amber-400' : 'text-[#F3D2AF]'}`}
+            className={`h-4 w-4 ${darkMode ? 'text-amber-400' : 'text-mint'}`}
           />
           <span>Hızlı Komut Asistanı</span>
         </button>
@@ -105,7 +105,7 @@ export const SchedulerAssistantDrawer: React.FC<
           className={`flex h-[480px] w-[min(390px,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border shadow-2xl ${
             darkMode
               ? 'border-white/15 bg-[#18191E]/86 text-zinc-100 backdrop-blur-2xl backdrop-saturate-150'
-              : 'border-[#09251C]/20 bg-[#FAF6F0] text-[#09251C]'
+              : 'border-ink/20 bg-paper text-ink'
           }`}
         >
           {/* Header */}
@@ -113,7 +113,7 @@ export const SchedulerAssistantDrawer: React.FC<
             className={`flex items-center justify-between border-b px-4 py-3 ${
               darkMode
                 ? 'border-white/10 bg-white/[0.06]'
-                : 'border-b-2 border-[#A55704] bg-[#09251C] text-[#F8EADC]'
+                : 'border-b-2 border-accent bg-ink text-paper'
             }`}
           >
             <div>
@@ -122,7 +122,7 @@ export const SchedulerAssistantDrawer: React.FC<
               </div>
               <div
                 className={`text-[11px] ${
-                  darkMode ? 'opacity-70' : 'text-[#F3D2AF]'
+                  darkMode ? 'opacity-70' : 'text-mint'
                 }`}
               >
                 Türkçe komutlarla anında kural uygula
@@ -165,7 +165,7 @@ export const SchedulerAssistantDrawer: React.FC<
             className={`flex gap-1.5 overflow-x-auto border-b px-3 py-2 ${
               darkMode
                 ? 'border-white/10 bg-black/20'
-                : 'border-[#09251C]/12 bg-[#F5ECE0]'
+                : 'border-ink/12 bg-paper-2'
             }`}
           >
             {QUICK_PROMPTS.map((q) => (
@@ -176,7 +176,7 @@ export const SchedulerAssistantDrawer: React.FC<
                 className={`shrink-0 rounded-md border px-2.5 py-1 text-[11px] font-semibold whitespace-nowrap transition-colors ${
                   darkMode
                     ? 'border-white/12 bg-white/[0.06] text-zinc-200 hover:border-amber-400/50 hover:text-amber-300'
-                    : 'border-[#09251C]/15 bg-white text-[#09251C] hover:border-[#A55704]/60 hover:bg-[#FAF6F0]'
+                    : 'border-ink/15 bg-white text-ink hover:border-accent/60 hover:bg-paper'
                 }`}
               >
                 {q}
@@ -198,10 +198,10 @@ export const SchedulerAssistantDrawer: React.FC<
                     m.sender === 'user'
                       ? darkMode
                         ? 'bg-amber-500 font-semibold text-zinc-950'
-                        : 'bg-[#09251C] font-semibold text-[#F8EADC]'
+                        : 'bg-ink font-semibold text-paper'
                       : darkMode
                       ? 'border border-white/12 bg-white/[0.07] text-zinc-200'
-                      : 'border border-[#09251C]/12 bg-white text-[#09251C]'
+                      : 'border border-ink/12 bg-white text-ink'
                   }`}
                 >
                   {m.text}
@@ -223,7 +223,7 @@ export const SchedulerAssistantDrawer: React.FC<
             className={`flex items-center gap-2 border-t p-3 ${
               darkMode
                 ? 'border-white/10 bg-white/[0.05]'
-                : 'border-[#09251C]/12 bg-white'
+                : 'border-ink/12 bg-white'
             }`}
           >
             <input
@@ -234,7 +234,7 @@ export const SchedulerAssistantDrawer: React.FC<
               className={`min-w-0 flex-1 rounded-lg border px-3 py-2 text-xs outline-none ${
                 darkMode
                   ? 'border-white/15 bg-black/25 text-zinc-100 placeholder:text-zinc-500 focus:border-amber-400/70'
-                  : 'border-[#09251C]/18 bg-[#FAF6F0] text-[#09251C] placeholder:text-slate-500 focus:border-[#09251C]'
+                  : 'border-ink/18 bg-paper text-ink placeholder:text-slate-500 focus:border-ink'
               }`}
             />
             <button
@@ -244,7 +244,7 @@ export const SchedulerAssistantDrawer: React.FC<
               className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-colors disabled:opacity-40 ${
                 darkMode
                   ? 'bg-amber-500 text-zinc-950 hover:bg-amber-400'
-                  : 'bg-[#A55704] text-[#F8EADC] hover:bg-[#894603]'
+                  : 'bg-accent text-paper hover:bg-accent-dark'
               }`}
             >
               <Send className="h-3.5 w-3.5" />

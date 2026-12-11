@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sınav Yoldaşım · Tipografi yönleri</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,400..900&family=Geist+Mono:wght@400;600&family=Unbounded:wght@400;600;800&family=Onest:wght@400;500;600&family=JetBrains+Mono:wght@500;700&family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&family=Fraunces:opsz,wght,SOFT,WONK@9..144,400..900,0..100,0..1&family=Figtree:wght@400;500;600&family=DM+Mono:wght@400;500&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Recursive:slnt,wght,CASL,CRSV,MONO@-15..0,300..900,0..1,0..1,0..1&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#ECECE8;color:#151515;font-family:'Instrument Sans',system-ui,sans-serif;padding:48px 0 80px}
+.wrap{width:min(1280px,calc(100% - 48px));margin:0 auto}
+.intro{margin-bottom:36px}
+.intro h1{font:600 34px/1.1 'Instrument Sans';letter-spacing:-.02em}
+.intro p{color:#555;margin-top:8px;max-width:760px;line-height:1.55}
+.dir{display:grid;grid-template-columns:340px 1fr;gap:28px;background:#fff;border-radius:18px;padding:28px;margin-bottom:24px}
+.meta .no{font:600 12px 'DM Mono';color:#888;letter-spacing:.1em}
+.meta h2{font:600 26px/1.15 'Instrument Sans';letter-spacing:-.02em;margin:6px 0 10px}
+.meta p{color:#444;line-height:1.55;font-size:15px}
+.meta dl{margin-top:16px;font-size:13.5px;line-height:1.5}
+.meta dt{font:600 11px 'DM Mono';letter-spacing:.1em;color:#888;margin-top:10px;text-transform:uppercase}
+.meta dd{color:#222}
+.sw{display:flex;gap:6px;margin-top:8px}
+.sw i{width:26px;height:26px;border-radius:6px;border:1px solid rgba(0,0,0,.08)}
+.tag{display:inline-block;margin-top:14px;font:500 12px 'DM Mono';background:#F1F1EC;padding:4px 8px;border-radius:6px;color:#555}
+.app{border-radius:14px;overflow:hidden;min-height:430px;display:grid;grid-template-columns:210px 1fr}
+.app aside{padding:18px 14px}
+.app .wk{padding:8px 10px;border-radius:8px;font-size:13px;margin-bottom:2px;display:flex;gap:10px}
+.app .wk b{width:20px;flex:none}
+.app main{padding:26px 30px}
+.app .tabs{display:flex;gap:6px;margin:18px 0 16px;flex-wrap:wrap}
+.app .tabs span{padding:7px 12px;border-radius:999px;font-size:13px}
+.app .card{border-radius:14px;padding:20px 22px}
+.app .card h4{margin:6px 0 10px}
+.app .card p{line-height:1.6;font-size:15px;max-width:58ch}
+.app .eq{margin-top:14px;display:flex;gap:22px;flex-wrap:wrap}
+
+/* 1 Mona */
+.d1{background:#F7F9F8;color:#06323A}
+.d1 aside{background:#EBF0EE}.d1 .wk{font-family:'Mona Sans';color:#4C6B70}.d1 .wk b{font:600 12px 'Geist Mono';color:#06525C}
+.d1 .wk.on{background:#06525C;color:#fff}.d1 .wk.on b{color:#A8E6DC}
+.d1 .k{font:600 12px 'Geist Mono';color:#06525C;letter-spacing:.06em}
+.d1 h3{font-family:'Mona Sans';font-weight:800;font-stretch:125%;font-size:44px;line-height:.98;letter-spacing:-.03em;margin-top:8px}
+.d1 h3 em{font-style:normal;font-stretch:75%;font-weight:500;color:#06525C}
+.d1 .tabs span{font-family:'Mona Sans';background:#EBF0EE}.d1 .tabs span.on{background:#06525C;color:#fff}
+.d1 .card{background:#fff;border:1px solid #D7E2DF;font-family:'Mona Sans'}
+.d1 .card h4{font-weight:700;font-stretch:110%;font-size:21px}
+.d1 .eq{font:600 15px 'Geist Mono';color:#06525C}
+
+/* 2 Unbounded night */
+.d2{background:#0F0F0F;color:#F4F4F0}
+.d2 aside{background:#161616;border-right:1px solid #262626}.d2 .wk{font-family:'Onest';color:#8A8A85}.d2 .wk b{font:700 12px 'JetBrains Mono';color:#5B5B57}
+.d2 .wk.on{background:#DAFA9C;color:#0F0F0F}.d2 .wk.on b{color:#0F0F0F}
+.d2 .k{font:700 12px 'JetBrains Mono';color:#DAFA9C;letter-spacing:.08em}
+.d2 h3{font-family:'Unbounded';font-weight:800;font-size:38px;line-height:1.05;letter-spacing:-.02em;margin-top:10px}
+.d2 .tabs span{font-family:'Onest';background:#1C1C1C;color:#BDBDB8}.d2 .tabs span.on{background:#F4F4F0;color:#0F0F0F}
+.d2 .card{background:#1A1A1A;font-family:'Onest'}
+.d2 .card h4{font-family:'Unbounded';font-weight:600;font-size:18px}
+.d2 .card p{color:#CFCFCA}
+.d2 .eq{font:700 15px 'JetBrains Mono';color:#DAFA9C}
+
+/* 3 Instrument Serif */
+.d3{background:#FFFFFF;color:#232323}
+.d3 aside{background:#F3F3F3}.d3 .wk{font-family:'Instrument Sans';color:#6A6A6A}.d3 .wk b{font:400 12px 'Space Mono'}
+.d3 .wk.on{background:#fff;color:#232323;box-shadow:inset 3px 0 0 #1FBF75}
+.d3 .k{font:400 12px 'Space Mono';color:#1A8F5A;letter-spacing:.06em}
+.d3 h3{font-family:'Instrument Serif';font-weight:400;font-size:58px;line-height:.98;letter-spacing:-.015em;margin-top:6px}
+.d3 h3 i{color:#1A8F5A}
+.d3 .tabs span{font-family:'Instrument Sans';border:1px solid #E2E2E2}.d3 .tabs span.on{background:#232323;color:#fff;border-color:#232323}
+.d3 .card{background:#F7F7F5;font-family:'Instrument Sans'}
+.d3 .card h4{font-family:'Instrument Serif';font-weight:400;font-size:28px;line-height:1.1}
+.d3 .card h4 i{color:#1A8F5A}
+.d3 .eq{font:400 14px 'Space Mono'}
+.d3 mark{background:#A1FFCB;padding:0 3px}
+
+/* 4 Fraunces wonk */
+.d4{background:#FBFAF6;color:#14183A}
+.d4 aside{background:#2340D3;color:#fff}.d4 .wk{font-family:'Figtree';color:#C7D0FF}.d4 .wk b{font:500 12px 'DM Mono'}
+.d4 .wk.on{background:#FFE38A;color:#14183A}
+.d4 .k{font:500 12px 'DM Mono';color:#2340D3;letter-spacing:.06em}
+.d4 h3{font-family:'Fraunces';font-variation-settings:'SOFT' 100,'WONK' 1,'opsz' 144;font-weight:800;font-size:50px;line-height:1;letter-spacing:-.025em;margin-top:6px}
+.d4 h3 i{font-style:italic;font-weight:500;color:#2340D3}
+.d4 .tabs span{font-family:'Figtree';background:#EEF0FB;color:#2340D3}.d4 .tabs span.on{background:#14183A;color:#FFE38A}
+.d4 .card{background:#fff;border:2px solid #14183A;font-family:'Figtree';box-shadow:5px 5px 0 #FFE38A}
+.d4 .card h4{font-family:'Fraunces';font-variation-settings:'SOFT' 100,'WONK' 1;font-weight:700;font-size:23px}
+.d4 .eq{font:500 15px 'DM Mono';color:#2340D3}
+
+/* 5 Bricolage */
+.d5{background:#F4F1EA;color:#1A1A1A}
+.d5 aside{background:#1A1A1A;color:#F4F1EA}.d5 .wk{font-family:'Bricolage Grotesque';color:#9C9890}.d5 .wk b{font:500 12px 'DM Mono'}
+.d5 .wk.on{background:#FF5A36;color:#1A1A1A}
+.d5 .k{font:500 12px 'DM Mono';letter-spacing:.06em}
+.d5 h3{font-family:'Bricolage Grotesque';font-variation-settings:'opsz' 96,'wdth' 75;font-weight:800;font-size:64px;line-height:.9;letter-spacing:-.035em;margin-top:8px;text-transform:none}
+.d5 h3 span{background:#FF5A36;padding:0 8px;display:inline-block;transform:rotate(-1.5deg)}
+.d5 .tabs span{font-family:'Bricolage Grotesque';font-weight:600;border:2px solid #1A1A1A}.d5 .tabs span.on{background:#1A1A1A;color:#F4F1EA}
+.d5 .card{background:#fff;font-family:'Bricolage Grotesque'}
+.d5 .card h4{font-variation-settings:'opsz' 48,'wdth' 85;font-weight:700;font-size:24px}
+.d5 .eq{font:500 15px 'DM Mono';color:#C23A1A}
+
+/* 6 Recursive */
+.d6{background:#FFFFFF;color:#1B1F24}
+.d6 aside{background:#F6F8FA;border-right:1px solid #E5E8EB}.d6 .wk{font-family:'Recursive';font-variation-settings:'CASL' 0,'MONO' 0;color:#57606A}.d6 .wk b{font-family:'Recursive';font-variation-settings:'MONO' 1;font-size:12px;color:#8C959F}
+.d6 .wk.on{background:#fff;color:#1B1F24;box-shadow:0 0 0 1px #E5E8EB}.d6 .wk.on b{color:#D1242F}
+.d6 .k{font-family:'Recursive';font-variation-settings:'MONO' 1;font-size:12px;color:#1A7F37}
+.d6 h3{font-family:'Recursive';font-variation-settings:'CASL' 1,'MONO' 0;font-weight:800;font-size:46px;line-height:1.02;letter-spacing:-.02em;margin-top:8px}
+.d6 .tabs span{font-family:'Recursive';font-variation-settings:'MONO' 1;font-size:12px;border:1px solid #D0D7DE;border-radius:6px}.d6 .tabs span.on{background:#1B1F24;color:#fff;border-color:#1B1F24}
+.d6 .card{border:1px solid #D0D7DE;font-family:'Recursive';font-variation-settings:'CASL' .4}
+.d6 .card h4{font-variation-settings:'CASL' 1;font-weight:700;font-size:21px}
+.d6 pre{margin-top:14px;background:#F6F8FA;border-radius:10px;padding:14px 16px;font-family:'Recursive';font-variation-settings:'MONO' 1,'CASL' 0;font-size:14px;line-height:1.6}
+.d6 .c1{color:#CF222E}.d6 .c2{color:#0550AE}.d6 .c3{color:#1A7F37}.d6 .c4{color:#8C959F}
+</style>
+</head>
+<body><div class="wrap">
+<div class="intro"><h1>Sınav Yoldaşım · tipografi yönleri</h1>
+<p>Altı yön; her biri taste-skill'in font/palet eşleştirmelerinden ya da daha karakterli bir başlık fontundan çıktı. Örnekler sitenin gerçek içeriği: BM103 · Hafta 3 Boole Cebri (6. yön BM101 C kodu). Hepsi Türkçe karakterleri (ğ ü ş ı İ ö ç) destekleyen Google Fonts.</p></div>
+
+<section class="dir"><div class="meta"><div class="no">01 · taste-skill ilk eşleşmesi</div><h2>Genişleyen Başlık</h2>
+<p>Mona Sans'ın genişlik ekseniyle oynayan başlıklar: konu adı geniş ve ağır, alt başlık dar ve ince. Formüller Geist Mono ile. Teknik, kararlı, mühendislik sitesi hissi.</p>
+<dl><dt>Başlık</dt><dd>Mona Sans 800, genişlik 125 / 75</dd><dt>Metin · kod</dt><dd>Mona Sans · Geist Mono</dd><dt>Renk</dt><dd>Kâğıt beyazı + petrol mavisi (taste: teal-on-paper)<div class="sw"><i style="background:#F7F9F8"></i><i style="background:#EBF0EE"></i><i style="background:#06525C"></i><i style="background:#06323A"></i></div></dd></dl><span class="tag">ciddi · teknik</span></div>
+<div class="app d1"><aside><div class="wk"><b>01</b>Ders Tanıtımı</div><div class="wk"><b>02</b>Bilg. Müh. Tanımı</div><div class="wk on"><b>03</b>Boole Cebri</div><div class="wk"><b>04</b>Algoritmalar</div><div class="wk"><b>05</b>İşletim Sistemleri</div><div class="wk"><b>06</b>Programlama Dilleri</div></aside>
+<main><div class="k">BM103 · HAFTA 03 · 35 SAYFA</div><h3>Boole Cebri<br><em>ve Lojik Kapılar</em></h3>
+<div class="tabs"><span>Konu Anlatımı</span><span class="on">Hap Bilgi</span><span>Hızlı Soru</span><span>A4 Özet</span><span>PDF</span></div>
+<div class="card"><div class="k">HAP 2/4</div><h4>De Morgan ve Yutma Kuralları</h4><p>Tümleyen, toplamı çarpıma, çarpımı toplama çevirir. Yutma kuralında A + A·B = A.</p><div class="eq"><span>(A+B)' = A'·B'</span><span>(A·B)' = A'+B'</span></div></div></main></div></section>
+
+<section class="dir"><div class="meta"><div class="no">02 · gece çalışması</div><h2>Gece Modu</h2>
+<p>Unbounded'ın geniş, yuvarlak ve cüretkâr harfleri koyu zeminde. Tek vurgu: fosforlu limon yeşili. Gece 2'de vize çalışan öğrenci için göz yormayan, enerjik bir ekran.</p>
+<dl><dt>Başlık</dt><dd>Unbounded 800</dd><dt>Metin · kod</dt><dd>Onest · JetBrains Mono</dd><dt>Renk</dt><dd>İs siyahı + limon (taste: soot-pale-lime)<div class="sw"><i style="background:#0F0F0F"></i><i style="background:#1A1A1A"></i><i style="background:#F4F4F0"></i><i style="background:#DAFA9C"></i></div></dd></dl><span class="tag">enerjik · koyu</span></div>
+<div class="app d2"><aside><div class="wk"><b>01</b>Ders Tanıtımı</div><div class="wk"><b>02</b>Bilg. Müh. Tanımı</div><div class="wk on"><b>03</b>Boole Cebri</div><div class="wk"><b>04</b>Algoritmalar</div><div class="wk"><b>05</b>İşletim Sistemleri</div><div class="wk"><b>06</b>Programlama Dilleri</div></aside>
+<main><div class="k">HAFTA 03 · %40 TAMAM</div><h3>Boole Cebri ve Lojik Kapılar</h3>
+<div class="tabs"><span>Konu Anlatımı</span><span class="on">Hap Bilgi</span><span>Hızlı Soru</span><span>A4 Özet</span><span>PDF</span></div>
+<div class="card"><div class="k">HAP 2/4</div><h4>De Morgan ve Yutma</h4><p>Tümleyen, toplamı çarpıma, çarpımı toplama çevirir. Yutma kuralında A + A·B = A.</p><div class="eq"><span>(A+B)' = A'·B'</span><span>A·(A+B) = A</span></div></div></main></div></section>
+
+<section class="dir"><div class="meta"><div class="no">03 · editoryal</div><h2>Dergi Serifi</h2>
+<p>Instrument Serif'in ince, zarif başlıkları ve italik vurgular; altında sade bir grotesk. Fosforlu nane yeşili işaretler. Ders notunu bir dergi sayfası gibi okutur.</p>
+<dl><dt>Başlık</dt><dd>Instrument Serif (düz + italik)</dd><dt>Metin · kod</dt><dd>Instrument Sans · Space Mono</dd><dt>Renk</dt><dd>Beyaz + gri + nane (taste: white-mint-tiles)<div class="sw"><i style="background:#FFFFFF"></i><i style="background:#F3F3F3"></i><i style="background:#232323"></i><i style="background:#A1FFCB"></i><i style="background:#1A8F5A"></i></div></dd></dl><span class="tag">zarif · okunaklı</span></div>
+<div class="app d3"><aside><div class="wk"><b>01</b>Ders Tanıtımı</div><div class="wk"><b>02</b>Bilg. Müh. Tanımı</div><div class="wk on"><b>03</b>Boole Cebri</div><div class="wk"><b>04</b>Algoritmalar</div><div class="wk"><b>05</b>İşletim Sistemleri</div><div class="wk"><b>06</b>Programlama Dilleri</div></aside>
+<main><div class="k">BM103 — HAFTA 03</div><h3>Boole Cebri ve <i>Lojik Kapılar</i></h3>
+<div class="tabs"><span>Konu Anlatımı</span><span class="on">Hap Bilgi</span><span>Hızlı Soru</span><span>A4 Özet</span><span>PDF</span></div>
+<div class="card"><div class="k">HAP 2/4</div><h4><i>De Morgan</i> ve Yutma Kuralları</h4><p>Tümleyen, toplamı çarpıma, çarpımı toplama çevirir. Yutma kuralında <mark>A + A·B = A</mark>.</p><div class="eq"><span>(A+B)' = A'·B'</span><span>(A·B)' = A'+B'</span></div></div></main></div></section>
+
+<section class="dir"><div class="meta"><div class="no">04 · sıcak ve oyunbaz</div><h2>Yumuşak Serif</h2>
+<p>Fraunces'ın "wonky" ekseniyle hafif yamuk, yumuşak, karakterli serif başlıklar. Kobalt mavisi menü, tereyağı sarısı vurgu ve kartlarda sert ofset gölge. Arkadaş canlısı ama çocukça değil.</p>
+<dl><dt>Başlık</dt><dd>Fraunces 800 · SOFT 100 · WONK 1</dd><dt>Metin · kod</dt><dd>Figtree · DM Mono</dd><dt>Renk</dt><dd>Kobalt + tereyağı + gece mavisi<div class="sw"><i style="background:#FBFAF6"></i><i style="background:#2340D3"></i><i style="background:#FFE38A"></i><i style="background:#14183A"></i></div></dd></dl><span class="tag">sıcak · özgün</span></div>
+<div class="app d4"><aside><div class="wk"><b>01</b>Ders Tanıtımı</div><div class="wk"><b>02</b>Bilg. Müh. Tanımı</div><div class="wk on"><b>03</b>Boole Cebri</div><div class="wk"><b>04</b>Algoritmalar</div><div class="wk"><b>05</b>İşletim Sistemleri</div><div class="wk"><b>06</b>Programlama Dilleri</div></aside>
+<main><div class="k">BM103 · HAFTA 03</div><h3>Boole Cebri <i>ve</i> Lojik Kapılar</h3>
+<div class="tabs"><span>Konu Anlatımı</span><span class="on">Hap Bilgi</span><span>Hızlı Soru</span><span>A4 Özet</span><span>PDF</span></div>
+<div class="card"><div class="k">HAP 2/4</div><h4>De Morgan ve Yutma Kuralları</h4><p>Tümleyen, toplamı çarpıma, çarpımı toplama çevirir. Yutma kuralında A + A·B = A.</p><div class="eq"><span>(A+B)' = A'·B'</span><span>A·(A+B) = A</span></div></div></main></div></section>
+
+<section class="dir"><div class="meta"><div class="no">05 · afiş enerjisi</div><h2>Sıkışık Afiş</h2>
+<p>Bricolage Grotesque'in dar ve iri başlıkları, konu adında hafif eğik domates kırmızısı bant. Siyah menü, kalın çerçeveli sekmeler. Genç, kampüs afişi enerjisi.</p>
+<dl><dt>Başlık</dt><dd>Bricolage Grotesque 800 · dar</dd><dt>Metin · kod</dt><dd>Bricolage Grotesque · DM Mono</dd><dt>Renk</dt><dd>Kırık beyaz + mürekkep + domates<div class="sw"><i style="background:#F4F1EA"></i><i style="background:#1A1A1A"></i><i style="background:#FF5A36"></i></div></dd></dl><span class="tag">cesur · genç</span></div>
+<div class="app d5"><aside><div class="wk"><b>01</b>Ders Tanıtımı</div><div class="wk"><b>02</b>Bilg. Müh. Tanımı</div><div class="wk on"><b>03</b>Boole Cebri</div><div class="wk"><b>04</b>Algoritmalar</div><div class="wk"><b>05</b>İşletim Sistemleri</div><div class="wk"><b>06</b>Programlama Dilleri</div></aside>
+<main><div class="k">BM103 / HAFTA 03 / 35 SAYFA</div><h3><span>Boole Cebri</span><br>ve Lojik Kapılar</h3>
+<div class="tabs"><span>Konu Anlatımı</span><span class="on">Hap Bilgi</span><span>Hızlı Soru</span><span>A4 Özet</span><span>PDF</span></div>
+<div class="card"><div class="k">HAP 2/4</div><h4>De Morgan ve Yutma Kuralları</h4><p>Tümleyen, toplamı çarpıma, çarpımı toplama çevirir. Yutma kuralında A + A·B = A.</p><div class="eq"><span>(A+B)' = A'·B'</span><span>A·(A+B) = A</span></div></div></main></div></section>
+
+<section class="dir"><div class="meta"><div class="no">06 · kod defteri</div><h2>Kod Defteri</h2>
+<p>Recursive tek aile: başlıklar "casual" eksenle el yazısına yakın, menü ve kod aynı fontun mono hâli. Sözdizimi renkleri (kırmızı, mavi, yeşil) bütün sitenin vurgu renkleri olur. BM101 C dersiyle birebir uyumlu.</p>
+<dl><dt>Başlık</dt><dd>Recursive · CASL 1</dd><dt>Metin · kod</dt><dd>Recursive · MONO 1</dd><dt>Renk</dt><dd>Beyaz + editör grisi + sözdizimi renkleri<div class="sw"><i style="background:#FFFFFF"></i><i style="background:#F6F8FA"></i><i style="background:#1B1F24"></i><i style="background:#CF222E"></i><i style="background:#0550AE"></i><i style="background:#1A7F37"></i></div></dd></dl><span class="tag">kodcu · samimi</span></div>
+<div class="app d6"><aside><div class="wk"><b>07</b>Diziler</div><div class="wk"><b>08</b>Sıralama, Arama</div><div class="wk on"><b>09</b>Göstericiler</div><div class="wk"><b>10</b>Pointers 2</div><div class="wk"><b>11</b>Bellek (malloc)</div><div class="wk"><b>12</b>Yapılar</div></aside>
+<main><div class="k">BM101 · HAFTA 09 · LAB PDF</div><h3>Göstericiler (Pointers)</h3>
+<div class="tabs"><span>Slayt</span><span class="on">Bellek Simülatörü</span><span>Video</span><span>Vize</span></div>
+<div class="card"><div class="k">ÖRNEK 2/5</div><h4>Adres operatörü ve dolaylı erişim</h4><p>Bir gösterici, başka bir değişkenin bellek adresini tutar; * ile o adresteki değere ulaşılır.</p>
+<pre><span class="c1">int</span> x = <span class="c2">10</span>;
+<span class="c1">int</span> *p = &amp;x;   <span class="c4">// p, x'in adresini tutar</span>
+*p = <span class="c2">25</span>;        <span class="c4">// x artık 25</span>
+<span class="c3">printf</span>(<span class="c3">"%d"</span>, x);</pre></div></main></div></section>
+</div></body></html>

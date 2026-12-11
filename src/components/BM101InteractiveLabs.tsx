@@ -69,11 +69,11 @@ const ExecutionTracerPanel: React.FC<{
       <div className="flex flex-col items-center justify-between gap-3 border-b border-slate-200 pb-3 sm:flex-row sm:flex-wrap">
         <div className="min-w-0 text-center sm:text-left">
           {accentLabel && (
-            <div className="text-[11px] font-bold uppercase tracking-wide text-[#A55704]">
+            <div className="text-[11px] font-bold uppercase tracking-wide text-accent">
               {accentLabel}
             </div>
           )}
-          <h3 className="text-sm sm:text-base font-extrabold text-[#09251C]">{heading}</h3>
+          <h3 className="text-sm sm:text-base font-extrabold text-ink">{heading}</h3>
         </div>
         <div className="flex flex-wrap items-center justify-center gap-1.5">
           <button
@@ -105,7 +105,7 @@ const ExecutionTracerPanel: React.FC<{
               if (stepIdx >= steps.length - 1) setStepIdx(0);
               setPlaying((p) => !p);
             }}
-            className="inline-flex min-h-[38px] items-center justify-center gap-1 rounded-lg bg-[#09251C] px-3 py-1.5 text-xs font-bold text-[#F8EADC] hover:bg-[#0f3a2c]"
+            className="inline-flex min-h-[38px] items-center justify-center gap-1 rounded-lg bg-ink px-3 py-1.5 text-xs font-bold text-paper hover:bg-ink-2"
           >
             {playing ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
             {playing ? 'Durdur' : 'Oynat'}
@@ -117,7 +117,7 @@ const ExecutionTracerPanel: React.FC<{
               setPlaying(false);
               setStepIdx((s) => Math.min(steps.length - 1, s + 1));
             }}
-            className="inline-flex min-h-[38px] items-center justify-center gap-1 rounded-lg bg-[#A55704] px-3 py-1.5 text-xs font-bold text-[#F8EADC] hover:bg-[#894603] disabled:opacity-40"
+            className="inline-flex min-h-[38px] items-center justify-center gap-1 rounded-lg bg-accent px-3 py-1.5 text-xs font-bold text-paper hover:bg-accent-dark disabled:opacity-40"
           >
             Sonraki Adım
             <SkipForward className="h-3.5 w-3.5" />
@@ -137,10 +137,10 @@ const ExecutionTracerPanel: React.FC<{
             }}
             className={`rounded-md border px-2.5 py-1 font-mono text-xs font-bold tabular-nums transition-colors ${
               idx === stepIdx
-                ? 'border-[#09251C] bg-[#09251C] text-[#F8EADC]'
+                ? 'border-ink bg-ink text-paper'
                 : idx < stepIdx
                 ? 'border-emerald-300 bg-emerald-50 text-emerald-900'
-                : 'border-slate-200 bg-[#FAF6F0] text-slate-600 hover:bg-[#F5ECE0]'
+                : 'border-slate-200 bg-paper text-slate-600 hover:bg-paper-2'
             }`}
           >
             Adım {st.stepNum}
@@ -157,7 +157,7 @@ const ExecutionTracerPanel: React.FC<{
         >
           <div className="flex items-center justify-between border-b border-slate-800 bg-slate-900 px-3.5 py-2 text-xs font-bold text-slate-300">
             <span>C Kaynak Kodu</span>
-            <span className="font-mono text-[#F3D2AF]">Satır {cur.activeLine}</span>
+            <span className="font-mono text-mint">Satır {cur.activeLine}</span>
           </div>
           <div className="overflow-x-auto p-3 font-mono text-xs leading-6">
             {codeLines.map((line, i) => {
@@ -193,14 +193,14 @@ const ExecutionTracerPanel: React.FC<{
             }`}
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="font-mono text-xs font-extrabold uppercase text-[#09251C]">
+              <span className="font-mono text-xs font-extrabold uppercase text-ink">
                 Adım {cur.stepNum} / {steps.length} · {cur.title}
               </span>
               {cur.phase && cur.phase !== 'normal' && (
                 <span
                   className={`inline-flex items-center gap-1 rounded px-2 py-0.5 text-[11px] font-bold ${
                     cur.phase === 'push'
-                      ? 'bg-[#09251C] text-[#F8EADC]'
+                      ? 'bg-ink text-paper'
                       : cur.phase === 'base'
                       ? 'bg-emerald-700 text-white'
                       : 'bg-sky-700 text-white'
@@ -224,8 +224,8 @@ const ExecutionTracerPanel: React.FC<{
           </div>
 
           {/* Live Memory Cells */}
-          <div className="rounded-xl border border-slate-200 bg-[#FAF6F0] p-3.5">
-            <div className="mb-2 text-xs font-extrabold uppercase tracking-wide text-[#09251C]">
+          <div className="rounded-xl border border-slate-200 bg-paper p-3.5">
+            <div className="mb-2 text-xs font-extrabold uppercase tracking-wide text-ink">
               Bu Adımda Bellekteki (RAM) Geçerli Değerler
             </div>
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
@@ -240,9 +240,9 @@ const ExecutionTracerPanel: React.FC<{
                 >
                   <div className="min-w-0">
                     <div className="text-[10px] font-semibold text-slate-500">{m.scope}</div>
-                    <div className="font-mono font-bold text-[#09251C]">{m.name}</div>
+                    <div className="font-mono font-bold text-ink">{m.name}</div>
                   </div>
-                  <span className="shrink-0 rounded bg-[#09251C] px-2 py-0.5 font-mono text-xs font-bold text-[#F3D2AF]">
+                  <span className="shrink-0 rounded bg-ink px-2 py-0.5 font-mono text-xs font-bold text-mint">
                     {m.val}
                   </span>
                 </div>
@@ -252,8 +252,8 @@ const ExecutionTracerPanel: React.FC<{
 
           {/* Call Stack (if present for this tracer) */}
           {cur.stack && cur.stack.length > 0 && (
-            <div className="rounded-xl border border-[#09251C]/25 bg-white p-3.5">
-              <div className="mb-2 flex items-center justify-between text-xs font-extrabold uppercase tracking-wide text-[#09251C]">
+            <div className="rounded-xl border border-ink/25 bg-white p-3.5">
+              <div className="mb-2 flex items-center justify-between text-xs font-extrabold uppercase tracking-wide text-ink">
                 <span>Function Call Stack (Üstten Alta · LIFO)</span>
                 <span className="font-mono text-[11px] text-slate-500">
                   Aktif Çerçeve: {cur.stack.length}
@@ -265,12 +265,12 @@ const ExecutionTracerPanel: React.FC<{
                     key={fIdx}
                     className={`flex flex-wrap items-center justify-between gap-2 rounded-lg border px-3 py-2 font-mono text-xs ${
                       frame.active || fIdx === 0
-                        ? 'border-[#A55704] bg-[#F8EADC]/70 font-bold text-[#09251C]'
-                        : 'border-slate-200 bg-[#FAF6F0] text-slate-700'
+                        ? 'border-accent bg-accent-50/70 font-bold text-ink'
+                        : 'border-slate-200 bg-paper text-slate-700'
                     }`}
                   >
                     <div>
-                      <span className="text-[#A55704]">{fIdx === 0 ? '▶ ' : ''}</span>
+                      <span className="text-accent">{fIdx === 0 ? '▶ ' : ''}</span>
                       <span>{frame.fn}</span>
                       <span className="ml-2 text-slate-600">[{frame.vars}]</span>
                     </div>
@@ -347,7 +347,7 @@ const Week1Lab: React.FC<{ onPeek: BM101InteractiveLabsProps['onPeekSlide'] }> =
             <button
               type="button"
               onClick={() => onPeek('1__Giri__af4dadda.pdf', '1_ Giriş.pdf', 8)}
-              className="inline-flex items-center justify-center gap-1 rounded-lg border border-slate-300 bg-slate-50 px-3 py-1.5 text-xs font-bold text-[#09251C] hover:bg-slate-100"
+              className="inline-flex items-center justify-center gap-1 rounded-lg border border-slate-300 bg-slate-50 px-3 py-1.5 text-xs font-bold text-ink hover:bg-slate-100"
             >
               <BookOpen className="h-3.5 w-3.5" />
               1_ Giriş.pdf s.8
@@ -371,16 +371,16 @@ const Week1Lab: React.FC<{ onPeek: BM101InteractiveLabsProps['onPeekSlide'] }> =
                     onClick={() => setActiveComp(b.id)}
                     className={`rounded-lg border px-3 py-2.5 text-xs font-bold transition-colors ${
                       activeComp === b.id
-                        ? 'border-[#09251C] bg-[#09251C] text-[#F8EADC]'
-                        : 'border-slate-200 bg-[#FAF6F0] text-slate-700 hover:bg-[#F5ECE0]'
+                        ? 'border-ink bg-ink text-paper'
+                        : 'border-slate-200 bg-paper text-slate-700 hover:bg-paper-2'
                     }`}
                   >
                     {b.label}
                   </button>
                 ))}
               </div>
-              <div className="mt-3 rounded-lg border border-[#A55704]/30 bg-[#FAF6F0] p-3.5">
-                <div className="text-sm font-bold text-[#09251C]">{compInfo[activeComp].title}</div>
+              <div className="mt-3 rounded-lg border border-accent/30 bg-paper p-3.5">
+                <div className="text-sm font-bold text-ink">{compInfo[activeComp].title}</div>
                 <p className="mt-1 text-xs leading-relaxed text-slate-700">{compInfo[activeComp].desc}</p>
               </div>
             </div>
@@ -395,7 +395,7 @@ const Week1Lab: React.FC<{ onPeek: BM101InteractiveLabsProps['onPeekSlide'] }> =
             <button
               type="button"
               onClick={() => onPeek('lab_260928_1e9ffad1.pdf', 'lab_260928.pdf', 10)}
-              className="inline-flex items-center justify-center gap-1 rounded-lg border border-slate-300 bg-slate-50 px-3 py-1.5 text-xs font-bold text-[#09251C] hover:bg-slate-100"
+              className="inline-flex items-center justify-center gap-1 rounded-lg border border-slate-300 bg-slate-50 px-3 py-1.5 text-xs font-bold text-ink hover:bg-slate-100"
             >
               <BookOpen className="h-3.5 w-3.5" />
               lab_260928.pdf s.10
@@ -407,7 +407,7 @@ const Week1Lab: React.FC<{ onPeek: BM101InteractiveLabsProps['onPeekSlide'] }> =
                 <div>
                   <label className="mb-1 flex justify-between text-xs font-bold text-slate-700">
                     <span>1. Sayı (sayi1):</span>
-                    <span className="font-mono text-[#09251C]">{n1}</span>
+                    <span className="font-mono text-ink">{n1}</span>
                   </label>
                   <input
                     type="range"
@@ -415,13 +415,13 @@ const Week1Lab: React.FC<{ onPeek: BM101InteractiveLabsProps['onPeekSlide'] }> =
                     max={20}
                     value={n1}
                     onChange={(e) => setN1(Number(e.target.value))}
-                    className="w-full accent-[#09251C]"
+                    className="w-full accent-ink"
                   />
                 </div>
                 <div>
                   <label className="mb-1 flex justify-between text-xs font-bold text-slate-700">
                     <span>2. Sayı (sayi2):</span>
-                    <span className="font-mono text-[#09251C]">{n2}</span>
+                    <span className="font-mono text-ink">{n2}</span>
                   </label>
                   <input
                     type="range"
@@ -429,7 +429,7 @@ const Week1Lab: React.FC<{ onPeek: BM101InteractiveLabsProps['onPeekSlide'] }> =
                     max={20}
                     value={n2}
                     onChange={(e) => setN2(Number(e.target.value))}
-                    className="w-full accent-[#09251C]"
+                    className="w-full accent-ink"
                   />
                 </div>
                 <div className="flex flex-wrap justify-center gap-2">
@@ -548,7 +548,7 @@ const Week2Lab: React.FC<{ onPeek: BM101InteractiveLabsProps['onPeekSlide'] }> =
             <button
               type="button"
               onClick={() => onPeek('2-_Algoritma_ve_Ak___Diyagramlar__5171d132.pdf', '2- Algoritma ve Akış Diyagramları.pdf', 36)}
-              className="inline-flex items-center justify-center gap-1 rounded-lg border border-slate-300 bg-slate-50 px-3 py-1.5 text-xs font-bold text-[#09251C] hover:bg-slate-100"
+              className="inline-flex items-center justify-center gap-1 rounded-lg border border-slate-300 bg-slate-50 px-3 py-1.5 text-xs font-bold text-ink hover:bg-slate-100"
             >
               <BookOpen className="h-3.5 w-3.5" />
               Ders 2 s.36
@@ -564,19 +564,19 @@ const Week2Lab: React.FC<{ onPeek: BM101InteractiveLabsProps['onPeekSlide'] }> =
                     onClick={() => setPhaseIdx(idx)}
                     className={`rounded-lg border p-2.5 text-left transition-colors ${
                       phaseIdx === idx
-                        ? 'border-[#09251C] bg-[#09251C] text-[#F8EADC]'
-                        : 'border-slate-200 bg-[#FAF6F0] text-slate-800 hover:bg-[#F5ECE0]'
+                        ? 'border-ink bg-ink text-paper'
+                        : 'border-slate-200 bg-paper text-slate-800 hover:bg-paper-2'
                     }`}
                   >
                     <div className="text-xs font-bold">{p.name}</div>
-                    <div className={`mt-0.5 font-mono text-[11px] ${phaseIdx === idx ? 'text-[#F3D2AF]' : 'text-[#A55704]'}`}>
+                    <div className={`mt-0.5 font-mono text-[11px] ${phaseIdx === idx ? 'text-mint' : 'text-accent'}`}>
                       {p.file}
                     </div>
                   </button>
                 ))}
               </div>
-              <div className="mt-3 rounded-lg border border-slate-200 bg-[#FAF6F0] p-3 text-xs leading-relaxed text-slate-800">
-                <strong className="text-[#09251C]">{phases[phaseIdx].name}:</strong> {phases[phaseIdx].desc}
+              <div className="mt-3 rounded-lg border border-slate-200 bg-paper p-3 text-xs leading-relaxed text-slate-800">
+                <strong className="text-ink">{phases[phaseIdx].name}:</strong> {phases[phaseIdx].desc}
               </div>
             </div>
           ),
@@ -594,7 +594,7 @@ const Week2Lab: React.FC<{ onPeek: BM101InteractiveLabsProps['onPeekSlide'] }> =
                   type="button"
                   onClick={() => setFactInput(n)}
                   className={`rounded-lg px-3 py-1 font-mono text-xs font-bold ${
-                    factInput === n ? 'bg-[#09251C] text-[#F8EADC]' : 'border border-slate-300 bg-white text-slate-700'
+                    factInput === n ? 'bg-ink text-paper' : 'border border-slate-300 bg-white text-slate-700'
                   }`}
                 >
                   x = {n}
@@ -712,7 +712,7 @@ const Week3Lab: React.FC<{ onPeek: BM101InteractiveLabsProps['onPeekSlide'] }> =
             <button
               type="button"
               onClick={() => onPeek('lab_261012_77753471.pdf', 'lab_261012.pdf', 30)}
-              className="inline-flex items-center justify-center gap-1 rounded-lg border border-slate-300 bg-slate-50 px-3 py-1.5 text-xs font-bold text-[#09251C] hover:bg-slate-100"
+              className="inline-flex items-center justify-center gap-1 rounded-lg border border-slate-300 bg-slate-50 px-3 py-1.5 text-xs font-bold text-ink hover:bg-slate-100"
             >
               <BookOpen className="h-3.5 w-3.5" />
               Slaytı Gör (lab_261012.pdf s.30)
@@ -749,7 +749,7 @@ const Week3Lab: React.FC<{ onPeek: BM101InteractiveLabsProps['onPeekSlide'] }> =
                     type="button"
                     onClick={() => setAsciiChar(c)}
                     className={`min-h-[40px] rounded-lg border px-4 py-2 font-mono text-xs font-bold ${
-                      asciiChar === c ? 'border-[#09251C] bg-[#09251C] text-[#F8EADC]' : 'bg-[#FAF6F0] text-slate-700'
+                      asciiChar === c ? 'border-ink bg-ink text-paper' : 'bg-paper text-slate-700'
                     }`}
                   >
                     &apos;{c}&apos;
@@ -771,7 +771,7 @@ const Week3Lab: React.FC<{ onPeek: BM101InteractiveLabsProps['onPeekSlide'] }> =
           subtitle: 'Başlangıç değerini değiştirerek ön ve son artırım farkını karşılaştırın.',
           content: (
             <div className="space-y-3">
-              <div className="flex flex-wrap items-center justify-center gap-3 text-xs font-extrabold text-[#09251C]">
+              <div className="flex flex-wrap items-center justify-center gap-3 text-xs font-extrabold text-ink">
                 <span>Başlangıç Değeri a =</span>
                 <input
                   type="number"
@@ -935,7 +935,7 @@ const Week4Lab: React.FC<{ onPeek: BM101InteractiveLabsProps['onPeekSlide'] }> =
     <button
       type="button"
       onClick={() => onPeek('lab_261019_d96f8c28.pdf', 'lab_261019.pdf', 30)}
-      className="inline-flex items-center justify-center gap-1 rounded-lg border border-slate-300 bg-slate-50 px-3 py-1.5 text-xs font-bold text-[#09251C]"
+      className="inline-flex items-center justify-center gap-1 rounded-lg border border-slate-300 bg-slate-50 px-3 py-1.5 text-xs font-bold text-ink"
     >
       <BookOpen className="h-3.5 w-3.5" />
       Lab 4 Slaytı
@@ -1164,7 +1164,7 @@ const Week5Lab: React.FC<{ onPeek: BM101InteractiveLabsProps['onPeekSlide'] }> =
             <button
               type="button"
               onClick={() => onPeek('lab_261026_b58eb079.pdf', 'lab_261026.pdf', 24)}
-              className="inline-flex items-center justify-center gap-1 rounded-lg border border-slate-300 bg-slate-50 px-3 py-1.5 text-xs font-bold text-[#09251C]"
+              className="inline-flex items-center justify-center gap-1 rounded-lg border border-slate-300 bg-slate-50 px-3 py-1.5 text-xs font-bold text-ink"
             >
               <BookOpen className="h-3.5 w-3.5" />
               Lab 5 Slaytı s.24
@@ -1204,7 +1204,7 @@ const Week5Lab: React.FC<{ onPeek: BM101InteractiveLabsProps['onPeekSlide'] }> =
             <button
               type="button"
               onClick={() => onPeek('5-_Fonksiyonlar_-_Temel_b14f8ed4.pdf', '5- Fonksiyonlar - Temel.pdf', 17)}
-              className="inline-flex items-center justify-center gap-1 rounded-lg border border-slate-300 bg-slate-50 px-3 py-1.5 text-xs font-bold text-[#09251C]"
+              className="inline-flex items-center justify-center gap-1 rounded-lg border border-slate-300 bg-slate-50 px-3 py-1.5 text-xs font-bold text-ink"
             >
               <BookOpen className="h-3.5 w-3.5" />
               Ders 5 Slaytı s.17
@@ -1558,7 +1558,7 @@ const Week6Lab: React.FC<{ onPeek: BM101InteractiveLabsProps['onPeekSlide'] }> =
     <button
       type="button"
       onClick={() => onPeek('6-_Fonksiyonlar_-_2_709f35c9.pdf', '6- Fonksiyonlar - 2.pdf', page)}
-      className="inline-flex items-center justify-center gap-1 rounded-lg border border-slate-300 bg-slate-50 px-3 py-1.5 text-xs font-bold text-[#09251C] hover:bg-slate-100"
+      className="inline-flex items-center justify-center gap-1 rounded-lg border border-slate-300 bg-slate-50 px-3 py-1.5 text-xs font-bold text-ink hover:bg-slate-100"
     >
       <BookOpen className="h-3.5 w-3.5" />
       Ders 6 s.{page}
@@ -1634,7 +1634,7 @@ const Week6Lab: React.FC<{ onPeek: BM101InteractiveLabsProps['onPeekSlide'] }> =
                   type="button"
                   onClick={() => setFactN(n)}
                   className={`rounded-lg px-2.5 py-1 font-mono text-xs font-bold ${
-                    factN === n ? 'bg-[#A55704] text-[#F8EADC]' : 'border border-slate-300 bg-white text-slate-700'
+                    factN === n ? 'bg-accent text-paper' : 'border border-slate-300 bg-white text-slate-700'
                   }`}
                 >
                   n = {n}
@@ -1688,7 +1688,7 @@ const Week6Lab: React.FC<{ onPeek: BM101InteractiveLabsProps['onPeekSlide'] }> =
                 type="button"
                 onClick={() => setRecKind('us')}
                 className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-bold ${
-                  recKind === 'us' ? 'bg-[#09251C] text-[#F8EADC]' : 'bg-[#F5ECE0] text-[#09251C]'
+                  recKind === 'us' ? 'bg-ink text-paper' : 'bg-paper-2 text-ink'
                 }`}
               >
                 <Layers className="h-3.5 w-3.5" />
@@ -1698,7 +1698,7 @@ const Week6Lab: React.FC<{ onPeek: BM101InteractiveLabsProps['onPeekSlide'] }> =
                 type="button"
                 onClick={() => setRecKind('fib')}
                 className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-bold ${
-                  recKind === 'fib' ? 'bg-[#09251C] text-[#F8EADC]' : 'bg-[#F5ECE0] text-[#09251C]'
+                  recKind === 'fib' ? 'bg-ink text-paper' : 'bg-paper-2 text-ink'
                 }`}
               >
                 <Cpu className="h-3.5 w-3.5" />
@@ -1754,7 +1754,7 @@ const Week7Lab: React.FC<{ onPeek: (pdfFile: string, pdfLabel: string, slideNum:
     <button
       type="button"
       onClick={() => onPeek('/assets/aistudio/lab_261123_7230ab3c.pdf', 'lab_261123.pdf', page)}
-      className="inline-flex items-center justify-center gap-1 rounded-lg border border-slate-300 bg-slate-50 px-3 py-1.5 text-xs font-bold text-[#09251C] hover:bg-slate-100"
+      className="inline-flex items-center justify-center gap-1 rounded-lg border border-slate-300 bg-slate-50 px-3 py-1.5 text-xs font-bold text-ink hover:bg-slate-100"
     >
       <BookOpen className="h-3.5 w-3.5" />
       Lab 7 s.{page}
@@ -1886,7 +1886,7 @@ const Week7Lab: React.FC<{ onPeek: (pdfFile: string, pdfLabel: string, slideNum:
     <button
       type="button"
       onClick={() => onPeek('/assets/aistudio/7-_Diziler_1f537b11.pdf', '7- Diziler.pdf', page)}
-      className="inline-flex items-center justify-center gap-1 rounded-lg border border-slate-300 bg-slate-50 px-3 py-1.5 text-xs font-bold text-[#09251C] hover:bg-slate-100"
+      className="inline-flex items-center justify-center gap-1 rounded-lg border border-slate-300 bg-slate-50 px-3 py-1.5 text-xs font-bold text-ink hover:bg-slate-100"
     >
       <BookOpen className="h-3.5 w-3.5" />
       Ders 7 s.{page}
@@ -1915,7 +1915,7 @@ const Week7Lab: React.FC<{ onPeek: (pdfFile: string, pdfLabel: string, slideNum:
           content: (
             <div className="space-y-4 rounded-xl border border-slate-200 bg-white p-4 sm:p-5">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
-                <div className="font-mono text-xs font-bold text-[#09251C]">
+                <div className="font-mono text-xs font-bold text-ink">
                   int c[] = {'{' + arrC.join(', ') + '}'};
                 </div>
                 <div data-no-card-swipe="true" className="flex flex-wrap items-center gap-1.5">
@@ -1928,7 +1928,7 @@ const Week7Lab: React.FC<{ onPeek: (pdfFile: string, pdfLabel: string, slideNum:
                       setSelectedIdx(0);
                       setShowSumExpr(false);
                     }}
-                    className="rounded-lg bg-[#A55704] px-2.5 py-1.5 font-mono text-xs font-bold text-[#F8EADC] hover:bg-[#894603]"
+                    className="rounded-lg bg-accent px-2.5 py-1.5 font-mono text-xs font-bold text-paper hover:bg-accent-dark"
                   >
                     c[0] = 5;
                   </button>
@@ -1936,7 +1936,7 @@ const Week7Lab: React.FC<{ onPeek: (pdfFile: string, pdfLabel: string, slideNum:
                     type="button"
                     onClick={() => setShowSumExpr((s) => !s)}
                     className={`rounded-lg px-2.5 py-1.5 font-mono text-xs font-bold ${
-                      showSumExpr ? 'bg-[#09251C] text-[#F8EADC]' : 'border border-slate-300 bg-white text-slate-700 hover:bg-slate-50'
+                      showSumExpr ? 'bg-ink text-paper' : 'border border-slate-300 bg-white text-slate-700 hover:bg-slate-50'
                     }`}
                   >
                     x = c[2] + c[6];
@@ -1970,12 +1970,12 @@ const Week7Lab: React.FC<{ onPeek: (pdfFile: string, pdfLabel: string, slideNum:
                       }}
                       className={`flex flex-col items-center rounded-xl border p-2.5 text-center transition-all ${
                         isHighlighted
-                          ? 'border-[#A55704] bg-[#F8EADC] ring-2 ring-[#A55704]/30'
-                          : 'border-slate-200 bg-[#FAF6F0] hover:border-slate-300'
+                          ? 'border-accent bg-accent-50 ring-2 ring-accent/30'
+                          : 'border-slate-200 bg-paper hover:border-slate-300'
                       }`}
                     >
-                      <span className="font-mono text-[11px] font-bold text-[#A55704]">c[{idx}]</span>
-                      <span className="mt-1 font-mono text-lg font-extrabold text-[#09251C]">{val}</span>
+                      <span className="font-mono text-[11px] font-bold text-accent">c[{idx}]</span>
+                      <span className="mt-1 font-mono text-lg font-extrabold text-ink">{val}</span>
                       <span className="mt-0.5 text-[10px] text-slate-500">{idx + 1}. eleman</span>
                     </button>
                   );
@@ -1983,19 +1983,19 @@ const Week7Lab: React.FC<{ onPeek: (pdfFile: string, pdfLabel: string, slideNum:
               </div>
 
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                <div className="rounded-xl border border-slate-200 bg-[#FAF6F0] p-3.5">
-                  <div className="text-[11px] font-bold uppercase tracking-wide text-[#A55704]">
+                <div className="rounded-xl border border-slate-200 bg-paper p-3.5">
+                  <div className="text-[11px] font-bold uppercase tracking-wide text-accent">
                     {showSumExpr ? 'İfade Hesabı (s.5)' : 'Seçili Hücre'}
                   </div>
                   {showSumExpr ? (
-                    <div className="mt-1 font-mono text-sm font-bold text-[#09251C]">
-                      x = c[2] + c[6] = {arrC[2]} + {arrC[6]} = <span className="text-[#A55704]">{xSum}</span>
+                    <div className="mt-1 font-mono text-sm font-bold text-ink">
+                      x = c[2] + c[6] = {arrC[2]} + {arrC[6]} = <span className="text-accent">{xSum}</span>
                     </div>
                   ) : (
                     <div className="mt-1 space-y-1 text-xs text-slate-700">
                       <div>
-                        İndis: <code className="font-mono font-bold text-[#09251C]">c[{selectedIdx}]</code> ={' '}
-                        <strong className="text-[#09251C]">{arrC[selectedIdx]}</strong> (Sıra: {selectedIdx + 1}. eleman)
+                        İndis: <code className="font-mono font-bold text-ink">c[{selectedIdx}]</code> ={' '}
+                        <strong className="text-ink">{arrC[selectedIdx]}</strong> (Sıra: {selectedIdx + 1}. eleman)
                       </div>
                       <div className="flex items-center gap-2 pt-1" data-no-card-swipe="true">
                         <button
@@ -2047,7 +2047,7 @@ const Week7Lab: React.FC<{ onPeek: (pdfFile: string, pdfLabel: string, slideNum:
               <div data-no-card-swipe="true" className="overflow-x-auto">
                 <table className="w-full border-collapse text-center font-mono text-xs">
                   <thead>
-                    <tr className="text-[11px] text-[#A55704]">
+                    <tr className="text-[11px] text-accent">
                       <th className="p-2 text-left">Satır \ Sütun</th>
                       {[0, 1, 2, 3, 4].map((cIdx) => (
                         <th key={cIdx} className="p-2">
@@ -2059,7 +2059,7 @@ const Week7Lab: React.FC<{ onPeek: (pdfFile: string, pdfLabel: string, slideNum:
                   <tbody>
                     {sampleMatrix.map((row, rIdx) => (
                       <tr key={rIdx}>
-                        <td className="p-2 text-left font-bold text-[#09251C]">i={rIdx}</td>
+                        <td className="p-2 text-left font-bold text-ink">i={rIdx}</td>
                         {row.map((val, cIdx) => {
                           const isSelected = matCell[0] === rIdx && matCell[1] === cIdx;
                           const inRowOrCol = matCell[0] === rIdx || matCell[1] === cIdx;
@@ -2070,10 +2070,10 @@ const Week7Lab: React.FC<{ onPeek: (pdfFile: string, pdfLabel: string, slideNum:
                                 onClick={() => setMatCell([rIdx, cIdx])}
                                 className={`w-full rounded-lg border px-2.5 py-2 transition-all ${
                                   isSelected
-                                    ? 'border-[#A55704] bg-[#09251C] text-[#F8EADC] ring-2 ring-[#A55704]/40'
+                                    ? 'border-accent bg-ink text-paper ring-2 ring-accent/40'
                                     : inRowOrCol
-                                    ? 'border-[#A55704]/40 bg-[#F8EADC] text-[#09251C]'
-                                    : 'border-slate-200 bg-[#FAF6F0] text-slate-700 hover:border-slate-300'
+                                    ? 'border-accent/40 bg-accent-50 text-ink'
+                                    : 'border-slate-200 bg-paper text-slate-700 hover:border-slate-300'
                                 }`}
                               >
                                 <div className="text-[10px] opacity-80">
@@ -2091,15 +2091,15 @@ const Week7Lab: React.FC<{ onPeek: (pdfFile: string, pdfLabel: string, slideNum:
               </div>
 
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-                <div className="rounded-xl border border-slate-200 bg-[#FAF6F0] p-3">
-                  <div className="text-[11px] font-bold uppercase text-[#A55704]">Seçili Hücre</div>
-                  <div className="mt-1 font-mono text-sm font-extrabold text-[#09251C]">
+                <div className="rounded-xl border border-slate-200 bg-paper p-3">
+                  <div className="text-[11px] font-bold uppercase text-accent">Seçili Hücre</div>
+                  <div className="mt-1 font-mono text-sm font-extrabold text-ink">
                     b[{matCell[0]}][{matCell[1]}] = {sampleMatrix[matCell[0]][matCell[1]]}
                   </div>
                 </div>
-                <div className="rounded-xl border border-slate-200 bg-[#FAF6F0] p-3">
-                  <div className="text-[11px] font-bold uppercase text-[#A55704]">Satır &amp; Sütun Toplamı</div>
-                  <div className="mt-1 font-mono text-xs font-bold text-[#09251C]">
+                <div className="rounded-xl border border-slate-200 bg-paper p-3">
+                  <div className="text-[11px] font-bold uppercase text-accent">Satır &amp; Sütun Toplamı</div>
+                  <div className="mt-1 font-mono text-xs font-bold text-ink">
                     rSum[{matCell[0]}] = {rowSum} · cSum[{matCell[1]}] = {colSum}
                   </div>
                 </div>
@@ -2124,7 +2124,7 @@ const Week7Lab: React.FC<{ onPeek: (pdfFile: string, pdfLabel: string, slideNum:
                   type="button"
                   onClick={() => setSearchTarget(t)}
                   className={`rounded-lg px-2.5 py-1 font-mono text-xs font-bold ${
-                    searchTarget === t ? 'bg-[#A55704] text-[#F8EADC]' : 'border border-slate-300 bg-white text-slate-700'
+                    searchTarget === t ? 'bg-accent text-paper' : 'border border-slate-300 bg-white text-slate-700'
                   }`}
                 >
                   aranacak = {t}
@@ -2203,7 +2203,7 @@ const Week8Lab: React.FC<{ onPeek: (pdfFile: string, pdfLabel: string, slideNum:
           page
         )
       }
-      className="inline-flex items-center justify-center gap-1 rounded-lg border border-slate-300 bg-slate-50 px-3 py-1.5 text-xs font-bold text-[#09251C] hover:bg-slate-100"
+      className="inline-flex items-center justify-center gap-1 rounded-lg border border-slate-300 bg-slate-50 px-3 py-1.5 text-xs font-bold text-ink hover:bg-slate-100"
     >
       <BookOpen className="h-3.5 w-3.5" />
       Ders 8 s.{page}
@@ -2389,7 +2389,7 @@ const Week8Lab: React.FC<{ onPeek: (pdfFile: string, pdfLabel: string, slideNum:
           content: (
             <div className="space-y-4 rounded-xl border border-slate-200 bg-white p-4 sm:p-5">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
-                <div className="font-mono text-xs font-bold text-[#09251C]">
+                <div className="font-mono text-xs font-bold text-ink">
                   Adım {bubbleIdx + 1} / {bubbleSnapshots.length} · Karmaşıklık: O(N²)
                 </div>
                 <div data-no-card-swipe="true" className="flex flex-wrap items-center gap-1.5">
@@ -2414,7 +2414,7 @@ const Week8Lab: React.FC<{ onPeek: (pdfFile: string, pdfLabel: string, slideNum:
                     type="button"
                     disabled={bubbleIdx >= bubbleSnapshots.length - 1}
                     onClick={() => setBubbleIdx((i) => Math.min(bubbleSnapshots.length - 1, i + 1))}
-                    className="inline-flex items-center gap-1 rounded-lg bg-[#A55704] px-3 py-1.5 text-xs font-bold text-[#F8EADC] hover:bg-[#894603] disabled:opacity-40"
+                    className="inline-flex items-center gap-1 rounded-lg bg-accent px-3 py-1.5 text-xs font-bold text-paper hover:bg-accent-dark disabled:opacity-40"
                   >
                     Sonraki Adım
                     <SkipForward className="h-3.5 w-3.5" />
@@ -2431,15 +2431,15 @@ const Week8Lab: React.FC<{ onPeek: (pdfFile: string, pdfLabel: string, slideNum:
                       className={`flex flex-col items-center rounded-xl border p-3 text-center transition-all ${
                         isActive
                           ? curBubble.swapped
-                            ? 'border-[#A55704] bg-[#F8EADC] ring-2 ring-[#A55704]/30'
+                            ? 'border-accent bg-accent-50 ring-2 ring-accent/30'
                             : 'border-emerald-400 bg-emerald-50'
-                          : 'border-slate-200 bg-[#FAF6F0]'
+                          : 'border-slate-200 bg-paper'
                       }`}
                     >
-                      <span className="font-mono text-[11px] font-bold text-[#A55704]">a[{idx}]</span>
-                      <span className="mt-1 font-mono text-2xl font-extrabold text-[#09251C]">{val}</span>
+                      <span className="font-mono text-[11px] font-bold text-accent">a[{idx}]</span>
+                      <span className="mt-1 font-mono text-2xl font-extrabold text-ink">{val}</span>
                       {isActive && (
-                        <span className="mt-1 text-[10px] font-bold text-[#09251C]">
+                        <span className="mt-1 text-[10px] font-bold text-ink">
                           {curBubble.swapped ? 'TAKAS' : 'UYGUN'}
                         </span>
                       )}
@@ -2448,7 +2448,7 @@ const Week8Lab: React.FC<{ onPeek: (pdfFile: string, pdfLabel: string, slideNum:
                 })}
               </div>
 
-              <div className="rounded-xl border border-slate-200 bg-[#FAF6F0] p-3.5 text-sm font-semibold text-[#09251C]">
+              <div className="rounded-xl border border-slate-200 bg-paper p-3.5 text-sm font-semibold text-ink">
                 {curBubble.note}
               </div>
             </div>
@@ -2474,8 +2474,8 @@ const Week8Lab: React.FC<{ onPeek: (pdfFile: string, pdfLabel: string, slideNum:
                       onClick={() => setBinTarget(num)}
                       className={`rounded-lg border px-2.5 py-1.5 font-mono text-xs font-bold transition-colors ${
                         binTarget === num
-                          ? 'border-[#A55704] bg-[#A55704] text-[#F8EADC]'
-                          : 'border-slate-200 bg-[#FAF6F0] text-[#09251C] hover:bg-[#F8EADC]'
+                          ? 'border-accent bg-accent text-paper'
+                          : 'border-slate-200 bg-paper text-ink hover:bg-accent-50'
                       }`}
                     >
                       <span className="mr-1 text-[10px] opacity-70">[{idx}]</span>
@@ -2495,10 +2495,10 @@ const Week8Lab: React.FC<{ onPeek: (pdfFile: string, pdfLabel: string, slideNum:
                   </div>
                 </div>
                 <div className="rounded-xl border border-amber-200 bg-amber-50/80 p-3.5">
-                  <div className="text-[11px] font-bold uppercase text-[#A55704]">
+                  <div className="text-[11px] font-bold uppercase text-accent">
                     Linear Search (Sıralı/Sırasız) · O(N)
                   </div>
-                  <div className="mt-1 text-lg font-extrabold text-[#09251C]">
+                  <div className="mt-1 text-lg font-extrabold text-ink">
                     {linearStepsCount} Karşılaştırma (En kötü durumda 15 adım)
                   </div>
                 </div>
@@ -2508,11 +2508,11 @@ const Week8Lab: React.FC<{ onPeek: (pdfFile: string, pdfLabel: string, slideNum:
                 {binarySteps.map((st, sIdx) => (
                   <div
                     key={sIdx}
-                    className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-200 bg-[#FAF6F0] px-3.5 py-2.5 text-xs"
+                    className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-200 bg-paper px-3.5 py-2.5 text-xs"
                   >
-                    <div className="font-mono font-bold text-[#09251C]">
+                    <div className="font-mono font-bold text-ink">
                       Adım {sIdx + 1}: aralık [{st.low}..{st.high}] → orta indis{' '}
-                      <span className="text-[#A55704]">
+                      <span className="text-accent">
                         mid={st.mid} (değer={st.midVal})
                       </span>
                     </div>
@@ -2546,7 +2546,7 @@ const Week9Lab: React.FC<{ onPeek: (pdfFile: string, pdfLabel: string, slideNum:
           page
         )
       }
-      className="inline-flex items-center justify-center gap-1 rounded-lg border border-slate-300 bg-slate-50 px-3 py-1.5 text-xs font-bold text-[#09251C] hover:bg-slate-100"
+      className="inline-flex items-center justify-center gap-1 rounded-lg border border-slate-300 bg-slate-50 px-3 py-1.5 text-xs font-bold text-ink hover:bg-slate-100"
     >
       <BookOpen className="h-3.5 w-3.5" />
       Ders 9 s.{page}
@@ -2702,11 +2702,11 @@ const Week9Lab: React.FC<{ onPeek: (pdfFile: string, pdfLabel: string, slideNum:
                       }}
                       className={`rounded-xl border p-3 text-left transition-colors ${
                         active
-                          ? 'border-[#A55704] bg-[#F8EADC] ring-2 ring-[#A55704]/25'
-                          : 'border-slate-200 bg-[#FAF6F0] hover:bg-white'
+                          ? 'border-accent bg-accent-50 ring-2 ring-accent/25'
+                          : 'border-slate-200 bg-paper hover:bg-white'
                       }`}
                     >
-                      <div className="font-mono text-xs font-extrabold text-[#09251C]">{item.decl}</div>
+                      <div className="font-mono text-xs font-extrabold text-ink">{item.decl}</div>
                       <div className="mt-1 text-[11px] font-semibold text-slate-600">{item.title}</div>
                     </button>
                   );
@@ -2717,14 +2717,14 @@ const Week9Lab: React.FC<{ onPeek: (pdfFile: string, pdfLabel: string, slideNum:
                 <button
                   type="button"
                   onClick={() => setConstActionResult('data')}
-                  className="rounded-lg bg-[#09251C] px-3.5 py-2 font-mono text-xs font-bold text-[#F8EADC] hover:bg-[#0f3a2c]"
+                  className="rounded-lg bg-ink px-3.5 py-2 font-mono text-xs font-bold text-paper hover:bg-ink-2"
                 >
                   Dene: *ptr = 7; (Veriyi Değiştir)
                 </button>
                 <button
                   type="button"
                   onClick={() => setConstActionResult('addr')}
-                  className="rounded-lg bg-[#A55704] px-3.5 py-2 font-mono text-xs font-bold text-[#F8EADC] hover:bg-[#894603]"
+                  className="rounded-lg bg-accent px-3.5 py-2 font-mono text-xs font-bold text-paper hover:bg-accent-dark"
                 >
                   Dene: ptr = &amp;y; (Adresi Değiştir)
                 </button>
@@ -2736,7 +2736,7 @@ const Week9Lab: React.FC<{ onPeek: (pdfFile: string, pdfLabel: string, slideNum:
                     activeConstCfg.canMutateData
                       ? 'border-emerald-300 bg-emerald-50 text-emerald-900'
                       : 'border-red-300 bg-red-50 text-red-900'
-                  } ${constActionResult === 'data' ? 'ring-2 ring-[#09251C]' : ''}`}
+                  } ${constActionResult === 'data' ? 'ring-2 ring-ink' : ''}`}
                 >
                   <div className="uppercase tracking-wide opacity-75">Veri Değişimi (*ptr = ...)</div>
                   <div className="mt-1">{activeConstCfg.dataMsg}</div>
@@ -2746,7 +2746,7 @@ const Week9Lab: React.FC<{ onPeek: (pdfFile: string, pdfLabel: string, slideNum:
                     activeConstCfg.canMutateAddr
                       ? 'border-emerald-300 bg-emerald-50 text-emerald-900'
                       : 'border-red-300 bg-red-50 text-red-900'
-                  } ${constActionResult === 'addr' ? 'ring-2 ring-[#A55704]' : ''}`}
+                  } ${constActionResult === 'addr' ? 'ring-2 ring-accent' : ''}`}
                 >
                   <div className="uppercase tracking-wide opacity-75">Adres Değişimi (ptr = &amp;y)</div>
                   <div className="mt-1">{activeConstCfg.addrMsg}</div>
@@ -2770,7 +2770,7 @@ const Week9Lab: React.FC<{ onPeek: (pdfFile: string, pdfLabel: string, slideNum:
                     setArithIdx(0);
                     setArithValues([0, 0, 0, 0, 0]);
                   }}
-                  className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 font-mono text-xs font-bold text-[#09251C] hover:bg-slate-50"
+                  className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 font-mono text-xs font-bold text-ink hover:bg-slate-50"
                 >
                   v = taban (3000)
                 </button>
@@ -2778,7 +2778,7 @@ const Week9Lab: React.FC<{ onPeek: (pdfFile: string, pdfLabel: string, slideNum:
                   type="button"
                   onClick={() => setArithIdx((i) => Math.min(4, i + 1))}
                   disabled={arithIdx >= 4}
-                  className="rounded-lg bg-[#09251C] px-3 py-1.5 font-mono text-xs font-bold text-[#F8EADC] disabled:opacity-40"
+                  className="rounded-lg bg-ink px-3 py-1.5 font-mono text-xs font-bold text-paper disabled:opacity-40"
                 >
                   v++ (+4 byte)
                 </button>
@@ -2786,7 +2786,7 @@ const Week9Lab: React.FC<{ onPeek: (pdfFile: string, pdfLabel: string, slideNum:
                   type="button"
                   onClick={() => setArithIdx((i) => Math.max(0, i - 1))}
                   disabled={arithIdx <= 0}
-                  className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 font-mono text-xs font-bold text-[#09251C] disabled:opacity-40"
+                  className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 font-mono text-xs font-bold text-ink disabled:opacity-40"
                 >
                   v-- (-4 byte)
                 </button>
@@ -2794,7 +2794,7 @@ const Week9Lab: React.FC<{ onPeek: (pdfFile: string, pdfLabel: string, slideNum:
                   type="button"
                   onClick={() => setArithIdx((i) => Math.min(4, i + 3))}
                   disabled={arithIdx > 1}
-                  className="rounded-lg bg-[#A55704] px-3 py-1.5 font-mono text-xs font-bold text-[#F8EADC] disabled:opacity-40"
+                  className="rounded-lg bg-accent px-3 py-1.5 font-mono text-xs font-bold text-paper disabled:opacity-40"
                 >
                   v += 3 (+12 byte)
                 </button>
@@ -2818,13 +2818,13 @@ const Week9Lab: React.FC<{ onPeek: (pdfFile: string, pdfLabel: string, slideNum:
                       key={idx}
                       className={`rounded-xl border p-3 text-center transition-all ${
                         active
-                          ? 'border-[#A55704] bg-[#F8EADC] ring-2 ring-[#A55704]/30'
-                          : 'border-slate-200 bg-[#FAF6F0]'
+                          ? 'border-accent bg-accent-50 ring-2 ring-accent/30'
+                          : 'border-slate-200 bg-paper'
                       }`}
                     >
                       <div className="font-mono text-[11px] font-bold text-slate-500">Adres {addr}</div>
-                      <div className="mt-1 font-mono text-2xl font-extrabold text-[#09251C]">{val}</div>
-                      <div className="mt-1 font-mono text-[11px] font-bold text-[#A55704]">
+                      <div className="mt-1 font-mono text-2xl font-extrabold text-ink">{val}</div>
+                      <div className="mt-1 font-mono text-[11px] font-bold text-accent">
                         {active ? '← v burayı gösterir' : `indis [${idx}]`}
                       </div>
                     </div>
@@ -2862,7 +2862,7 @@ const Week10Lab: React.FC<{ onPeek: (pdfFile: string, pdfLabel: string, slideNum
           page
         )
       }
-      className="inline-flex items-center justify-center gap-1 rounded-lg border border-slate-300 bg-slate-50 px-3 py-1.5 text-xs font-bold text-[#09251C] hover:bg-slate-100"
+      className="inline-flex items-center justify-center gap-1 rounded-lg border border-slate-300 bg-slate-50 px-3 py-1.5 text-xs font-bold text-ink hover:bg-slate-100"
     >
       <BookOpen className="h-3.5 w-3.5" />
       Ders 10 s.{page}
@@ -3006,7 +3006,7 @@ const Week10Lab: React.FC<{ onPeek: (pdfFile: string, pdfLabel: string, slideNum
                 type="button"
                 onClick={() => setCubeMode('value')}
                 className={`rounded-lg px-2.5 py-1 text-xs font-bold ${
-                  cubeMode === 'value' ? 'bg-[#09251C] text-[#F8EADC]' : 'border border-slate-300 bg-white text-slate-700'
+                  cubeMode === 'value' ? 'bg-ink text-paper' : 'border border-slate-300 bg-white text-slate-700'
                 }`}
               >
                 cubeByValue
@@ -3015,7 +3015,7 @@ const Week10Lab: React.FC<{ onPeek: (pdfFile: string, pdfLabel: string, slideNum
                 type="button"
                 onClick={() => setCubeMode('ref')}
                 className={`rounded-lg px-2.5 py-1 text-xs font-bold ${
-                  cubeMode === 'ref' ? 'bg-[#A55704] text-[#F8EADC]' : 'border border-slate-300 bg-white text-slate-700'
+                  cubeMode === 'ref' ? 'bg-accent text-paper' : 'border border-slate-300 bg-white text-slate-700'
                 }`}
               >
                 cubeByReference
@@ -3068,7 +3068,7 @@ const Week10Lab: React.FC<{ onPeek: (pdfFile: string, pdfLabel: string, slideNum
                     type="button"
                     onClick={() => setOffsetVal(k)}
                     className={`rounded-lg px-3 py-1 font-mono text-xs font-bold ${
-                      offsetVal === k ? 'bg-[#A55704] text-[#F8EADC]' : 'border border-slate-300 bg-[#FAF6F0] text-[#09251C]'
+                      offsetVal === k ? 'bg-accent text-paper' : 'border border-slate-300 bg-paper text-ink'
                     }`}
                   >
                     offset = {k}
@@ -3081,11 +3081,11 @@ const Week10Lab: React.FC<{ onPeek: (pdfFile: string, pdfLabel: string, slideNum
                   <div
                     key={idx}
                     className={`rounded-xl border p-3 text-center ${
-                      idx === offsetVal ? 'border-[#A55704] bg-[#F8EADC] ring-2 ring-[#A55704]/25' : 'border-slate-200 bg-[#FAF6F0]'
+                      idx === offsetVal ? 'border-accent bg-accent-50 ring-2 ring-accent/25' : 'border-slate-200 bg-paper'
                     }`}
                   >
-                    <div className="font-mono text-[11px] font-bold text-[#A55704]">b[{idx}]</div>
-                    <div className="mt-1 font-mono text-xl font-extrabold text-[#09251C]">{val}</div>
+                    <div className="font-mono text-[11px] font-bold text-accent">b[{idx}]</div>
+                    <div className="mt-1 font-mono text-xl font-extrabold text-ink">{val}</div>
                   </div>
                 ))}
               </div>
@@ -3100,25 +3100,25 @@ const Week10Lab: React.FC<{ onPeek: (pdfFile: string, pdfLabel: string, slideNum
                   </div>
                 </div>
                 <div className="rounded-xl border border-amber-300 bg-amber-50 p-3.5">
-                  <div className="font-mono text-xs font-extrabold text-[#A55704]">
+                  <div className="font-mono text-xs font-extrabold text-accent">
                     *bPtr + {offsetVal} (Parantezsiz!)
                   </div>
-                  <div className="mt-1 font-mono text-lg font-extrabold text-[#09251C]">
+                  <div className="mt-1 font-mono text-lg font-extrabold text-ink">
                     Sonuç = {OFFSET_B[0]} + {offsetVal} = {OFFSET_B[0] + offsetVal}
                   </div>
                 </div>
               </div>
 
-              <div className="rounded-xl border border-slate-200 bg-[#FAF6F0] p-3.5">
-                <div className="mb-2 font-mono text-xs font-extrabold text-[#09251C]">
+              <div className="rounded-xl border border-slate-200 bg-paper p-3.5">
+                <div className="mb-2 font-mono text-xs font-extrabold text-ink">
                   İşaretçi Dizisi (s.12): const char *suit[4] = &#123;&quot;Hearts&quot;, &quot;Diamonds&quot;, &quot;Clubs&quot;, &quot;Spades&quot;&#125;;
                 </div>
                 <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
                   {SUIT_LIST.map((s, idx) => (
                     <div key={s} className="rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-xs">
-                      <span className="font-mono font-bold text-[#A55704]">suit[{idx}]</span>
+                      <span className="font-mono font-bold text-accent">suit[{idx}]</span>
                       <span className="mx-1 text-slate-400">→</span>
-                      <span className="font-mono font-bold text-[#09251C]">&quot;{s}&quot;</span>
+                      <span className="font-mono font-bold text-ink">&quot;{s}&quot;</span>
                     </div>
                   ))}
                 </div>
@@ -3138,7 +3138,7 @@ const Week10Lab: React.FC<{ onPeek: (pdfFile: string, pdfLabel: string, slideNum
                 <button
                   type="button"
                   onClick={handleDynPush}
-                  className="rounded-lg bg-[#09251C] px-3.5 py-2 text-xs font-bold text-[#F8EADC] hover:bg-[#0f3a2c]"
+                  className="rounded-lg bg-ink px-3.5 py-2 text-xs font-bold text-paper hover:bg-ink-2"
                 >
                   + Eleman Ekle
                 </button>
@@ -3146,7 +3146,7 @@ const Week10Lab: React.FC<{ onPeek: (pdfFile: string, pdfLabel: string, slideNum
                   type="button"
                   disabled={dynFreed || dynCount <= 0}
                   onClick={handleDynPop}
-                  className="rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-bold text-[#09251C] disabled:opacity-40"
+                  className="rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-bold text-ink disabled:opacity-40"
                 >
                   − Eleman Sil
                 </button>
@@ -3165,17 +3165,17 @@ const Week10Lab: React.FC<{ onPeek: (pdfFile: string, pdfLabel: string, slideNum
               </div>
 
               <div className="grid grid-cols-3 gap-2 text-center">
-                <div className="rounded-xl border border-slate-200 bg-[#FAF6F0] p-3">
+                <div className="rounded-xl border border-slate-200 bg-paper p-3">
                   <div className="text-[11px] font-bold text-slate-500">Kapasite (capacity)</div>
-                  <div className="mt-0.5 font-mono text-xl font-extrabold text-[#09251C]">
+                  <div className="mt-0.5 font-mono text-xl font-extrabold text-ink">
                     {dynFreed ? '0 (Freed)' : `${dynCap} (${dynCap * 4} B)`}
                   </div>
                 </div>
-                <div className="rounded-xl border border-slate-200 bg-[#FAF6F0] p-3">
+                <div className="rounded-xl border border-slate-200 bg-paper p-3">
                   <div className="text-[11px] font-bold text-slate-500">Eleman (count)</div>
-                  <div className="mt-0.5 font-mono text-xl font-extrabold text-[#A55704]">{dynCount}</div>
+                  <div className="mt-0.5 font-mono text-xl font-extrabold text-accent">{dynCount}</div>
                 </div>
-                <div className="rounded-xl border border-slate-200 bg-[#FAF6F0] p-3">
+                <div className="rounded-xl border border-slate-200 bg-paper p-3">
                   <div className="text-[11px] font-bold text-slate-500">Doluluk Oranı</div>
                   <div className="mt-0.5 font-mono text-xl font-extrabold text-emerald-800">
                     {dynFreed ? '—' : `%${Math.round((dynCount / dynCap) * 100)}`}
@@ -3192,8 +3192,8 @@ const Week10Lab: React.FC<{ onPeek: (pdfFile: string, pdfLabel: string, slideNum
                         key={idx}
                         className={`flex h-11 w-14 flex-col items-center justify-center rounded-lg border font-mono text-xs font-bold ${
                           filled
-                            ? 'border-[#09251C] bg-[#09251C] text-[#F8EADC]'
-                            : 'border-dashed border-slate-300 bg-[#FAF6F0] text-slate-400'
+                            ? 'border-ink bg-ink text-paper'
+                            : 'border-dashed border-slate-300 bg-paper text-slate-400'
                         }`}
                       >
                         <span>{filled ? `v[${idx}]` : 'boş'}</span>
@@ -3203,7 +3203,7 @@ const Week10Lab: React.FC<{ onPeek: (pdfFile: string, pdfLabel: string, slideNum
                 </div>
               )}
 
-              <div className="rounded-xl border border-slate-200 bg-[#FAF6F0] p-3 text-xs font-bold text-[#09251C]">
+              <div className="rounded-xl border border-slate-200 bg-paper p-3 text-xs font-bold text-ink">
                 {dynNote}
               </div>
             </div>

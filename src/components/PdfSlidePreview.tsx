@@ -90,10 +90,10 @@ export const PdfSlidePreview: React.FC<PdfSlidePreviewProps> = ({
 
   return (
     <>
-      <div className="overflow-hidden rounded-xl border border-slate-200 bg-[#FAF6F0]">
-        <div className="flex items-center justify-between gap-2 border-b border-slate-200 bg-[#FAF6F0] px-3 py-2 text-xs">
-          <div className="flex min-w-0 items-center gap-1.5 font-semibold text-[#09251C]">
-            <FileImage className="h-3.5 w-3.5 shrink-0 text-[#A55704]" />
+      <div className="overflow-hidden rounded-xl border border-slate-200 bg-paper">
+        <div className="flex items-center justify-between gap-2 border-b border-slate-200 bg-paper px-3 py-2 text-xs">
+          <div className="flex min-w-0 items-center gap-1.5 font-semibold text-ink">
+            <FileImage className="h-3.5 w-3.5 shrink-0 text-accent" />
             <span className="truncate">
               {pdfLabel || pdfFile} · {shownPageText}
             </span>
@@ -103,17 +103,17 @@ export const PdfSlidePreview: React.FC<PdfSlidePreviewProps> = ({
               href={externalUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex shrink-0 items-center gap-1 rounded border border-slate-300 bg-white px-2 py-0.5 text-[11px] font-bold text-[#09251C] hover:bg-[#F8EADC]"
+              className="inline-flex shrink-0 items-center gap-1 rounded border border-slate-300 bg-white px-2 py-0.5 text-[11px] font-bold text-ink hover:bg-accent-50"
               title="PDF dosyasını yeni sekmede aç"
             >
-              <ExternalLink className="h-3 w-3 text-[#A55704]" />
+              <ExternalLink className="h-3 w-3 text-accent" />
               <span>PDF&apos;i Aç</span>
             </a>
             {imgSrc && (
               <button
                 type="button"
                 onClick={() => setZoomOpen(true)}
-                className="inline-flex shrink-0 items-center gap-1 rounded border border-slate-300 bg-white px-2 py-0.5 text-[11px] font-bold text-[#09251C] hover:bg-[#F8EADC]"
+                className="inline-flex shrink-0 items-center gap-1 rounded border border-slate-300 bg-white px-2 py-0.5 text-[11px] font-bold text-ink hover:bg-accent-50"
               >
                 <Maximize2 className="h-3 w-3" />
                 Büyüt
@@ -129,7 +129,7 @@ export const PdfSlidePreview: React.FC<PdfSlidePreviewProps> = ({
         >
           {loading && (
             <div className="flex flex-col items-center gap-2 py-10 text-xs font-medium text-slate-500">
-              <Loader2 className="h-5 w-5 animate-spin text-[#09251C]" />
+              <Loader2 className="h-5 w-5 animate-spin text-ink" />
               <span>Slayt görseli PDF&apos;den yükleniyor...</span>
             </div>
           )}
@@ -143,7 +143,7 @@ export const PdfSlidePreview: React.FC<PdfSlidePreviewProps> = ({
                 <button
                   type="button"
                   onClick={() => setRetryCount((c) => c + 1)}
-                  className="rounded-lg border border-slate-300 bg-slate-50 px-3.5 py-1.5 text-xs font-bold text-[#09251C] hover:bg-slate-100"
+                  className="rounded-lg border border-slate-300 bg-slate-50 px-3.5 py-1.5 text-xs font-bold text-ink hover:bg-slate-100"
                 >
                   Tekrar Dene
                 </button>
@@ -151,7 +151,7 @@ export const PdfSlidePreview: React.FC<PdfSlidePreviewProps> = ({
                   href={externalUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#09251C] px-3.5 py-1.5 text-xs font-bold text-[#F8EADC] hover:bg-[#0f3a2c]"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-ink px-3.5 py-1.5 text-xs font-bold text-paper hover:bg-ink-2"
                 >
                   <ExternalLink className="h-3.5 w-3.5" />
                   Yeni Sekmede Aç
@@ -177,7 +177,7 @@ export const PdfSlidePreview: React.FC<PdfSlidePreviewProps> = ({
         </div>
 
         {caption && (
-          <div className="border-t border-slate-200 bg-[#FAF6F0] px-3 py-2 text-[11px] font-medium text-slate-600">
+          <div className="border-t border-slate-200 bg-paper px-3 py-2 text-[11px] font-medium text-slate-600">
             {caption}
           </div>
         )}
@@ -185,17 +185,17 @@ export const PdfSlidePreview: React.FC<PdfSlidePreviewProps> = ({
 
       {zoomOpen && imgSrc && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 p-4 backdrop-blur-sm"
+          className="sy-dialog-scrim fixed inset-0 z-50 flex items-center justify-center bg-ink/55 p-4 backdrop-blur-md"
           onClick={() => setZoomOpen(false)}
           role="dialog"
           aria-modal="true"
         >
           <div
-            className="relative max-h-[92vh] w-full max-w-5xl overflow-auto rounded-xl border border-slate-300 bg-white p-3 shadow-2xl"
+            className="sy-dialog-panel relative max-h-[92vh] w-full max-w-5xl overflow-auto rounded-xl border border-slate-300 bg-white p-3 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mb-2 flex items-center justify-between gap-3 border-b border-slate-200 pb-2">
-              <div className="text-sm font-bold text-[#09251C]">
+              <div className="text-sm font-bold text-ink">
                 {pdfLabel || pdfFile} · {shownPageText} (Birebir Slayt Görünümü)
               </div>
               <div className="flex items-center gap-2">
@@ -203,9 +203,9 @@ export const PdfSlidePreview: React.FC<PdfSlidePreviewProps> = ({
                   href={externalUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-[#FAF6F0] px-2.5 py-1 text-xs font-bold text-[#09251C] hover:bg-[#F8EADC]"
+                  className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-paper px-2.5 py-1 text-xs font-bold text-ink hover:bg-accent-50"
                 >
-                  <ExternalLink className="h-3.5 w-3.5 text-[#A55704]" />
+                  <ExternalLink className="h-3.5 w-3.5 text-accent" />
                   Yeni Sekmede Aç
                 </a>
                 <button

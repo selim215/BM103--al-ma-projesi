@@ -66,7 +66,7 @@ export const BM101SolvedExamples: React.FC<BM101SolvedExamplesProps> = ({
   return (
     <div className="space-y-4">
       <section className="rounded-xl border border-slate-200 bg-white p-4 text-center sm:p-6">
-        <h1 className="text-lg sm:text-xl font-extrabold text-[#09251C]">
+        <h1 className="text-lg sm:text-xl font-extrabold text-ink">
           BM101 Slayt &amp; Lab Örnek Sorularının Çözümleri
         </h1>
         <p className="mt-1 text-xs sm:text-sm text-slate-600">
@@ -82,8 +82,8 @@ export const BM101SolvedExamples: React.FC<BM101SolvedExamplesProps> = ({
                 onClick={() => setSelectedCat(c.id)}
                 className={`rounded-lg px-3 py-1.5 text-xs font-bold transition-colors ${
                   selectedCat === c.id
-                    ? 'bg-[#09251C] text-[#F8EADC]'
-                    : 'bg-[#FAF6F0] text-slate-700 hover:bg-[#F8EADC]'
+                    ? 'bg-ink text-paper'
+                    : 'bg-paper text-slate-700 hover:bg-accent-50'
                 }`}
               >
                 {c.label}
@@ -112,22 +112,22 @@ export const BM101SolvedExamples: React.FC<BM101SolvedExamplesProps> = ({
           />
 
           <article className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs">
-            <div className="h-[3px] w-full bg-[#A55704]" aria-hidden="true" />
+            <div className="h-[3px] w-full bg-accent" aria-hidden="true" />
 
             <div className="space-y-5 p-4 sm:p-6">
-              <div className="rounded-xl border border-slate-200 bg-[#FAF6F0] p-4 sm:p-5">
+              <div className="rounded-xl border border-slate-200 bg-paper p-4 sm:p-5">
                 <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold uppercase tracking-wide text-slate-500">
                   <span>{ex.weekId.toUpperCase()} · Çözümlü Örnek</span>
                   <button
                     type="button"
                     onClick={() => onPeekSlide(ex.pdfFile, ex.pdfLabel, ex.slideNum, ex.weekId)}
-                    className="inline-flex items-center gap-1 text-[#09251C] hover:underline"
+                    className="inline-flex items-center gap-1 text-ink hover:underline"
                   >
                     <BookOpen className="h-3 w-3" />
                     {ex.pdfLabel} · s.{ex.slideNum}
                   </button>
                 </div>
-                <h2 className="text-[15px] font-extrabold leading-snug text-[#09251C] [overflow-wrap:anywhere] sm:text-base">
+                <h2 className="text-[15px] font-extrabold leading-snug text-ink [overflow-wrap:anywhere] sm:text-base">
                   {ex.title}
                 </h2>
                 <p className="mt-1.5 text-sm leading-relaxed text-slate-700">{ex.problem}</p>
@@ -136,7 +136,7 @@ export const BM101SolvedExamples: React.FC<BM101SolvedExamplesProps> = ({
               <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
                 {/* Code / Pseudo */}
                 <div className="min-w-0 overflow-hidden rounded-xl border border-slate-800 bg-slate-950 text-slate-100 lg:col-span-6">
-                  <div className="flex items-center gap-1.5 border-b border-slate-800 bg-slate-900 px-3.5 py-2 text-xs font-bold text-[#F3D2AF]">
+                  <div className="flex items-center gap-1.5 border-b border-slate-800 bg-slate-900 px-3.5 py-2 text-xs font-bold text-mint">
                     <Code2 className="h-3.5 w-3.5" />
                     Çözüm Kodu / Sözde Kod
                   </div>
@@ -188,7 +188,7 @@ export const BM101SolvedExamples: React.FC<BM101SolvedExamplesProps> = ({
                     type="button"
                     onClick={() => setActiveIdx((i) => Math.max(0, i - 1))}
                     disabled={safeIdx <= 0}
-                    className="inline-flex min-h-[42px] items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-bold text-[#09251C] hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
+                    className="inline-flex min-h-[42px] items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-bold text-ink hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
                   >
                     <ChevronLeft className="h-4 w-4" />
                     {safeIdx > 0 ? `Örnek ${safeIdx}'e Dön` : 'Önceki Örnek'}
@@ -197,7 +197,7 @@ export const BM101SolvedExamples: React.FC<BM101SolvedExamplesProps> = ({
                     type="button"
                     onClick={() => setActiveIdx((i) => Math.min(filtered.length - 1, i + 1))}
                     disabled={safeIdx >= filtered.length - 1}
-                    className="inline-flex min-h-[42px] items-center gap-1.5 rounded-lg bg-[#09251C] px-4 py-2 text-xs font-bold text-[#F8EADC] hover:bg-[#0f3a2c] disabled:cursor-not-allowed disabled:opacity-40"
+                    className="inline-flex min-h-[42px] items-center gap-1.5 rounded-lg bg-ink px-4 py-2 text-xs font-bold text-paper hover:bg-ink-2 disabled:cursor-not-allowed disabled:opacity-40"
                   >
                     {safeIdx < filtered.length - 1 ? `Örnek ${safeIdx + 2}'ye Geç` : 'Sonraki Örnek'}
                     <ChevronRight className="h-4 w-4" />
